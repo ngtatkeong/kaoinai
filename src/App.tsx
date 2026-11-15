@@ -21,6 +21,7 @@ import CTA from './sections/CTA'
 import Footer from './sections/Footer'
 const Contact = lazy(() => import('./pages/Contact'))
 const AuditPage = lazy(() => import('./pages/Audit'))
+const WhoAreWe = lazy(() => import('./pages/WhoAreWe'))
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfService from './pages/TermsOfService'
 import SecurityOverview from './pages/SecurityOverview'
@@ -103,6 +104,16 @@ function RouteSeo() {
         title: 'Security & Trust Architecture Whitepaper — KaoinAI',
         desc: 'Enterprise security architecture at KaoinAI. Read-only metadata mesh, TLS 1.3, AES-256 encryption, SOC 2 Type II, ISO 27001, and MAS TRM cyber hygiene standards.',
         url: 'https://kaoinai.com/security',
+      },
+      '/who-are-we': {
+        title: 'Who We Are — Executive Leadership & Board of Governance | KaoinAI',
+        desc: 'Meet the KaoinAI leadership team: CEO Yip Foo Kiong (ex-Leadtechgroup China), Founder & CTO Ng Tat Keong (ex-GXS Bank, NUS), COO Tony Boyle (ex-Oracle MDM Director), and HR Head Dr Lena Goh (ex-BioSensory, NUS PhD).',
+        url: 'https://kaoinai.com/who-are-we',
+      },
+      '/about': {
+        title: 'Who We Are — Executive Leadership & Board of Governance | KaoinAI',
+        desc: 'Meet the KaoinAI leadership team: CEO Yip Foo Kiong (ex-Leadtechgroup China), Founder & CTO Ng Tat Keong (ex-GXS Bank, NUS), COO Tony Boyle (ex-Oracle MDM Director), and HR Head Dr Lena Goh (ex-BioSensory, NUS PhD).',
+        url: 'https://kaoinai.com/about',
       },
       '/blog': {
         title: 'Engineering & Compliance Blog — KaoinAI',
@@ -220,6 +231,8 @@ export default function App() {
           <Route path="/audit" element={<Suspense fallback={null}><AuditPage /></Suspense>} />
           <Route path="/audit.html" element={<Suspense fallback={null}><AuditPage /></Suspense>} />
           <Route path="/contact" element={<Suspense fallback={null}><Contact /></Suspense>} />
+          <Route path="/who-are-we" element={<Suspense fallback={null}><WhoAreWe /></Suspense>} />
+          <Route path="/about" element={<Suspense fallback={null}><WhoAreWe /></Suspense>} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/dpa" element={<DataProtectionAgreement />} />
           <Route path="/pdpa-agreement" element={<DataProtectionAgreement />} />

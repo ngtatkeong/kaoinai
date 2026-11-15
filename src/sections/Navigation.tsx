@@ -7,6 +7,7 @@ import AnnouncementBar from '@/components/AnnouncementBar'
 
 // Primary links directly displayed on the desktop horizontal navbar
 const primaryNavLinks = [
+  { label: 'Who We Are', href: '/who-are-we' },
   { label: 'Live Demo', href: '#demo' },
   { label: 'Features', href: '#features' },
   { label: 'Maturity Audit', href: '#audit' },
@@ -15,6 +16,7 @@ const primaryNavLinks = [
 
 // Secondary links neatly organized under the "More ▾" dropdown on desktop
 const moreLinks = [
+  { label: 'Who We Are (Leadership)', href: '/who-are-we', description: 'Meet the executive team & board of governance' },
   { label: 'Product Tour UI', href: '#product-tour', description: 'Interactive visual DAG & PII scanner walkthrough' },
   { label: 'Engineering & Compliance Blog', href: '/blog', description: 'PDPA, MAS TRM & AI data governance articles' },
   { label: 'Security & Trust Whitepaper', href: '/security', description: 'Zero-egress, MAS TRM & SOC 2 architecture' },
@@ -27,8 +29,9 @@ const moreLinks = [
 // Categorized directory for mobile drawer
 const mobileNavCategories = [
   {
-    category: 'Platform',
+    category: 'Who We Are & Platform',
     items: [
+      { label: 'Who We Are (Leadership Team)', href: '/who-are-we' },
       { label: 'Live Demo', href: '#demo' },
       { label: 'Features', href: '#features' },
       { label: 'Maturity Audit', href: '#audit' },
@@ -38,6 +41,7 @@ const mobileNavCategories = [
   {
     category: 'Enterprise & Trust',
     items: [
+      { label: 'Who We Are (Leadership)', href: '/who-are-we' },
       { label: 'Product Tour UI', href: '#product-tour' },
       { label: 'Security & Trust Whitepaper', href: '/security' },
       { label: 'PDPA Agreement (DPA)', href: '/dpa' },
@@ -217,7 +221,9 @@ export default function Navigation() {
           <nav className="hidden lg:flex items-center gap-3 xl:gap-5">
             {primaryNavLinks.map((link) => {
               const linkId = link.href.replace('#', '')
-              const isActive = !isContactPage && activeSection === linkId
+              const isActive = link.href.startsWith('/')
+                ? location.pathname === link.href || (link.href === '/who-are-we' && location.pathname === '/about')
+                : !isContactPage && activeSection === linkId
 
               return (
                 <a

@@ -22,6 +22,7 @@ const footerLinks = {
     { label: 'ROI & Savings Calculator', href: '/#roi-calculator' },
   ],
   Resources: [
+    { label: 'Who We Are (Leadership Team)', href: '/who-are-we' },
     { label: 'Interactive Product Tour', href: '/#product-tour' },
     { label: 'Engineering & Compliance Blog', href: '/blog' },
     { label: 'Security & Trust Whitepaper', href: '/security' },
