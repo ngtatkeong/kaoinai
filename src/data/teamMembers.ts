@@ -116,7 +116,7 @@ export const leadershipTeam: TeamMember[] = [
     role: 'Founder & Chief Technology Officer (CTO)',
     titleShort: 'Founder & CTO',
     category: 'founder',
-    image: '/team/ng-tat-keong.jpg',
+    image: '/team/ng-tat-keong-v2.jpg',
     avatarBadge: 'Founder & Chief Architect',
     priorExperienceBadge: 'Ex-GXS Bank (Data Governance) • NUS Alumnus',
     previousHistorySnippet:
