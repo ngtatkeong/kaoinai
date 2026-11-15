@@ -370,7 +370,7 @@ export const leadershipTeam: TeamMember[] = [
     role: 'Business Development Director',
     titleShort: 'BD Director',
     category: 'executive',
-    image: '/team/eric-qian.jpg',
+    image: '/team/eric-qian-privacy.jpg',
     avatarBadge: 'Commercial Strategy & BD',
     priorExperienceBadge: 'Ex-Lead Technologies Group China • Enterprise Systems',
     previousHistorySnippet:
@@ -443,7 +443,7 @@ export const leadershipTeam: TeamMember[] = [
     role: 'Data Engineering Director',
     titleShort: 'Data Engineering Director',
     category: 'operations',
-    image: '/team/jonathan-jin.jpg',
+    image: '/team/jonathan-jin-privacy.jpg',
     avatarBadge: 'Data Systems & Engineering',
     priorExperienceBadge: 'Ex-Lead Technologies Group China • Data Infrastructure',
     previousHistorySnippet:
