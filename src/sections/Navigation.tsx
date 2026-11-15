@@ -5,56 +5,62 @@ import { trackEvent } from '@/lib/analytics'
 import { getWhatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '@/lib/whatsapp'
 import AnnouncementBar from '@/components/AnnouncementBar'
 
-// Primary links directly displayed on the desktop horizontal navbar
-const primaryNavLinks = [
-  { label: 'Who We Are', href: '/who-are-we' },
-  { label: 'Live Demo', href: '#demo' },
-  { label: 'Features', href: '#features' },
-  { label: 'Maturity Audit', href: '#audit' },
-  { label: 'Pricing', href: '#pricing' },
-]
+export interface NavItem {
+  label: string
+  href: string
+  description: string
+  badge?: string
+  isRoute?: boolean
+}
 
-// Secondary links neatly organized under the "More ▾" dropdown on desktop
-const moreLinks = [
-  { label: 'Who We Are (Leadership)', href: '/who-are-we', description: 'Meet the executive team & board of governance' },
-  { label: 'Product Tour UI', href: '#product-tour', description: 'Interactive visual DAG & PII scanner walkthrough' },
-  { label: 'Engineering & Compliance Blog', href: '/blog', description: 'PDPA, MAS TRM & AI data governance articles' },
-  { label: 'Security & Trust Whitepaper', href: '/security', description: 'Zero-egress, MAS TRM & SOC 2 architecture' },
-  { label: 'PDPA Agreement (DPA)', href: '/dpa', description: 'Singapore PDPA standard privacy & data protection agreement' },
-  { label: 'Case Studies', href: '#case-studies', description: 'Enterprise reference architectures' },
-  { label: 'Compare vs Legacy', href: '#compare', description: 'KaoinAI vs Atlan, Alation, Collibra' },
-  { label: 'FAQ', href: '#faq', description: 'Frequently asked technical questions' },
-]
+export interface NavPillar {
+  id: 'platform' | 'governance' | 'company' | 'resources'
+  label: string
+  shortLabel?: string
+  items: NavItem[]
+}
 
-// Categorized directory for mobile drawer
-const mobileNavCategories = [
+export const NAVIGATION_TAXONOMY: NavPillar[] = [
   {
-    category: 'Who We Are & Platform',
+    id: 'platform',
+    label: 'Platform',
     items: [
-      { label: 'Who We Are (Leadership Team)', href: '/who-are-we' },
-      { label: 'Live Demo', href: '#demo' },
-      { label: 'Features', href: '#features' },
-      { label: 'Maturity Audit', href: '#audit' },
-      { label: 'Pricing ($0 First 3)', href: '#pricing' },
+      { label: 'Live Demo', href: '#demo', description: 'Interactive sandbox with sample enterprise schemas' },
+      { label: 'Product Tour UI', href: '#product-tour', description: 'Visual DAG & automated PII scanner walkthrough' },
+      { label: 'Core Capabilities', href: '#features', description: 'Automated schema cataloging & living metadata' },
+      { label: 'Database Integrations', href: '#integrations', description: 'PostgreSQL, Snowflake, BigQuery, Supabase' },
+      { label: 'Architecture & Engine', href: '#how-it-works', description: 'Read-only metadata mesh & zero raw data egress' },
     ],
   },
   {
-    category: 'Enterprise & Trust',
+    id: 'governance',
+    label: 'Governance & Security',
+    shortLabel: 'Governance',
     items: [
-      { label: 'Who We Are (Leadership)', href: '/who-are-we' },
-      { label: 'Product Tour UI', href: '#product-tour' },
-      { label: 'Security & Trust Whitepaper', href: '/security' },
-      { label: 'PDPA Agreement (DPA)', href: '/dpa' },
-      { label: 'Case Studies', href: '#case-studies' },
-      { label: 'Compare vs Legacy', href: '#compare' },
+      { label: 'Maturity Audit Tool', href: '/audit', description: 'Free 5-minute PDPA & MAS TRM gap analysis', isRoute: true },
+      { label: 'Security & Trust Whitepaper', href: '/security', description: 'Zero-egress architecture, encryption & SOC 2', isRoute: true },
+      { label: 'Singapore PDPA Compliance', href: '#security', description: 'Table-bound DPIA & automated RoPA inventory' },
+      { label: 'Data Protection Agreement (DPA)', href: '/dpa', description: 'Statutory clauses for enterprise data intermediaries', isRoute: true },
     ],
   },
   {
-    category: 'Knowledge',
+    id: 'company',
+    label: 'Company',
     items: [
-      { label: 'Knowledge Center', href: '#knowledge-center' },
-      { label: 'Engineering Blog', href: '/blog' },
-      { label: 'FAQ', href: '#faq' },
+      { label: 'Who We Are', href: '/who-are-we', description: 'Executive leadership & board of governance', isRoute: true },
+      { label: 'Customer Case Studies', href: '#case-studies', description: 'Enterprise reference deployments' },
+      { label: 'Compare vs Legacy', href: '#compare', description: 'KaoinAI vs Atlan, Alation, and Collibra' },
+      { label: 'Pricing & Founding Cohort', href: '#pricing', description: 'Transparent tiers & $0 founding cohort' },
+    ],
+  },
+  {
+    id: 'resources',
+    label: 'Resources',
+    items: [
+      { label: 'Engineering & Compliance Blog', href: '/blog', description: 'Technical deep-dives on PDPA & AI data governance', isRoute: true },
+      { label: 'ROI & Cost Calculator', href: '#roi-calculator', description: 'Quantify labor and compliance risk savings' },
+      { label: 'Technical FAQ', href: '#faq', description: 'Architectural, deployment, and security answers' },
+      { label: 'Contact Advisory', href: '/contact', description: 'Direct consultant advisory & enterprise inquiries', isRoute: true },
     ],
   },
 ]
@@ -62,7 +68,8 @@ const mobileNavCategories = [
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [moreOpen, setMoreOpen] = useState(false)
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
+  const [openMobileCategory, setOpenMobileCategory] = useState<string | null>('platform')
   const [hasAnnouncement, setHasAnnouncement] = useState(true)
   const [activeSection, setActiveSection] = useState<string>('')
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -73,7 +80,7 @@ export default function Navigation() {
   const isContactPage = location.pathname === '/contact'
   const whatsappUrl = getWhatsAppUrl()
 
-  // Scroll detection for navbar background & ScrollSpy (RAF throttled to avoid layout thrashing)
+  // Scroll detection for navbar background & ScrollSpy
   useEffect(() => {
     let ticking = false
     let lastScrolledState = false
@@ -86,14 +93,13 @@ export default function Navigation() {
         setScrolled(isScrolledNow)
       }
 
-      // Only perform ScrollSpy on landing page
       if (location.pathname !== '/') {
         setActiveSection('')
         ticking = false
         return
       }
 
-      if (scrollY < 250) {
+      if (scrollY < 200) {
         setActiveSection('')
         ticking = false
         return
@@ -104,14 +110,16 @@ export default function Navigation() {
 
       const sectionIds = [
         'demo',
+        'product-tour',
         'features',
+        'integrations',
         'security',
         'case-studies',
         'compare',
         'how-it-works',
+        'roi-calculator',
         'audit',
         'pricing',
-        'knowledge-center',
         'faq',
       ]
 
@@ -142,12 +150,12 @@ export default function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [location.pathname])
 
-  // Close mobile menu on route change
+  // Close menus on route change
   const [prevPath, setPrevPath] = useState(location.pathname)
   if (prevPath !== location.pathname) {
     setPrevPath(location.pathname)
     setMobileMenuOpen(false)
-    setMoreOpen(false)
+    setActiveDropdown(null)
   }
 
   const scrollToAnchor = useCallback((id: string) => {
@@ -163,7 +171,7 @@ export default function Navigation() {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, href: string) => {
     e.preventDefault()
     setMobileMenuOpen(false)
-    setMoreOpen(false)
+    setActiveDropdown(null)
 
     if (href.startsWith('#')) {
       const id = href.replace('#', '')
@@ -177,32 +185,90 @@ export default function Navigation() {
     }
   }
 
-  const handleMoreEnter = () => {
+  const handleDropdownEnter = (pillarId: string) => {
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
-    setMoreOpen(true)
+    setActiveDropdown(pillarId)
   }
 
-  const handleMoreLeave = () => {
+  const handleDropdownLeave = () => {
     hoverTimeoutRef.current = setTimeout(() => {
-      setMoreOpen(false)
-    }, 180)
+      setActiveDropdown(null)
+    }, 150)
   }
 
-  const isMoreActive = moreLinks.some((item) => activeSection === item.href.replace('#', ''))
+  const handleTriggerKeyDown = (e: React.KeyboardEvent, pillarId: string) => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+      e.preventDefault()
+      if (activeDropdown === pillarId) {
+        setActiveDropdown(null)
+      } else {
+        setActiveDropdown(pillarId)
+        setTimeout(() => {
+          const first = document.querySelector<HTMLAnchorElement>(`#flyout-${pillarId} a`)
+          if (first) first.focus()
+        }, 50)
+      }
+    } else if (e.key === 'Escape') {
+      setActiveDropdown(null)
+    }
+  }
+
+  const handleItemKeyDown = (e: React.KeyboardEvent, pillar: NavPillar, index: number) => {
+    const total = pillar.items.length
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      const nextIdx = (index + 1) % total
+      const el = document.querySelector<HTMLAnchorElement>(`#flyout-${pillar.id} a[data-index="${nextIdx}"]`)
+      if (el) el.focus()
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      const prevIdx = (index - 1 + total) % total
+      const el = document.querySelector<HTMLAnchorElement>(`#flyout-${pillar.id} a[data-index="${prevIdx}"]`)
+      if (el) el.focus()
+    } else if (e.key === 'Escape') {
+      e.preventDefault()
+      setActiveDropdown(null)
+      const trigger = document.getElementById(`trigger-${pillar.id}`)
+      if (trigger) trigger.focus()
+    }
+  }
+
+  const isPillarActive = (pillar: NavPillar) => {
+    return pillar.items.some((item) => {
+      if (item.isRoute) {
+        if (item.href === '/who-are-we') {
+          return ['/who-are-we', '/about'].includes(location.pathname)
+        }
+        return location.pathname === item.href
+      }
+      return !isContactPage && activeSection === item.href.replace('#', '')
+    })
+  }
+
+  const getDropdownAlignmentClass = (id: string) => {
+    switch (id) {
+      case 'platform':
+        return 'left-0 translate-x-0'
+      case 'resources':
+        return 'right-0 left-auto translate-x-0'
+      default:
+        return 'left-1/2 -translate-x-1/2'
+    }
+  }
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled || mobileMenuOpen || moreOpen
+        scrolled || mobileMenuOpen || activeDropdown
           ? 'bg-white shadow-xs border-b border-purple-100/80'
           : 'bg-white/95 backdrop-blur-md border-b border-gray-100'
       }`}
-      style={{ backgroundColor: (scrolled || mobileMenuOpen || moreOpen) ? '#ffffff' : undefined }}
+      style={{ backgroundColor: (scrolled || mobileMenuOpen || activeDropdown) ? '#ffffff' : undefined }}
     >
       {hasAnnouncement && (
         <AnnouncementBar onDismiss={() => setHasAnnouncement(false)} />
       )}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 sm:py-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link 
@@ -211,205 +277,278 @@ export default function Navigation() {
               setMobileMenuOpen(false)
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
-            className="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded-lg shrink-0 mr-4"
+            className="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded-lg shrink-0 mr-2 xl:mr-4"
             aria-label="KaoinAI Home"
           >
-            <img fetchPriority="high" decoding="async" src="/logo.png" alt="KaoinAI Enterprise AI Data" width="160" height="36" className="h-8 sm:h-9 w-auto object-contain" />
+            <img 
+              fetchPriority="high" 
+              decoding="async" 
+              src="/logo.png" 
+              alt="KaoinAI Enterprise AI Data" 
+              width="160" 
+              height="36" 
+              className="h-8 sm:h-9 w-auto object-contain" 
+            />
           </Link>
 
-          {/* Desktop Horizontal Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-3 xl:gap-5">
-            {primaryNavLinks.map((link) => {
-              const linkId = link.href.replace('#', '')
-              const isActive = link.href.startsWith('/')
-                ? location.pathname === link.href || (link.href === '/who-are-we' && location.pathname === '/about')
-                : !isContactPage && activeSection === linkId
+          {/* Desktop 4-Pillar Horizontal Dropdown Navigation */}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2.5" aria-label="Main Navigation">
+            {NAVIGATION_TAXONOMY.map((pillar) => {
+              const active = isPillarActive(pillar)
+              const isOpen = activeDropdown === pillar.id
 
               return (
-                <a
-                  key={link.href}
-                  href={!isLandingPage && link.href.startsWith('#') ? '/' + link.href : link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className={`text-sm font-semibold tracking-wide transition-all cursor-pointer whitespace-nowrap px-3 py-1.5 rounded-xl ${
-                    isActive
-                      ? 'text-[#5b2d6e] font-bold bg-purple-100/70 border border-purple-200/80 shadow-2xs'
-                      : 'text-gray-600 hover:text-[#5b2d6e] hover:bg-purple-50/50'
-                  }`}
+                <div
+                  key={pillar.id}
+                  className="relative"
+                  onMouseEnter={() => handleDropdownEnter(pillar.id)}
+                  onMouseLeave={handleDropdownLeave}
                 >
-                  {link.label}
-                </a>
+                  <button
+                    id={`trigger-${pillar.id}`}
+                    type="button"
+                    onClick={() => setActiveDropdown(isOpen ? null : pillar.id)}
+                    onKeyDown={(e) => handleTriggerKeyDown(e, pillar.id)}
+                    className={`flex items-center gap-1 text-sm font-semibold tracking-wide transition-all cursor-pointer px-2.5 xl:px-3.5 py-1.5 rounded-xl ${
+                      active || isOpen
+                        ? 'text-[#5b2d6e] font-bold bg-purple-100/80 border border-purple-200 shadow-2xs'
+                        : 'text-gray-600 hover:text-[#5b2d6e] hover:bg-purple-50/60'
+                    }`}
+                    aria-haspopup="true"
+                    aria-expanded={isOpen}
+                    aria-controls={`flyout-${pillar.id}`}
+                  >
+                    <span>
+                      {pillar.shortLabel ? (
+                        <>
+                          {pillar.shortLabel}
+                          <span className="hidden xl:inline">
+                            {pillar.label.replace(pillar.shortLabel, '')}
+                          </span>
+                        </>
+                      ) : (
+                        pillar.label
+                      )}
+                    </span>
+                    <ChevronDown 
+                      size={14} 
+                      className={`transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} 
+                    />
+                  </button>
+
+                  {/* Dropdown Flyout Panel */}
+                  {isOpen && (
+                    <div
+                      id={`flyout-${pillar.id}`}
+                      role="menu"
+                      aria-labelledby={`trigger-${pillar.id}`}
+                      className={`absolute top-full pt-2 w-80 z-50 animate-in fade-in slide-in-from-top-1 duration-150 ${getDropdownAlignmentClass(pillar.id)}`}
+                      onMouseEnter={() => handleDropdownEnter(pillar.id)}
+                      onMouseLeave={handleDropdownLeave}
+                    >
+                      <div 
+                        className="bg-white rounded-2xl shadow-2xl border border-gray-200 p-2.5 space-y-1 ring-1 ring-black/5" 
+                        style={{ backgroundColor: '#ffffff', opacity: 1 }}
+                      >
+                        {pillar.items.map((item, idx) => {
+                          const isItemActive = item.isRoute
+                            ? location.pathname === item.href || (item.href === '/who-are-we' && location.pathname === '/about')
+                            : !isContactPage && activeSection === item.href.replace('#', '')
+
+                          return (
+                            <a
+                              key={item.label}
+                              data-index={idx}
+                              role="menuitem"
+                              href={!isLandingPage && item.href.startsWith('#') ? '/' + item.href : item.href}
+                              onClick={(e) => {
+                                setActiveDropdown(null)
+                                handleNavClick(e, item.href)
+                              }}
+                              onKeyDown={(e) => handleItemKeyDown(e, pillar, idx)}
+                              className={`block p-2.5 rounded-xl transition-colors group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
+                                isItemActive
+                                  ? 'bg-purple-50 border border-purple-100'
+                                  : 'hover:bg-purple-50/70'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between">
+                                <div className={`text-xs font-bold ${isItemActive ? 'text-[#5b2d6e]' : 'text-gray-900 group-hover:text-[#5b2d6e]'}`}>
+                                  {item.label}
+                                </div>
+                                {item.badge && (
+                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">
+                                    {item.badge}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-[11px] text-gray-500 line-clamp-1 mt-0.5">
+                                {item.description}
+                              </div>
+                            </a>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
               )
             })}
-
-            {/* Desktop "More" Dropdown Menu with Hover Intent */}
-            <div 
-              className="relative"
-              onMouseEnter={handleMoreEnter}
-              onMouseLeave={handleMoreLeave}
-            >
-              <button
-                type="button"
-                onClick={() => setMoreOpen(!moreOpen)}
-                className={`flex items-center gap-1 text-sm font-semibold tracking-wide transition-all cursor-pointer px-3 py-1.5 rounded-xl ${
-                  isMoreActive || moreOpen
-                    ? 'text-[#5b2d6e] font-bold bg-purple-100 border border-purple-200 shadow-2xs'
-                    : 'text-gray-600 hover:text-[#5b2d6e] hover:bg-purple-50/50'
-                }`}
-                aria-expanded={moreOpen}
-              >
-                <span>More</span>
-                <ChevronDown size={14} className={`transition-transform duration-200 ${moreOpen ? 'rotate-180' : ''}`} />
-              </button>
-
-              {moreOpen && (
-                <div 
-                  className="absolute top-full left-1/2 -translate-x-1/2 pt-2 w-80 z-50 animate-in fade-in slide-in-from-top-1 duration-150"
-                  onMouseEnter={handleMoreEnter}
-                  onMouseLeave={handleMoreLeave}
-                >
-                  <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 p-2.5 space-y-1 ring-1 ring-black/5" style={{ backgroundColor: '#ffffff', opacity: 1 }}>
-                    {moreLinks.map((item) => {
-                      const isItemActive = !isContactPage && activeSection === item.href.replace('#', '')
-                      return (
-                        <a
-                          key={item.href}
-                          href={!isLandingPage && item.href.startsWith('#') ? '/' + item.href : item.href}
-                          onClick={(e) => {
-                            setMoreOpen(false)
-                            handleNavClick(e, item.href)
-                          }}
-                          className={`block p-2.5 rounded-xl transition-colors group cursor-pointer ${
-                            isItemActive
-                              ? 'bg-purple-50 border border-purple-100'
-                              : 'hover:bg-purple-50/60'
-                          }`}
-                        >
-                          <div className={`text-xs font-bold ${isItemActive ? 'text-[#5b2d6e]' : 'text-gray-900 group-hover:text-[#5b2d6e]'}`}>
-                            {item.label}
-                          </div>
-                          <div className="text-[11px] text-gray-500 line-clamp-1">
-                            {item.description}
-                          </div>
-                        </a>
-                      )
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Contact Link */}
-            <Link
-              to="/contact"
-              className={`text-sm font-semibold tracking-wide transition-all cursor-pointer px-3 py-1.5 rounded-xl ${
-                isContactPage
-                  ? 'text-[#5b2d6e] font-bold bg-purple-100/70 border border-purple-200/80 shadow-2xs'
-                  : 'text-gray-600 hover:text-[#5b2d6e] hover:bg-purple-50/50'
-              }`}
-            >
-              Contact
-            </Link>
           </nav>
 
-            {/* Desktop Action Buttons */}
-            <div className="hidden lg:flex items-center gap-3">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={(e) => {
-                  e.currentTarget.href = getWhatsAppUrl()
-                  trackEvent('click_whatsapp', { number: WHATSAPP_NUMBER, location: 'navbar_badge' })
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-50 hover:bg-green-100 text-green-700 text-xs font-semibold border border-green-200/80 transition-colors"
-                title={`Chat with us directly on WhatsApp (${WHATSAPP_DISPLAY})`}
-              >
-                <svg className="w-3.5 h-3.5 fill-current text-[#25D366]" viewBox="0 0 24 24">
-                  <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.996.586 3.86 1.602 5.438L2 22l4.695-1.574A9.99 9.99 0 0 0 12.031 22C17.568 22 22 17.506 22 12.031 22 6.494 17.568 2 12.031 2zm0 18.281c-1.742 0-3.375-.5-4.781-1.375l-.344-.219-3.234 1.078 1.094-3.156-.234-.375A8.253 8.253 0 0 1 3.75 12.031c0-4.562 3.719-8.281 8.281-8.281 4.562 0 8.281 3.719 8.281 8.281 0 4.563-3.719 8.281-8.281 8.281zm4.844-6.172c-.266-.14-1.578-.781-1.828-.875-.25-.094-.438-.14-.625.14-.188.281-.719.875-.875 1.062-.156.188-.328.203-.594.078-.266-.125-1.125-.406-2.14-1.312-.797-.703-1.328-1.578-1.484-1.844-.156-.266-.016-.406.125-.531.125-.125.266-.328.406-.484.14-.156.188-.266.281-.438.094-.172.047-.328-.031-.469-.078-.14-.625-1.516-.859-2.078-.234-.563-.469-.484-.641-.484h-.547c-.188 0-.484.078-.734.344-.25.266-.969.953-.969 2.328 0 1.375 1 2.703 1.141 2.891.14.188 1.969 3.016 4.781 4.219.672.297 1.188.469 1.609.609.672.219 1.281.188 1.766.109.547-.078 1.578-.641 1.812-1.266.234-.625.234-1.156.156-1.266-.078-.109-.266-.172-.531-.312z" />
-                </svg>
-                <span>WhatsApp: {WHATSAPP_NUMBER}</span>
-              </a>
+          {/* Desktop Dual-Pathway Action Buttons */}
+          <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
+            {/* Secondary Fast-Lane: WhatsApp Contact */}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Chat with us directly on WhatsApp (${WHATSAPP_DISPLAY})`}
+              onClick={(e) => {
+                e.currentTarget.href = getWhatsAppUrl()
+                trackEvent('click_whatsapp', { number: WHATSAPP_NUMBER, location: 'navbar_badge' })
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-lg bg-green-50 hover:bg-green-100 text-green-700 text-xs font-semibold border border-green-200/80 transition-colors shrink-0"
+              title={`Chat directly on WhatsApp (${WHATSAPP_DISPLAY})`}
+            >
+              <svg className="w-3.5 h-3.5 fill-current text-[#25D366] shrink-0" viewBox="0 0 24 24">
+                <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.996.586 3.86 1.602 5.438L2 22l4.695-1.574A9.99 9.99 0 0 0 12.031 22C17.568 22 22 17.506 22 12.031 22 6.494 17.568 2 12.031 2zm0 18.281c-1.742 0-3.375-.5-4.781-1.375l-.344-.219-3.234 1.078 1.094-3.156-.234-.375A8.253 8.253 0 0 1 3.75 12.031c0-4.562 3.719-8.281 8.281-8.281 4.562 0 8.281 3.719 8.281 8.281 0 4.563-3.719 8.281-8.281 8.281zm4.844-6.172c-.266-.14-1.578-.781-1.828-.875-.25-.094-.438-.14-.625.14-.188.281-.719.875-.875 1.062-.156.188-.328.203-.594.078-.266-.125-1.125-.406-2.14-1.312-.797-.703-1.328-1.578-1.484-1.844-.156-.266-.016-.406.125-.531.125-.125.266-.328.406-.484.14-.156.188-.266.281-.438.094-.172.047-.328-.031-.469-.078-.14-.625-1.516-.859-2.078-.234-.563-.469-.484-.641-.484h-.547c-.188 0-.484.078-.734.344-.25.266-.969.953-.969 2.328 0 1.375 1 2.703 1.141 2.891.14.188 1.969 3.016 4.781 4.219.672.297 1.188.469 1.609.609.672.219 1.281.188 1.766.109.547-.078 1.578-.641 1.812-1.266.234-.625.234-1.156.156-1.266-.078-.109-.266-.172-.531-.312z" />
+              </svg>
+              <span className="hidden xl:inline">WhatsApp: {WHATSAPP_NUMBER}</span>
+            </a>
 
-              <Link
-                to="/contact"
-                onClick={() => trackEvent('click_cta', { location: 'navbar', label: 'Nav Book Consultation' })}
-                className="inline-flex items-center gap-1.5 bg-gradient-brand text-white hover:opacity-95 text-xs font-semibold px-4 sm:px-5 py-2 shadow-sm rounded-lg transition-all"
-              >
-<Calendar size={13} />
-                <span>Book Consultation</span>
-              </Link>
-            </div>
+            {/* Primary High-Intent: Calendar Booking */}
+            <Link
+              to="/contact"
+              onClick={() => trackEvent('click_cta', { location: 'navbar', label: 'Nav Book Consultation' })}
+              className="inline-flex items-center gap-1.5 bg-gradient-brand text-white hover:opacity-95 text-xs font-semibold px-3.5 xl:px-4 py-2 shadow-xs rounded-lg transition-all shrink-0"
+            >
+              <Calendar size={13} />
+              <span>Book Consultation</span>
+            </Link>
+          </div>
 
-            {/* Mobile Actions: WhatsApp quick icon + Mobile dropdown toggle */}
-            <div className="flex items-center gap-2 lg:hidden">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Chat on WhatsApp (${WHATSAPP_DISPLAY})`}
-                onClick={(e) => {
-                  e.currentTarget.href = getWhatsAppUrl()
-                  trackEvent('click_whatsapp', { number: WHATSAPP_NUMBER, location: 'mobile_nav_icon' })
-                }}
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-green-100 text-[#1da851] border border-green-300 shadow-sm active:scale-95 transition-transform"
-              >
-                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                  <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.996.586 3.86 1.602 5.438L2 22l4.695-1.574A9.99 9.99 0 0 0 12.031 22C17.568 22 22 17.506 22 12.031 22 6.494 17.568 2 12.031 2zm0 18.281c-1.742 0-3.375-.5-4.781-1.375l-.344-.219-3.234 1.078 1.094-3.156-.234-.375A8.253 8.253 0 0 1 3.75 12.031c0-4.562 3.719-8.281 8.281-8.281 4.562 0 8.281 3.719 8.281 8.281 0 4.563-3.719 8.281-8.281 8.281zm4.844-6.172c-.266-.14-1.578-.781-1.828-.875-.25-.094-.438-.14-.625.14-.188.281-.719.875-.875 1.062-.156.188-.328.203-.594.078-.266-.125-1.125-.406-2.14-1.312-.797-.703-1.328-1.578-1.484-1.844-.156-.266-.016-.406.125-.531.125-.125.266-.328.406-.484.14-.156.188-.266.281-.438.094-.172.047-.328-.031-.469-.078-.14-.625-1.516-.859-2.078-.234-.563-.469-.484-.641-.484h-.547c-.188 0-.484.078-.734.344-.25.266-.969.953-.969 2.328 0 1.375 1 2.703 1.141 2.891.14.188 1.969 3.016 4.781 4.219.672.297 1.188.469 1.609.609.672.219 1.281.188 1.766.109.547-.078 1.578-.641 1.812-1.266.234-.625.234-1.156.156-1.266-.078-.109-.266-.172-.531-.312z" />
-                </svg>
-              </a>
+          {/* Mobile Actions: WhatsApp Quick Icon + Menu Toggle */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Chat on WhatsApp (${WHATSAPP_DISPLAY})`}
+              onClick={(e) => {
+                e.currentTarget.href = getWhatsAppUrl()
+                trackEvent('click_whatsapp', { number: WHATSAPP_NUMBER, location: 'mobile_nav_icon' })
+              }}
+              className="w-10 h-10 flex items-center justify-center rounded-xl bg-green-100 text-[#1da851] border border-green-300 shadow-xs active:scale-95 transition-transform"
+            >
+              <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.996.586 3.86 1.602 5.438L2 22l4.695-1.574A9.99 9.99 0 0 0 12.031 22C17.568 22 22 17.506 22 12.031 22 6.494 17.568 2 12.031 2zm0 18.281c-1.742 0-3.375-.5-4.781-1.375l-.344-.219-3.234 1.078 1.094-3.156-.234-.375A8.253 8.253 0 0 1 3.75 12.031c0-4.562 3.719-8.281 8.281-8.281 4.562 0 8.281 3.719 8.281 8.281 0 4.563-3.719 8.281-8.281 8.281zm4.844-6.172c-.266-.14-1.578-.781-1.828-.875-.25-.094-.438-.14-.625.14-.188.281-.719.875-.875 1.062-.156.188-.328.203-.594.078-.266-.125-1.125-.406-2.14-1.312-.797-.703-1.328-1.578-1.484-1.844-.156-.266-.016-.406.125-.531.125-.125.266-.328.406-.484.14-.156.188-.266.281-.438.094-.172.047-.328-.031-.469-.078-.14-.625-1.516-.859-2.078-.234-.563-.469-.484-.641-.484h-.547c-.188 0-.484.078-.734.344-.25.266-.969.953-.969 2.328 0 1.375 1 2.703 1.141 2.891.14.188 1.969 3.016 4.781 4.219.672.297 1.188.469 1.609.609.672.219 1.281.188 1.766.109.547-.078 1.578-.641 1.812-1.266.234-.625.234-1.156.156-1.266-.078-.109-.266-.172-.531-.312z" />
+              </svg>
+            </a>
 
-              <button
-                type="button"
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-900 border border-gray-300 shadow-sm transition-colors"
-                aria-label={mobileMenuOpen ? 'Close navigation' : 'Open navigation'}
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              >
-                {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-              </button>
-            </div>
+            <button
+              type="button"
+              className="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-900 border border-gray-200 shadow-xs transition-colors"
+              aria-label={mobileMenuOpen ? 'Close navigation' : 'Open navigation'}
+              onClick={() => {
+                setMobileMenuOpen(!mobileMenuOpen)
+                if (!mobileMenuOpen) {
+                  // Pre-expand the active pillar or default to platform
+                  const active = NAVIGATION_TAXONOMY.find((p) => isPillarActive(p))
+                  setOpenMobileCategory(active ? active.id : 'platform')
+                }
+              }}
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
+      </div>
 
-        {/* Mobile Dropdown (Categorized Directory) */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-gray-100 bg-white px-4 py-4 space-y-4 shadow-xl border-b border-gray-200 animate-in fade-in slide-in-from-top-2 duration-200 max-h-[75vh] overflow-y-auto" style={{ backgroundColor: '#ffffff', opacity: 1 }}>
-            {mobileNavCategories.map((group) => (
-              <div key={group.category} className="space-y-1">
-                <div className="px-3 text-[10px] font-bold text-gray-400 uppercase tracking-wider">
-                  {group.category}
+      {/* Mobile Drawer (4-Pillar Accordion Hierarchy) */}
+      {mobileMenuOpen && (
+        <div 
+          className="lg:hidden border-t border-gray-100 bg-white px-4 py-3 shadow-xl border-b border-gray-200 animate-in fade-in slide-in-from-top-2 duration-200 max-h-[80vh] overflow-y-auto" 
+          style={{ backgroundColor: '#ffffff', opacity: 1 }}
+        >
+          <div className="space-y-2">
+            {NAVIGATION_TAXONOMY.map((pillar) => {
+              const isAccordionOpen = openMobileCategory === pillar.id
+              const active = isPillarActive(pillar)
+
+              return (
+                <div key={pillar.id} className="border border-gray-100 rounded-xl overflow-hidden bg-slate-50/50">
+                  {/* 44px Minimum Touch Target Accordion Header */}
+                  <button
+                    type="button"
+                    onClick={() => setOpenMobileCategory(isAccordionOpen ? null : pillar.id)}
+                    className={`w-full flex items-center justify-between px-3.5 py-3 text-left transition-colors min-h-[44px] ${
+                      active
+                        ? 'bg-purple-100/70 text-[#5b2d6e] font-bold'
+                        : 'text-gray-800 font-semibold hover:bg-purple-50/50'
+                    }`}
+                  >
+                    <span className="text-sm">{pillar.label}</span>
+                    <ChevronDown 
+                      size={16} 
+                      className={`text-gray-400 transition-transform duration-200 shrink-0 ${isAccordionOpen ? 'rotate-180 text-purple-700' : ''}`} 
+                    />
+                  </button>
+
+                  {/* Accordion Body */}
+                  {isAccordionOpen && (
+                    <div className="bg-white p-1 space-y-0.5 border-t border-gray-100 animate-in fade-in duration-150">
+                      {pillar.items.map((item) => {
+                        const isItemActive = item.isRoute
+                          ? location.pathname === item.href || (item.href === '/who-are-we' && location.pathname === '/about')
+                          : !isContactPage && activeSection === item.href.replace('#', '')
+
+                        return (
+                          <a
+                            key={item.label}
+                            href={!isLandingPage && item.href.startsWith('#') ? '/' + item.href : item.href}
+                            onClick={(e) => {
+                              handleNavClick(e, item.href)
+                              setMobileMenuOpen(false)
+                            }}
+                            className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold min-h-[44px] transition-colors ${
+                              isItemActive
+                                ? 'bg-purple-50 text-[#5b2d6e] font-bold'
+                                : 'text-gray-700 hover:text-[#5b2d6e] hover:bg-purple-50/60'
+                            }`}
+                          >
+                            <span>{item.label}</span>
+                            {item.badge && (
+                              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">
+                                {item.badge}
+                              </span>
+                            )}
+                          </a>
+                        )
+                      })}
+                    </div>
+                  )}
                 </div>
-                <div className="space-y-0.5">
-                  {group.items.map((link) => (
-                    <a
-                      key={link.label}
-                      href={!isLandingPage && link.href.startsWith('#') ? '/' + link.href : link.href}
-                      onClick={(e) => {
-                        handleNavClick(e, link.href)
-                        setMobileMenuOpen(false)
-                      }}
-                      className="block px-3 py-2 rounded-lg text-sm font-semibold text-gray-700 hover:text-[#5b2d6e] hover:bg-purple-50 transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ))}
-            <div className="pt-2 border-t border-gray-100 space-y-2">
-              <Link
-                to="/contact"
-                onClick={() => {
-                  setMobileMenuOpen(false)
-                  trackEvent('click_cta', { location: 'mobile_nav', label: 'Mobile Nav Book Consultation' })
-                }}
-                className="w-full flex items-center justify-center gap-2 bg-gradient-brand text-white text-xs font-semibold py-2.5 rounded-lg shadow-sm"
-              >
-<Calendar size={14} />
-                <span>Book 1-on-1 Consultation</span>
-              </Link>
-            </div>
+              )
+            })}
           </div>
-        )}
-      </header>
-    )
+
+          {/* Sticky Mobile Consultation Button */}
+          <div className="pt-3 mt-3 border-t border-gray-100 space-y-2">
+            <Link
+              to="/contact"
+              onClick={() => {
+                setMobileMenuOpen(false)
+                trackEvent('click_cta', { location: 'mobile_nav', label: 'Mobile Nav Book Consultation' })
+              }}
+              className="w-full flex items-center justify-center gap-2 bg-gradient-brand text-white text-xs font-semibold py-3 rounded-xl shadow-xs"
+            >
+              <Calendar size={14} />
+              <span>Book 1-on-1 Consultation</span>
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  )
 }
