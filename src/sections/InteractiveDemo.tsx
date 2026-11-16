@@ -14,7 +14,8 @@ import {
   Clock,
   CheckCircle2,
   ShieldCheck,
-  RefreshCw
+  RefreshCw,
+  ExternalLink
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { trackEvent } from '@/lib/analytics'
@@ -343,14 +344,26 @@ export default function InteractiveDemo() {
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 border border-purple-200 text-purple-700 text-xs font-semibold mb-4 shadow-xs">
             <Sparkles size={14} />
-            <span>Interactive Live Demo</span>
+            <span>Interactive Simulated Sandbox</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-purple-950 tracking-tight mb-4">
-            See KaoinAI in Action — Before Touching Your Database
+            See KaoinAI in Action (Simulation) — Before Touching Your Database
           </h2>
-          <p className="text-base sm:text-lg text-purple-900/70 leading-relaxed">
-            Select an enterprise scenario below. Watch how KaoinAI&apos;s AI-enhanced data catalog and database knowledgebase autonomously indexes schemas, synthesizes audit-ready definitions, and traces table-bound lineage in sub-second time.
+          <p className="text-base sm:text-lg text-purple-900/70 leading-relaxed mb-4">
+            This section is an interactive client-side <strong>simulation</strong> demonstrating how KaoinAI autonomously indexes schemas, synthesizes audit-ready definitions, and traces table-bound lineage without connecting to your production infrastructure.
           </p>
+          <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-purple-50 border border-purple-200/80 text-sm text-purple-950 shadow-xs">
+            <span className="text-purple-700 font-medium">Looking for the real production app?</span>
+            <a
+              href="https://app.kaoinai.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-bold text-purple-700 hover:text-purple-900 underline underline-offset-4"
+            >
+              app.kaoinai.com
+              <ExternalLink size={13} className="shrink-0" />
+            </a>
+          </div>
         </div>
 
         {/* Scenario Selectors - Generously Spaced */}
@@ -394,8 +407,18 @@ export default function InteractiveDemo() {
               <div className="w-3 h-3 rounded-full bg-amber-400/80" />
               <div className="w-3 h-3 rounded-full bg-emerald-400/80" />
               <span className="ml-2 font-mono text-xs text-slate-300 flex items-center gap-1.5">
-                <Terminal size={13} className="text-purple-400" /> kaoinai-agent // live_engine
+                <Terminal size={13} className="text-purple-400" /> kaoinai-agent // simulated_sandbox
               </span>
+              <a
+                href="https://app.kaoinai.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hidden sm:inline-flex items-center gap-1.5 ml-3 px-2.5 py-0.5 rounded-full text-[11px] font-mono text-purple-300 bg-purple-500/10 border border-purple-400/30 hover:bg-purple-500/20 hover:text-white transition-colors"
+                title="Launch Production App at app.kaoinai.com"
+              >
+                <span>Real app: app.kaoinai.com</span>
+                <ExternalLink size={10} />
+              </a>
             </div>
 
             {/* Performance metrics pill */}
