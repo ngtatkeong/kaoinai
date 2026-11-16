@@ -95,6 +95,15 @@ export type EventPayloads = {
     date: string;
     time: string;
     ref: string;
+    organization?: string;
+    database_engines?: string[];
+  };
+  select_ast_scenario: {
+    scenario_id: string;
+    engine: string;
+  };
+  toggle_theme: {
+    theme: 'dark' | 'light' | 'system';
   };
   copy_dpa_agreement: {
     type: string;

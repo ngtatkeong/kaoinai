@@ -278,10 +278,10 @@ export const leadershipTeam: TeamMember[] = [
     id: 'dennis-ng',
     name: 'Dennis Ng Teck Yow',
     chineseName: '黄德耀',
-    role: 'Chief Financial Officer (CFO)',
-    titleShort: 'CFO',
+    role: 'Chief Strategy and Finance Officer (CSFO)',
+    titleShort: 'CSFO',
     category: 'executive',
-    image: '/team/dennis-ng.jpg',
+    image: '/team/dennis-ng-v2.jpg',
     avatarBadge: 'Capital Markets & Fiscal Governance',
     priorExperienceBadge: 'Former Regional Controller & CFO, Gamuda (Middle East & Vietnam)',
     previousHistorySnippet:
@@ -313,11 +313,11 @@ export const leadershipTeam: TeamMember[] = [
       },
       {
         period: '2024 — Present',
-        role: 'Chief Financial Officer (CFO)',
+        role: 'Chief Strategy and Finance Officer (CSFO)',
         company: 'KaoinAI Pte. Ltd.',
         location: 'Singapore & International',
         description:
-          'Heads global corporate finance, investor syndication, multi-currency treasury operations, and cross-border fiscal architecture supporting KaoinAI’s international expansion.',
+          'Heads global corporate strategy, finance, investor syndication, multi-currency treasury operations, and cross-border fiscal architecture supporting KaoinAI’s international expansion.',
       },
     ],
     jd: {

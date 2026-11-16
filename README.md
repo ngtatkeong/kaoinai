@@ -1,73 +1,36 @@
-# React + TypeScript + Vite
+# KaoinAI Platform Blueprint
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## System Overview
+KaoinAI Platform is an enterprise marketing, product presentation, and compliance interactive web application for KaoinAI — an AI-enhanced data catalog and autonomous database governance system. Built with React 19, TypeScript, Vite, Tailwind CSS, and Radix UI, the application delivers high-performance landing experiences, interactive ROI calculators, compliance maturity audits (PDPA / MAS TRM / GDPR), and live synthetic SQL sanitization sandboxes.
 
-Currently, two official plugins are available:
+## Local Interface & Invariants
+- `vite.config.ts`: Vite 7 configuration exporting standard configuration object.
+  - Invariant: Path alias `@` MUST resolve to `<root>/src`.
+  - Invariant: Local dev server runs on port `3000` with base path `/`.
+- `tailwind.config.js`: Tailwind theme extensions defining design tokens, CSS variables, and animation keyframes.
+- `package.json`: Project manifest defining scripts (`dev`, `build`, `lint`, `preview`) and external dependencies.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Subdirectories & System Boundaries
+- [Source Code (`src`)](./src/README.md) - Application shell, client routing, pages, sections, hooks, and design system components.
+  - [UI Primitives (`src/components/ui`)](./src/components/ui/README.md) - Radix UI and Tailwind CSS primitive design system components.
+  - [Compound Components (`src/components`)](./src/components/README.md) - Modals, background canvases, and interactive UI widgets.
+  - [Hooks (`src/hooks`)](./src/hooks/README.md) - Custom React hooks for responsive breakpoint observation.
+  - [Core Utilities (`src/lib`)](./src/lib/README.md) - Shared telemetry tracking, class-name merging, and WhatsApp smart routing.
+  - [Pages (`src/pages`)](./src/pages/README.md) - Primary route destinations and legal agreements (Home, Audit, DPA, Blog, Contact, Security).
+  - [Page Sections (`src/sections`)](./src/sections/README.md) - Landing page modular sections, calculators, comparison matrices, and navigation.
+  - [Static Catalogs (`src/data`)](./src/data/README.md) - Static data schemas, blog article posts, and leadership bios.
+- [Desktop Dashboard (`desktop-dashboard`)](./desktop-dashboard/README.md) - Local hardware monitoring, deployment scripts, and headless browser live site verification probes.
+- [Utility Scripts (`scripts`)](./scripts/README.md) - Marketing copy audit scripts and verification tools.
 
-## React Compiler
+## Global Invariants
+- Zero Raw Data Ingress/Egress: No client component or build script replicates or transmits customer database schemas or PII to unauthorized external endpoints.
+- Single Source of Truth for Navigation & Routing: All application routing is declared declaratively in `src/App.tsx`.
+- Type Safety: TypeScript strict mode is enforced across all application components; build must cleanly pass `tsc -b`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Global Side Effects
+- Telemetry dispatch to Google Analytics 4, PostHog, and Plausible via `src/lib/analytics.ts`.
+- Outbound WhatsApp communications routing via `src/lib/whatsapp.ts`.
+- Local hardware polling and HTTP metrics exposure on port 7517 via `desktop-dashboard/pc_metrics.py`.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## System Verification
+- Run: `npm run build`

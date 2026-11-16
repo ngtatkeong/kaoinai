@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="refresh" content="300" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kaoinai.com · server status</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #30363d;
+    --fg: #e6edf3; --muted: #8b949e;
+    --green: #3fb950; --red: #f85149; --amber: #d29922; --blue: #58a6ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--fg);
+         font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+         font-size: 14px; line-height: 1.5; padding: 24px; }
+  .page { max-width: 1040px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; justify-content: space-between;
+           margin-bottom: 20px; flex-wrap: wrap; gap: 8px; }
+  h1 { font-size: 20px; font-weight: 600; }
+  h1 .dim { color: var(--muted); font-weight: 400; font-size: 14px; }
+  .updated { color: var(--muted); font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .card h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+             color: var(--muted); margin-bottom: 12px; }
+  .status { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
+  .dot.down { background: var(--red); }
+  .status .word { font-size: 18px; font-weight: 600; }
+  .kv { display: flex; justify-content: space-between; padding: 4px 0; font-size: 13px; }
+  .kv .k { color: var(--muted); }
+  .kv .v { font-variant-numeric: tabular-nums; }
+  .big { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .sub { color: var(--muted); font-size: 12px; }
+  .bar { height: 8px; background: #21262d; border-radius: 4px; overflow: hidden; margin: 8px 0; }
+  .bar i { display: block; height: 100%; background: var(--blue); }
+  .bar.warn i { background: var(--amber); }
+  .bar.crit i { background: var(--red); }
+  .spark { width: 100%; height: 48px; display: block; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 4px 0; border-bottom: 1px solid var(--border); }
+  td:last-child { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: none; }
+  .path { font-family: Consolas, monospace; font-size: 12px; }
+  .ok { color: var(--green); } .warn { color: var(--amber); } .bad { color: var(--red); }
+  .foot { margin-top: 20px; color: var(--muted); font-size: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>kaoinai.com <span class="dim">&middot; server status</span></h1>
+    <span class="updated" id="updated"></span>
+  </header>
+  <div class="grid">
+    <div class="card">
+      <h2>Website</h2>
+      <div class="status"><span class="dot" id="dot"></span><span class="word" id="word">&ndash;</span></div>
+      <div class="kv"><span class="k">HTTP status</span><span class="v" id="code">&ndash;</span></div>
+      <div class="kv"><span class="k">Latency</span><span class="v" id="lat">&ndash;</span></div>
+      <div class="kv"><span class="k">SSL certificate</span><span class="v" id="ssl">&ndash;</span></div>
+    </div>
+    <div class="card">
+      <h2>VPS disk</h2>
+      <div class="big" id="pct">&ndash;</div>
+      <div class="sub" id="dsub"></div>
+      <div class="bar" id="dbar"><i style="width:0%"></i></div>
+      <svg class="spark" id="spark" viewBox="0 0 300 48" preserveAspectRatio="none">
+        <polyline id="trend" fill="none" stroke="var(--blue)" stroke-width="1.5" points="" />
+      </svg>
+      <div class="sub" id="trange"></div>
+    </div>
+    <div class="card">
+      <h2>Backups</h2>
+      <div id="backups"></div>
+    </div>
+    <div class="card">
+      <h2>Nginx errors today</h2>
+      <div class="kv"><span class="k">Total</span><span class="v" id="errTotal">&ndash;</span></div>
+      <div class="kv"><span class="k">404s</span><span class="v" id="err404">&ndash;</span></div>
+      <div class="kv"><span class="k">5xx</span><span class="v" id="err5xx">&ndash;</span></div>
+      <div class="kv"><span class="k">Blocked scanners</span><span class="v" id="errBlocked">&ndash;</span></div>
+      <div class="kv"><span class="k">Failed services</span><span class="v" id="errSvc">&ndash;</span></div>
+      <h2 style="margin-top:14px">Top missing paths</h2>
+      <table id="top404"></table>
+    </div>
+  </div>
+  <div class="foot">Generated locally by Kimi Work &middot; auto-refreshes every 5 min &middot; full dashboard lives in the Kimi app</div>
+</div>
+<script>
+var D = {"generatedAt": "2026-10-14T04:21:05+00:00", "uptime": {"up": false, "statusCode": null, "latencyMs": 65, "sslDaysLeft": null}, "disk": {"usePct": 61.3, "usedGb": 58.8, "availGb": 37.0, "sizeGb": 95.8}, "trend": [{"t": 1790582353, "pct": 91.2}, {"t": 1790583409, "pct": 57.7}, {"t": 1790583652, "pct": 57.7}, {"t": 1790585456, "pct": 60.1}, {"t": 1790587262, "pct": 60.1}, {"t": 1790589065, "pct": 60.1}, {"t": 1790590868, "pct": 62.5}, {"t": 1790592671, "pct": 64.8}, {"t": 1790594444, "pct": 64.8}, {"t": 1790596246, "pct": 64.8}, {"t": 1790598050, "pct": 64.8}, {"t": 1790599853, "pct": 64.8}, {"t": 1790601656, "pct": 64.8}, {"t": 1790630445, "pct": 64.7}, {"t": 1790632249, "pct": 67.1}, {"t": 1790634054, "pct": 67.1}, {"t": 1790635858, "pct": 72.3}, {"t": 1790637661, "pct": 69.5}, {"t": 1790639464, "pct": 69.5}, {"t": 1790641267, "pct": 69.5}, {"t": 1790643070, "pct": 69.5}, {"t": 1790644843, "pct": 57.7}, {"t": 1790646647, "pct": 57.7}, {"t": 1790648451, "pct": 57.7}, {"t": 1790650255, "pct": 57.8}, {"t": 1790652059, "pct": 57.8}, {"t": 1790653868, "pct": 57.8}, {"t": 1790655642, "pct": 60.1}, {"t": 1790657460, "pct": 67.2}, {"t": 1790659263, "pct": 67.2}, {"t": 1790661067, "pct": 67.2}, {"t": 1790662869, "pct": 67.2}, {"t": 1790664644, "pct": 67.2}, {"t": 1790666447, "pct": 67.2}, {"t": 1790668250, "pct": 67.2}, {"t": 1790670053, "pct": 67.2}, {"t": 1790671856, "pct": 67.2}, {"t": 1790673660, "pct": 67.2}, {"t": 1790675463, "pct": 67.2}, {"t": 1790677264, "pct": 67.3}, {"t": 1790679054, "pct": 67.3}, {"t": 1790680857, "pct": 67.3}, {"t": 1790682660, "pct": 67.3}, {"t": 1790684462, "pct": 67.3}, {"t": 1790686265, "pct": 67.3}, {"t": 1790688069, "pct": 67.3}, {"t": 1790689842, "pct": 67.3}, {"t": 1790691645, "pct": 67.3}, {"t": 1790693448, "pct": 67.3}, {"t": 1790695254, "pct": 67.3}, {"t": 1790697057, "pct": 67.2}, {"t": 1790698860, "pct": 67.2}, {"t": 1790700663, "pct": 67.2}, {"t": 1790702466, "pct": 67.2}, {"t": 1790704270, "pct": 67.2}, {"t": 1790706043, "pct": 67.2}, {"t": 1790707846, "pct": 67.2}, {"t": 1790709649, "pct": 67.2}, {"t": 1790711451, "pct": 67.2}, {"t": 1790713254, "pct": 67.2}, {"t": 1790715057, "pct": 67.2}, {"t": 1790716861, "pct": 67.2}, {"t": 1790718664, "pct": 67.2}, {"t": 1790720467, "pct": 67.2}, {"t": 1790722270, "pct": 67.2}, {"t": 1790724043, "pct": 67.2}, {"t": 1790725846, "pct": 67.3}, {"t": 1790727649, "pct": 67.3}, {"t": 1790729453, "pct": 67.4}, {"t": 1790731262, "pct": 57.9}, {"t": 1790733066, "pct": 60.3}, {"t": 1790734869, "pct": 60.3}, {"t": 1790736642, "pct": 60.3}, {"t": 1790738445, "pct": 65.6}, {"t": 1790740248, "pct": 63.3}, {"t": 1790742051, "pct": 63.9}, {"t": 1790743854, "pct": 63.9}, {"t": 1790745658, "pct": 64.6}, {"t": 1790747462, "pct": 64.2}, {"t": 1790749266, "pct": 64.2}, {"t": 1790751069, "pct": 64.2}, {"t": 1790752842, "pct": 64.2}, {"t": 1790754645, "pct": 64.2}, {"t": 1790756448, "pct": 64.2}, {"t": 1790758251, "pct": 64.1}, {"t": 1790760054, "pct": 64.2}, {"t": 1790761858, "pct": 64.2}, {"t": 1790763661, "pct": 64.2}, {"t": 1790765464, "pct": 64.3}, {"t": 1790767267, "pct": 64.3}, {"t": 1790769070, "pct": 64.3}, {"t": 1790770843, "pct": 64.3}, {"t": 1790772646, "pct": 64.3}, {"t": 1790774449, "pct": 64.3}, {"t": 1790776252, "pct": 64.3}, {"t": 1790778055, "pct": 64.3}, {"t": 1790779858, "pct": 64.3}, {"t": 1790781661, "pct": 64.3}, {"t": 1790783464, "pct": 64.2}, {"t": 1790785267, "pct": 64.2}, {"t": 1790814069, "pct": 66.7}, {"t": 1790815842, "pct": 72.4}, {"t": 1790817645, "pct": 71.4}, {"t": 1790819448, "pct": 59.6}, {"t": 1790821251, "pct": 59.6}, {"t": 1790823054, "pct": 58.3}, {"t": 1790824857, "pct": 60.7}, {"t": 1790826660, "pct": 60.7}, {"t": 1790828463, "pct": 60.7}, {"t": 1790830266, "pct": 65.4}, {"t": 1790832069, "pct": 70.9}, {"t": 1790833843, "pct": 71.4}, {"t": 1790835661, "pct": 71.4}, {"t": 1790837448, "pct": 71.4}, {"t": 1790839266, "pct": 74.8}, {"t": 1790841054, "pct": 76.2}, {"t": 1790842842, "pct": 78.5}, {"t": 1790844660, "pct": 85.4}, {"t": 1790846448, "pct": 87.3}, {"t": 1790848266, "pct": 90.3}, {"t": 1790850054, "pct": 85.7}, {"t": 1790851842, "pct": 85.7}, {"t": 1790853660, "pct": 85.7}, {"t": 1790855447, "pct": 85.7}, {"t": 1790857265, "pct": 85.7}, {"t": 1790859053, "pct": 85.7}, {"t": 1790860871, "pct": 85.7}, {"t": 1790862658, "pct": 85.7}, {"t": 1790864446, "pct": 85.7}, {"t": 1790866264, "pct": 85.7}, {"t": 1790868051, "pct": 85.7}, {"t": 1790869869, "pct": 85.6}, {"t": 1790871657, "pct": 68.6}, {"t": 1790873445, "pct": 69.6}, {"t": 1790875263, "pct": 69.6}, {"t": 1790877050, "pct": 69.6}, {"t": 1790878868, "pct": 69.6}, {"t": 1790880656, "pct": 69.6}, {"t": 1790882443, "pct": 69.6}, {"t": 1790884261, "pct": 69.6}, {"t": 1790886048, "pct": 69.6}, {"t": 1790887866, "pct": 69.6}, {"t": 1790889654, "pct": 69.6}, {"t": 1790891441, "pct": 69.6}, {"t": 1790893259, "pct": 69.6}, {"t": 1790895047, "pct": 69.6}, {"t": 1790896864, "pct": 69.6}, {"t": 1790898652, "pct": 69.6}, {"t": 1790900470, "pct": 69.6}, {"t": 1790902258, "pct": 69.6}, {"t": 1790904045, "pct": 69.6}, {"t": 1790905863, "pct": 60.2}, {"t": 1790907651, "pct": 61.7}, {"t": 1790909469, "pct": 64.0}, {"t": 1790911257, "pct": 62.6}, {"t": 1790913045, "pct": 62.6}, {"t": 1790914863, "pct": 62.6}, {"t": 1790916651, "pct": 62.6}, {"t": 1790918469, "pct": 62.6}, {"t": 1790920257, "pct": 62.6}, {"t": 1790922045, "pct": 62.6}, {"t": 1790923862, "pct": 65.0}, {"t": 1790925665, "pct": 65.0}, {"t": 1790927469, "pct": 65.0}, {"t": 1790929242, "pct": 65.0}, {"t": 1790931045, "pct": 67.3}, {"t": 1790932848, "pct": 67.3}, {"t": 1790934651, "pct": 67.3}, {"t": 1790936454, "pct": 67.3}, {"t": 1790938257, "pct": 67.3}, {"t": 1790940060, "pct": 67.3}, {"t": 1790941863, "pct": 67.3}, {"t": 1790943666, "pct": 67.3}, {"t": 1790945469, "pct": 67.3}, {"t": 1790947242, "pct": 67.3}, {"t": 1790949045, "pct": 67.3}, {"t": 1790950848, "pct": 67.3}, {"t": 1790952651, "pct": 69.1}, {"t": 1790954454, "pct": 67.3}, {"t": 1790995866, "pct": 60.2}, {"t": 1790997669, "pct": 58.8}, {"t": 1790999443, "pct": 58.8}, {"t": 1791001246, "pct": 58.7}, {"t": 1791003050, "pct": 58.7}, {"t": 1791004853, "pct": 58.7}, {"t": 1791006656, "pct": 58.7}, {"t": 1791008459, "pct": 58.8}, {"t": 1791010262, "pct": 58.8}, {"t": 1791012066, "pct": 58.8}, {"t": 1791013869, "pct": 58.8}, {"t": 1791015642, "pct": 58.8}, {"t": 1791017446, "pct": 58.8}, {"t": 1791019249, "pct": 58.8}, {"t": 1791021052, "pct": 58.8}, {"t": 1791022856, "pct": 58.8}, {"t": 1791024659, "pct": 58.8}, {"t": 1791026462, "pct": 58.8}, {"t": 1791028265, "pct": 58.8}, {"t": 1791030068, "pct": 58.8}, {"t": 1791031871, "pct": 58.8}, {"t": 1791033644, "pct": 58.8}, {"t": 1791035447, "pct": 58.8}, {"t": 1791037251, "pct": 58.8}, {"t": 1791039054, "pct": 58.8}, {"t": 1791040858, "pct": 58.8}, {"t": 1791042661, "pct": 58.7}, {"t": 1791044464, "pct": 58.7}, {"t": 1791046268, "pct": 58.7}, {"t": 1791048042, "pct": 58.7}, {"t": 1791049845, "pct": 58.7}, {"t": 1791051649, "pct": 58.7}, {"t": 1791053453, "pct": 58.7}, {"t": 1791055256, "pct": 58.7}, {"t": 1791057060, "pct": 58.7}, {"t": 1791058863, "pct": 58.7}, {"t": 1791060667, "pct": 58.7}, {"t": 1791062470, "pct": 58.7}, {"t": 1791064244, "pct": 58.7}, {"t": 1791066047, "pct": 58.7}, {"t": 1791067850, "pct": 58.7}, {"t": 1791069654, "pct": 58.7}, {"t": 1791071457, "pct": 58.7}, {"t": 1791076842, "pct": 58.8}, {"t": 1791078646, "pct": 58.8}, {"t": 1791080449, "pct": 58.8}, {"t": 1791082252, "pct": 60.2}, {"t": 1791084055, "pct": 58.8}, {"t": 1791085859, "pct": 58.8}, {"t": 1791087663, "pct": 58.8}, {"t": 1791089468, "pct": 58.8}, {"t": 1791091271, "pct": 58.8}, {"t": 1791093044, "pct": 58.8}, {"t": 1791094848, "pct": 58.8}, {"t": 1791096651, "pct": 58.8}, {"t": 1791098454, "pct": 58.8}, {"t": 1791100257, "pct": 58.8}, {"t": 1791102060, "pct": 58.8}, {"t": 1791103863, "pct": 58.8}, {"t": 1791105666, "pct": 58.8}, {"t": 1791107469, "pct": 58.8}, {"t": 1791109242, "pct": 58.8}, {"t": 1791937257, "pct": 59.6}, {"t": 1791939061, "pct": 59.7}, {"t": 1791940864, "pct": 59.4}, {"t": 1791942667, "pct": 59.5}, {"t": 1791944470, "pct": 59.5}, {"t": 1791946256, "pct": 62.5}, {"t": 1791948059, "pct": 61.3}, {"t": 1791949862, "pct": 61.4}, {"t": 1791951665, "pct": 61.3}], "backups": [{"name": "Secretary DB", "status": "ok", "statusText": "nightly dump ok \u00b7 463 KB \u00b7 off-site", "ageHours": 25.1}], "errors": {"today": 0, "notFound": 0, "serverErr": 0, "forbidden": 0, "failedUnits": 0, "top404": []}};
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fmtAgo(h){if(h==null)return'';if(h<1)return Math.round(h*60)+'m ago';if(h<48)return Math.round(h)+'h ago';return Math.round(h/24)+'d ago';}
+function fmtWhen(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});}
+
+document.getElementById('updated').textContent = 'updated ' + fmtWhen(D.generatedAt);
+
+// website
+var up = D.uptime.up;
+document.getElementById('dot').className = 'dot' + (up ? '' : ' down');
+document.getElementById('word').textContent = up ? 'Online' : 'DOWN';
+document.getElementById('word').className = 'word ' + (up ? 'ok' : 'bad');
+document.getElementById('code').textContent = D.uptime.statusCode != null ? D.uptime.statusCode : '–';
+document.getElementById('lat').textContent = D.uptime.latencyMs != null ? D.uptime.latencyMs + ' ms' : '–';
+var ssl = document.getElementById('ssl');
+var days = D.uptime.sslDaysLeft;
+ssl.textContent = days != null ? days + ' days left' : '–';
+ssl.className = 'v ' + (days != null && days < 14 ? 'warn' : 'ok');
+
+// disk
+var d = D.disk;
+document.getElementById('pct').textContent = d.usePct + '%';
+document.getElementById('dsub').textContent = d.usedGb + ' of ' + d.sizeGb + ' GB used · ' + d.availGb + ' GB free';
+var bar = document.getElementById('dbar');
+bar.className = 'bar' + (d.usePct >= 90 ? ' crit' : d.usePct >= 75 ? ' warn' : '');
+bar.firstElementChild.style.width = d.usePct + '%';
+var tr = D.trend || [];
+if (tr.length >= 2) {
+  var pcts = tr.map(function(p){return p.pct;});
+  var min = Math.min.apply(null,pcts), max = Math.max.apply(null,pcts), span = (max-min)||1;
+  var pts = tr.map(function(p,i){
+    var x = (i/(tr.length-1))*300;
+    var y = 4 + (1-(p.pct-min)/span)*40;
+    return x.toFixed(1)+','+y.toFixed(1);
+  }).join(' ');
+  document.getElementById('trend').setAttribute('points', pts);
+  document.getElementById('trange').textContent = 'range ' + min.toFixed(1) + '–' + max.toFixed(1) + '% over ' + tr.length + ' checks';
+} else {
+  document.getElementById('trange').textContent = 'trend builds over the first day';
+}
+
+// backups
+document.getElementById('backups').innerHTML = (D.backups||[]).map(function(b){
+  var cls = b.status==='ok' ? 'ok' : (b.status==='stale' ? 'warn' : 'bad');
+  return '<div class="kv"><span class="k">' + esc(b.name) + '</span><span class="v ' + cls + '">' +
+         esc(b.statusText) + (b.ageHours!=null ? ' · ' + fmtAgo(b.ageHours) : '') + '</span></div>';
+}).join('') || '<div class="sub">none</div>';
+
+// errors
+var c = D.errors;
+document.getElementById('errTotal').textContent = c.today;
+document.getElementById('err404').textContent = c.notFound;
+document.getElementById('err5xx').textContent = c.serverErr;
+document.getElementById('errBlocked').textContent = c.forbidden;
+document.getElementById('errSvc').textContent = c.failedUnits;
+document.getElementById('top404').innerHTML = (c.top404||[]).map(function(x){
+  return '<tr><td class="path">' + esc(x.path) + '</td><td>×' + esc(x.count) + '</td></tr>';
+}).join('');
+</script>
+</body>
+</html>

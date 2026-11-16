@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaoinAI Desktop Hub</title>
+<style>
+:root { --bg:#0b0e14; --panel:#12161f; --line:#1e2432; --txt:#e8ecf4; --dim:#8a93a6; --blue:#2b6cff; --cyan:#19c2ff; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--txt); min-height:100vh;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 500px at 80% -10%, rgba(43,108,255,.10), transparent),
+                   radial-gradient(900px 400px at -10% 110%, rgba(25,194,255,.07), transparent); }
+.wrap { max-width:1100px; margin:0 auto; padding:34px 22px 60px; }
+.top { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:26px; flex-wrap:wrap; gap:10px; }
+.brand { display:flex; align-items:center; gap:12px; }
+.logo { width:40px; height:40px; border-radius:11px;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:20px; color:#fff; }
+.brand b { font-size:19px; }
+.brand small { display:block; color:var(--dim); font-size:12px; margin-top:1px; }
+.clock { text-align:right; }
+.clock .time { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; }
+.clock .date { color:var(--dim); font-size:13px; }
+.grid { display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:16px; }
+@media (max-width:980px) { .grid { grid-template-columns:1fr 1fr; } }
+@media (max-width:820px) { .grid { grid-template-columns:1fr; } }
+.wide { grid-column:1 / -1; }
+.wide .mgrid { grid-template-columns:repeat(6,1fr); }
+.wide .metric:nth-child(3n+2) { border-left:none; border-right:none; }
+.wide .metric { border-right:1px solid var(--line); }
+.wide .metric:nth-child(6n) { border-right:none; }
+@media (max-width:820px) { .wide .mgrid { grid-template-columns:repeat(3,1fr); } }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.ptitle { padding:13px 18px; font-size:12px; font-weight:700; color:var(--dim);
+  text-transform:uppercase; letter-spacing:.8px; border-bottom:1px solid var(--line);
+  display:flex; justify-content:space-between; align-items:center; }
+.ptitle .live { color:#2ea44f; font-size:11px; text-transform:none; letter-spacing:0; display:flex; align-items:center; gap:6px; }
+.live::before { content:""; width:7px; height:7px; border-radius:50%; background:#2ea44f; animation:blink 2s infinite; }
+@keyframes blink { 50% { opacity:.35; } }
+.mgrid { display:grid; grid-template-columns:repeat(3,1fr); }
+.metric { padding:14px 18px; border-bottom:1px solid var(--line); }
+.metric:nth-child(3n+2) { border-left:1px solid var(--line); border-right:1px solid var(--line); }
+.mv { font-size:19px; font-weight:700; font-variant-numeric:tabular-nums; }
+.ml { color:var(--dim); font-size:11.5px; margin-top:2px; }
+.meter { height:4px; background:#1c2230; border-radius:2px; margin-top:8px; overflow:hidden; }
+.mfill { height:100%; border-radius:2px; transition:width .6s ease; }
+.svc { display:flex; align-items:center; gap:9px; padding:9px 18px; font-size:13.5px; border-bottom:1px solid var(--line); }
+.svc:last-child { border-bottom:none; }
+.dot { width:8px; height:8px; border-radius:50%; flex:none; }
+.okd { background:#2ea44f; } .badd { background:#d64545; }
+.svc .sname { flex:1; }
+.svc .sval { color:var(--dim); font-size:12.5px; }
+.ev { padding:11px 18px; border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:baseline; }
+.ev:last-child { border-bottom:none; }
+.ev .when { color:var(--cyan); font-size:12.5px; font-weight:600; white-space:nowrap; min-width:88px; font-variant-numeric:tabular-nums; }
+.ev .what { font-size:13.5px; }
+.ev.all .when { color:#b48cff; }
+.none { padding:22px 18px; color:var(--dim); font-size:13.5px; text-align:center; }
+.links { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin-top:16px; }
+a.tile { display:flex; flex-direction:column; gap:6px; padding:15px 16px; text-decoration:none;
+  background:var(--panel); border:1px solid var(--line); border-radius:13px; color:var(--txt);
+  transition:transform .12s ease, border-color .12s ease; }
+a.tile:hover { transform:translateY(-2px); border-color:var(--blue); }
+a.tile .ic { font-size:19px; }
+a.tile .t { font-size:13.5px; font-weight:600; }
+a.tile .s { color:var(--dim); font-size:11.5px; }
+.foot { color:var(--dim); font-size:12px; margin-top:20px; text-align:center; }
+.err { color:#ff9a9a; font-size:12.5px; padding:12px 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">K</div>
+      <div><b>KaoinAI Desktop Hub</b><small>VPS · Calendar · Quick access</small></div>
+    </div>
+    <div class="clock"><div class="time" id="clock">--:--</div><div class="date" id="date">—</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="ptitle">VPS · 187.77.154.93 <span class="live">live · 60s</span></div>
+      <div class="mgrid" id="metrics"></div>
+      <div id="services"></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">KaoinAI Work Calendar <span class="live">auto · 10 min</span></div>
+      <div id="events"><div class="none">Loading…</div></div>
+    </div>
+    <div class="panel">
+      <div class="ptitle">Site Health <span class="live">probe · 5 min</span></div>
+      <iframe src="site-status.html" title="kaoinai.com render probe" scrolling="no"
+        style="width:100%;height:120px;border:none;background:transparent;display:block"></iframe>
+    </div>
+    <div class="panel wide">
+      <div class="ptitle">This PC <span class="live">live · 5s</span></div>
+      <div class="mgrid" id="pcmetrics"><div class="none" style="grid-column:1/-1">Waiting for local metrics service…<br><small style="color:var(--dim)">It starts automatically at Windows login. Missing? Double-click “KaoinAI PC Metrics” in your Startup folder.</small></div></div>
+    </div>
+  </div>
+
+  <div class="links">
+    <a class="tile" href="https://mail.google.com"><span class="ic">✉️</span><span class="t">Gmail</span><span class="s">tk.ng@kaoinai.com</span></a>
+    <a class="tile" href="https://calendar.google.com"><span class="ic">📅</span><span class="t">Google Calendar</span><span class="s">full calendar view</span></a>
+    <a class="tile" href="https://web.whatsapp.com"><span class="ic">💬</span><span class="t">WhatsApp Web</span><span class="s">messages</span></a>
+    <a class="tile" href="https://dashboard.kaoinai.com"><span class="ic">📊</span><span class="t">Status Page</span><span class="s">public status · shareable</span></a>
+    <a class="tile" href="https://kaoinai.com"><span class="ic">🌐</span><span class="t">kaoinai.com</span><span class="s">main site</span></a>
+    <a class="tile" href="https://platform.deepseek.com/usage"><span class="ic">🤖</span><span class="t">DeepSeek Usage</span><span class="s">LLM balance &amp; spend</span></a>
+  </div>
+
+  <div class="foot">Data: <a href="https://dashboard.kaoinai.com" style="color:#5b8def;text-decoration:none">dashboard.kaoinai.com</a> · calendar via public iCal · page refreshes itself</div>
+</div>
+
+<script>
+const DATA_URL = "https://dashboard.kaoinai.com/data.json";
+const CAL_URL = "https://dashboard.kaoinai.com/calendar.ics";
+
+/* ---- clock ---- */
+function tickClock() {
+  const n = new Date();
+  document.getElementById("clock").textContent =
+    n.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+  document.getElementById("date").textContent =
+    n.toLocaleDateString([], {weekday:"long", year:"numeric", month:"long", day:"numeric"});
+}
+tickClock(); setInterval(tickClock, 10000);
+
+/* ---- VPS metrics ---- */
+function meter(pct) {
+  if (pct == null) return "";
+  const c = pct < 70 ? "#2ea44f" : (pct < 90 ? "#d4a72c" : "#d64545");
+  return `<div class="meter"><div class="mfill" style="width:${pct}%;background:${c}"></div></div>`;
+}
+function metric(label, value, pct) {
+  return `<div class="metric"><div class="mv">${value}</div><div class="ml">${label}</div>${meter(pct)}</div>`;
+}
+async function loadVps() {
+  try {
+    const d = await (await fetch(DATA_URL, {cache:"no-store"})).json();
+    const m = d.metrics || {};
+    const pct = v => v == null ? null : Math.round(v);
+    document.getElementById("metrics").innerHTML =
+      metric("Response", d.web && d.web.ms != null ? d.web.ms + " ms" : "—") +
+      metric("Load (1m)", m.load1 != null ? m.load1.toFixed(2) : "—") +
+      metric("Uptime", m.uptimeDays != null ? m.uptimeDays + " d" : "—") +
+      metric("Memory", m.memPercent != null ? pct(m.memPercent) + "%" : "—", m.memPercent) +
+      metric("Disk", m.diskPercent != null ? pct(m.diskPercent) + "%" : "—", m.diskPercent) +
+      metric("SSL cert", d.certDaysLeft != null ? d.certDaysLeft + " d left" : "—");
+    const svcNames = {web:"kaoinai.com website", nginx:"nginx", secretary:"AI Secretary",
+                      postgresql:"PostgreSQL", docker:"Docker"};
+    document.getElementById("services").innerHTML = Object.keys(svcNames).map(k => {
+      const ok = !!(d.services && d.services[k]);
+      return `<div class="svc"><span class="dot ${ok ? "okd" : "badd"}"></span><span class="sname">${svcNames[k]}</span><span class="sval">${ok ? "operational" : "down"}</span></div>`;
+    }).join("");
+  } catch (e) {
+    document.getElementById("metrics").innerHTML = `<div class="err">Could not reach dashboard.kaoinai.com — check your connection.</div>`;
+  }
+}
+loadVps(); setInterval(loadVps, 60000);
+
+/* ---- calendar ---- */
+function parseDt(line) {
+  const m = line.match(/^(DTSTART|DTEND)[^:]*:(\d{8})T?(\d{6})?Z?$/);
+  if (!m) return null;
+  const digits = m[2] + (m[3] || "000000");
+  const y = +digits.slice(0,4), mo = +digits.slice(4,6) - 1, da = +digits.slice(6,8);
+  const h = +digits.slice(8,10), mi = +digits.slice(10,12);
+  const isUtc = /Z$/.test(line) && m[3];
+  const d = new Date(y, mo, da, h, mi);
+  if (isUtc) d.setTime(d.getTime() - d.getTimezoneOffset() * 60000);
+  return d;
+}
+async function loadCal() {
+  const box = document.getElementById("events");
+  try {
+    const text = await (await fetch(CAL_URL, {cache:"no-store"})).text();
+    const now = new Date(); now.setHours(0,0,0,0);
+    const horizon = new Date(now); horizon.setDate(horizon.getDate() + 7);
+    const evs = [];
+    for (const block of text.split("BEGIN:VEVENT").slice(1)) {
+      const get = p => {
+        const m = block.match(new RegExp("^" + p + "[^\\n]*?(?:\\n[ \\t][^\\n]*)*", "m"));
+        return m ? m[0].replace(/\n[ \t]/g, "").trim() : null;
+      };
+      const dtLine = get("DTSTART");
+      if (!dtLine) continue;
+      const start = parseDt(dtLine);
+      if (!start || start < now || start >= horizon) continue;
+      let summary = (get("SUMMARY") || "Busy").replace(/^SUMMARY[^:]*:/, "");
+      // unfold simple escapes
+      summary = summary.replace(/\\,/g, ",").replace(/\\n/g, " · ");
+      const allDay = !/T\d{6}/.test(dtLine);
+      evs.push({start, summary, allDay});
+    }
+    evs.sort((a, b) => a.start - b.start);
+    const today = new Date(); today.setHours(0,0,0,0);
+    if (!evs.length) { box.innerHTML = `<div class="none">No events in the next 7 days.</div>`; return; }
+    box.innerHTML = evs.slice(0, 10).map(e => {
+      const sameDay = e.start.toDateString() === today.toDateString();
+      const when = e.allDay
+        ? (sameDay ? "Today" : e.start.toLocaleDateString([], {weekday:"short", month:"short", day:"numeric"})) + " · all day"
+        : (sameDay
+            ? "Today " + e.start.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})
+            : e.start.toLocaleDateString([], {weekday:"short", month:"short", day:"numeric"}) + " " +
+              e.start.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}));
+      return `<div class="ev${e.allDay ? " all" : ""}"><span class="when">${when}</span><span class="what">${e.summary}</span></div>`;
+    }).join("");
+  } catch (e) {
+    box.innerHTML = `<div class="none">Calendar unavailable right now.</div>`;
+  }
+}
+loadCal(); setInterval(loadCal, 600000);
+
+/* ---- this PC (local metrics endpoint) ---- */
+const PC_URL = "http://127.0.0.1:7517/pc.json";
+let pcWarned = false;
+async function loadPc() {
+  const box = document.getElementById("pcmetrics");
+  try {
+    const d = await (await fetch(PC_URL, {cache:"no-store"})).json();
+    const g = d.gpu;
+    const gpuMemPct = g && g.memTotal ? Math.round(g.memUsed * 100 / g.memTotal) : null;
+    box.innerHTML =
+      metric("CPU", d.cpu != null ? Math.round(d.cpu) + "%" : "—", d.cpu) +
+      metric("Memory", d.mem != null ? Math.round(d.mem) + "%" : "—", d.mem) +
+      metric("Disk C:", d.disk != null ? Math.round(d.disk) + "%" : "—", d.disk) +
+      metric("GPU", g ? Math.round(g.util) + "%" : "n/a", g ? g.util : null) +
+      metric("GPU memory", g ? gpuMemPct + "%" : "n/a", gpuMemPct) +
+      metric("GPU temp", g ? Math.round(g.temp) + "°C" : "n/a");
+  } catch (e) {
+    if (!pcWarned) {
+      box.innerHTML = `<div class="err" style="grid-column:1/-1">Local metrics service not running — it auto-starts at Windows login.</div>`;
+      pcWarned = true;
+    }
+  }
+}
+loadPc(); setInterval(loadPc, 5000);
+</script>
+</body>
+</html>

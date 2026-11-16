@@ -8,7 +8,6 @@ import {
   Briefcase, 
   GraduationCap, 
   CheckCircle2, 
-  Mail, 
   ChevronRight, 
   ExternalLink, 
   Cpu, 
@@ -18,7 +17,6 @@ import {
 } from 'lucide-react'
 import { leadershipTeam } from '@/data/teamMembers'
 import type { TeamMember } from '@/data/teamMembers'
-import { trackEvent } from '@/lib/analytics'
 
 export default function WhoAreWe() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
@@ -27,10 +25,6 @@ export default function WhoAreWe() {
   const filteredTeam = selectedCategory === 'all' 
     ? leadershipTeam 
     : leadershipTeam.filter(m => m.category === selectedCategory)
-
-  const handleConsultationClick = (memberName: string) => {
-    trackEvent('click_cta', { location: 'team_page', label: `consultation_${memberName}` })
-  }
 
   return (
     <div className="pt-24 pb-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-slate-800">
@@ -57,6 +51,7 @@ export default function WhoAreWe() {
         <p className="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
           KaoinAI brings together proven enterprise veterans bridging decades of 
           <strong> Tier-1 Enterprise MDM</strong> (Oracle), 
+          <strong> Multi-National Infrastructure &amp; Fiscal Governance</strong> (Gamuda Berhad / Middle East &amp; Vietnam), 
           <strong> Large-Scale Systems Integration</strong> (Lead Technologies Group China), 
           <strong> Regulated Digital Bank Data Governance</strong> (GXS Bank / NUS Computer Science), and 
           <strong> Cognitive Human Capital</strong> (BioSensory Asia / NUS Ph.D.).
@@ -89,9 +84,9 @@ export default function WhoAreWe() {
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-2">Filter Roles:</span>
           {[
             { id: 'all', label: 'Entire Leadership' },
-            { id: 'executive', label: 'CEO & Corporate' },
+            { id: 'executive', label: 'Executive & Strategy' },
             { id: 'founder', label: 'Founder & CTO' },
-            { id: 'operations', label: 'COO & Operations' },
+            { id: 'operations', label: 'COO & Engineering' },
             { id: 'people', label: 'People & Culture' },
           ].map(tab => (
             <button
@@ -134,7 +129,8 @@ export default function WhoAreWe() {
                           src={member.image} 
                           alt={`${member.name} — ${member.role} at KaoinAI`}
                           className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                          loading="lazy"
+                          loading="eager"
+                          decoding="async"
                           onError={(e) => {
                             // Fallback if image fails to render
                             const target = e.currentTarget
@@ -167,27 +163,6 @@ export default function WhoAreWe() {
                       <div className="inline-flex items-center gap-1.5 px-3 py-1 mt-3 rounded-lg bg-purple-50 text-purple-900 border border-purple-200/80 text-xs font-semibold">
                         <Building2 size={13} className="text-purple-600 shrink-0" />
                         <span>{member.priorExperienceBadge}</span>
-                      </div>
-
-                      {/* Action Links */}
-                      <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-center sm:justify-start gap-3 w-full">
-                        {member.email && (
-                          <a
-                            href={`mailto:${member.email}`}
-                            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-purple-900 bg-slate-50 hover:bg-purple-50 px-3 py-1.5 rounded-lg border border-slate-200 transition-colors"
-                          >
-                            <Mail size={13} className="text-purple-600" />
-                            {member.email}
-                          </a>
-                        )}
-                        <Link
-                          to="/contact"
-                          onClick={() => handleConsultationClick(member.name)}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-purple-700 hover:bg-purple-800 px-3.5 py-1.5 rounded-lg shadow-2xs transition-colors"
-                        >
-                          Book 1-on-1 Session
-                          <ChevronRight size={13} />
-                        </Link>
                       </div>
 
                       {/* Public Verification Links */}
@@ -365,6 +340,7 @@ export default function WhoAreWe() {
             Data governance fails when treated purely as an IT infrastructure project or an isolated legal compliance exercise. 
             By marrying <strong>Oracle-grade Master Data Management rigor (Tony Boyle)</strong> with 
             <strong> cross-border systems integration agility (Yip Foo Kiong)</strong>, 
+            <strong> multi-billion-dollar infrastructure &amp; fiscal governance (Dennis Ng)</strong>, 
             <strong> mathematical zero-egress database internals (Ng Tat Keong)</strong>, and 
             <strong> cognitive organizational science (Dr. Lena Goh)</strong>, KaoinAI delivers the only living knowledgebase that engineering, legal, and executive boards universally trust.
           </p>

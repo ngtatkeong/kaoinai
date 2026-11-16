@@ -4,8 +4,10 @@ import { Menu, X, ChevronDown, Calendar } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 import { getWhatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '@/lib/whatsapp'
 import AnnouncementBar from '@/components/AnnouncementBar'
+import ThemeToggle from '@/components/ThemeToggle'
+import CalendarBookingModal from '@/components/CalendarBookingModal'
 
-export interface NavItem {
+interface NavItem {
   label: string
   href: string
   description: string
@@ -13,14 +15,14 @@ export interface NavItem {
   isRoute?: boolean
 }
 
-export interface NavPillar {
+interface NavPillar {
   id: 'platform' | 'governance' | 'company' | 'resources'
   label: string
   shortLabel?: string
   items: NavItem[]
 }
 
-export const NAVIGATION_TAXONOMY: NavPillar[] = [
+const NAVIGATION_TAXONOMY: NavPillar[] = [
   {
     id: 'platform',
     label: 'Platform',
@@ -71,6 +73,7 @@ export default function Navigation() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
   const [openMobileCategory, setOpenMobileCategory] = useState<string | null>('platform')
   const [hasAnnouncement, setHasAnnouncement] = useState(true)
+  const [isNavCalendarOpen, setIsNavCalendarOpen] = useState(false)
   const [activeSection, setActiveSection] = useState<string>('')
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const location = useLocation()
@@ -398,6 +401,7 @@ export default function Navigation() {
 
           {/* Desktop Dual-Pathway Action Buttons */}
           <div className="hidden lg:flex items-center gap-2 xl:gap-3 shrink-0">
+            <ThemeToggle />
             {/* Secondary Fast-Lane: WhatsApp Contact */}
             <a
               href={whatsappUrl}
@@ -418,18 +422,22 @@ export default function Navigation() {
             </a>
 
             {/* Primary High-Intent: Calendar Booking */}
-            <Link
-              to="/contact"
-              onClick={() => trackEvent('click_cta', { location: 'navbar', label: 'Nav Book Consultation' })}
-              className="inline-flex items-center gap-1.5 bg-gradient-brand text-white hover:opacity-95 text-xs font-semibold px-3.5 xl:px-4 py-2 shadow-xs rounded-lg transition-all shrink-0"
+            <button
+              type="button"
+              onClick={() => {
+                trackEvent('click_cta', { location: 'navbar', label: 'Nav Book Consultation' })
+                setIsNavCalendarOpen(true)
+              }}
+              className="inline-flex items-center gap-1.5 bg-gradient-brand text-white hover:opacity-95 text-xs font-semibold px-3.5 xl:px-4 py-2 shadow-xs rounded-lg transition-all shrink-0 cursor-pointer"
             >
               <Calendar size={13} />
               <span>Book Consultation</span>
-            </Link>
+            </button>
           </div>
 
           {/* Mobile Actions: WhatsApp Quick Icon + Menu Toggle */}
           <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle />
             <a
               href={whatsappUrl}
               target="_blank"
@@ -549,6 +557,10 @@ export default function Navigation() {
           </div>
         </div>
       )}
+      <CalendarBookingModal
+        isOpen={isNavCalendarOpen}
+        onClose={() => setIsNavCalendarOpen(false)}
+      />
     </header>
   )
 }

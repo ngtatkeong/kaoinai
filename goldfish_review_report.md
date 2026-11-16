@@ -1,52 +1,21 @@
-# Goldfish Review Report: Interactive Feature Drill-Down Modal & Technical Workflows (Round 2)
+# Goldfish Review Report: Enterprise Navigation Taxonomy Redesign
 
-**Target:** `I:\kaoinai-website\docs\designs\feature-drilldown-modal.md` (`lines 1-144`)  
-**Standards:** `feature-spec-standard` & `implementation-readiness-standard`  
-**Context Files Analyzed:**
-- `src/sections/Features.tsx`
-- `src/data/featureDetails.ts`
-- `src/components/FeatureDetailModal.tsx`
-- `src/pages/Contact.tsx`
+**Target File:** `I:\kaoinai-website\concepts_brief.md` (Lines 1–58)  
+**Context:** `src/sections/Navigation.tsx`, `src/App.tsx`  
+**Review Status:** 4 Reviewers Completed, 0 Failed  
+**Findings Summary:** 2 Blockers, 4 Major, 2 Nits (Total: 8 Findings)
 
 ---
 
-## 1. Reviewer Status
+## Findings & Elephant Resolution Table
 
-| Reviewer Shortname | Assigned Standard | Status | Independent Instances |
-| --- | --- | --- | --- |
-| `egm-design` | `feature-spec-standard` | **completed** | Run A & B passed |
-| `egm-structural` | `feature-spec-standard` | **completed** | Run A & B passed |
-| `egm-implementation-readiness` | `implementation-readiness-standard` | **completed** | Run A & B passed |
-| `egm-codebase-details` | `implementation-readiness-standard` | **completed** | Run A & B passed |
-
----
-
-## 2. Round 1 Defect Verification & Resolution Matrix
-
-| # | Round 1 Finding | Severity | Resolution Status | Empirical Verification in Target File (`lines 1-144`) |
-| --- | --- | --- | --- | --- |
-| **1** | Missing WCAG 2.1 AA Focus Trap & Restoration | 🔴 Blocker | **RESOLVED** | **Lines 69–74:** Explicitly specifies 3-step focus management lifecycle (initial focus placement, Tab/Shift+Tab focus containment loop, and activeElement restoration on unmount) + Escape dismissal + body scroll lock. Corresponds directly to verified code in `FeatureDetailModal.tsx` (lines 36–83). |
-| **2** | Semantic Anti-Pattern on Native Buttons | 🔴 Blocker | **RESOLVED** | **Lines 81–83:** Explicitly mandates native `<button type="button">` with `aria-haspopup="dialog"` and explicitly forbids redundant `role="button"` and `tabIndex={0}` per the W3C First Rule of ARIA. Corresponds directly to verified code in `Features.tsx` (lines 162–189). |
-| **3** | Missing Core Sections (Non-Goals, KPIs, Alternatives, Security) | 🟡 Major | **RESOLVED** | **Lines 99–145:** Complete sections added: Section 3 (Scope Boundaries & Non-Goals), Section 4 (Measurable Success Metrics & KPIs with 5 quantified targets), Section 5 (Alternatives Evaluated & Trade-offs with 3 architectural patterns), and Section 6 (Security, Privacy & Error Handling). |
-| **4** | Unspecified Component States & Fallbacks | 🟡 Major | **RESOLVED** | **Lines 87–89 & Lines 142–143:** Specifies `<Suspense fallback={<FeatureModalLoadingFallback />}>` for code-splitting chunks, graceful `null` return with dev warning for invalid `featureId`, and silent catch/fallback for `navigator.clipboard.writeText`. |
-| **5** | Spec-to-Codebase Divergence in UI Copy & Tab Labels | 🟡 Major | **RESOLVED** | **Lines 86, 105, 91–96:** Aligned all strings to codebase truth: `"Explore workflow & code"` (Features.tsx L186), `"Free PDPA Checklist (PDF)"` (FeatureDetailModal.tsx L358), `"Book 1-on-1 Consultation"` (L370). Section 2.4 specifies deep-link ingestion for `?topic=` in `Contact.tsx` with fallback option injection. |
-| **6** | Mobile Bottom-Sheet & Safe-Area Inset Spec | 🟢 Nit | **RESOLVED** | **Lines 75–79 & Section 5.3:** Specifies mobile layout ergonomics using centered responsive modal (`max-h-[92vh]`), sticky footer with iOS safe-area bottom padding (`pb-[env(safe-area-inset-bottom)]`), horizontal snippet scroll (`overflow-x-auto`), and rationale for rejecting complex swipeable drawers. |
-
----
-
-## 3. Round 2 Prioritized Findings
-
-* 🔴 **Blockers:** **0**
-* 🟡 **Majors:** **0**
-* 🟢 **Nits:** **0**
-
-*(No residual discrepancies, missing constraints, or architectural gaps detected across any reviewer lens.)*
-
----
-
-## 4. Convergence Assessment
-
-* **Total Target Lines Audited:** 144 lines (`docs/designs/feature-drilldown-modal.md`)
-* **Standard Compliance:** 100% compliant with both `feature-spec-standard` and `implementation-readiness-standard`.
-* **Codebase Alignment:** Verified against `src/sections/Features.tsx`, `src/data/featureDetails.ts`, `src/components/FeatureDetailModal.tsx`, and `src/pages/Contact.tsx`. Zero hallucinations, zero stubs, zero drift.
-* **Audit Verdict:** ✅ **CLEAN & CONVERGED (APPROVED)**
+| ID | Reviewer Lens | Severity | Issue Summary | Resolution | Disposition |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **F-01** | `egm-design` | 🔴 Blocker | Missing WCAG 2.1 AA keyboard navigation lifecycle (`Escape`, `ArrowDown`, `Tab` blur). | Define full keyboard interaction spec in brief. | **PROPOSE FIX** |
+| **F-02** | `egm-design`, `egm-codebase-details` | 🔴 Blocker | Viewport collision at 1024px–1180px (`lg` breakpoint) with 4 pillars + dual CTAs + logo. | Truncate label to "Governance" on `< xl`; render icon-only WhatsApp pill on `lg`. | **PROPOSE FIX** |
+| **F-03** | `egm-structural`, `egm-implementation-readiness` | 🟡 Major | Undefined `NAVIGATION_TAXONOMY` TypeScript interface and missing DOM anchor mappings. | Add typed interfaces (`NavItem`, `NavPillar`) and anchor bindings (`#roi-calculator`, `#integrations`). | **PROPOSE FIX** |
+| **F-04** | `egm-implementation-readiness` | 🟡 Major | Dual scroll ownership collision between `Navigation.tsx` and `<ScrollToHash />` in `App.tsx`. | Single ownership: in-page uses `scrollToAnchor`; cross-page delegates to `<ScrollToHash />`. | **PROPOSE FIX** |
+| **F-05** | `egm-codebase-details`, `egm-implementation-readiness` | 🟡 Major | Missing parent pillar active state resolution for grouped anchors and standalone routes. | Add active state formula checking `items.some(...)` against path or `activeSection`. | **PROPOSE FIX** |
+| **F-06** | `egm-structural` | 🟡 Major | Missing quantitative KPIs and automated test acceptance criteria per feature spec standard. | Add quantified criteria: CLS = 0.00, Lighthouse Accessibility ≥ 98, zero duplicate hrefs. | **PROPOSE FIX** |
+| **F-07** | `egm-codebase-details` | 🟢 Nit | Inaccurate duplicate count (asserted 3x on desktop; actual is 2x desktop, 2x mobile). | Correct factual count in analysis text. | **PROPOSE FIX** |
+| **F-08** | `egm-design`, `egm-codebase-details` | 🟢 Nit | Ambiguity regarding standalone `/contact` link vs. inclusion in `Resources` pillar. | Explicitly retire standalone `/contact` link from desktop top bar. | **PROPOSE FIX** |

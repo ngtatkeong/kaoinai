@@ -9,6 +9,8 @@ import {
   Cpu
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Card } from '@/components/ui/card'
 import { trackEvent } from '@/lib/analytics'
 import { getWhatsAppUrl, WHATSAPP_NUMBER } from '@/lib/whatsapp'
 
@@ -17,62 +19,62 @@ const securityPillars = [
     icon: EyeOff,
     title: 'Zero Raw Data Stored',
     badge: 'Metadata Only',
-    badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    description: 'KaoinAI operates exclusively on schema metadata, column definitions, and statistical distributions. Your sensitive customer records and financial ledgers never leave your private database perimeter.'
+    badgeVariant: 'outline',
+    description: 'KaoinAI operates exclusively on schema metadata, column definitions, and AST syntax trees. Customer records and operational financial ledgers never leave your private database perimeter.'
   },
   {
     icon: Cpu,
     title: 'Zero AI Model Training',
-    badge: 'Contractual Guarantee',
-    badgeColor: 'bg-purple-50 text-purple-700 border-purple-200',
-    description: 'We hold strict zero-data-retention enterprise SLAs. Your proprietary queries, table structures, and internal vocabulary are never stored or used to train or fine-tune public LLMs (OpenAI, Anthropic, or others).'
+    badge: 'Zero-Retention SLA',
+    badgeVariant: 'outline',
+    description: 'We hold strict contractual zero-retention SLAs. Proprietary database queries, table structures, and corporate vocabulary are never stored or used to fine-tune public LLMs.'
   },
   {
     icon: Lock,
-    title: 'Bank-Grade Cryptography',
+    title: 'Cryptographic Isolation',
     badge: 'TLS 1.3 & AES-256',
-    badgeColor: 'bg-blue-50 text-blue-700 border-blue-200',
-    description: 'All telemetry and communications are encrypted with TLS 1.3 in transit. Any cached operational configuration is safeguarded with AES-256 at rest with automated key rotation.'
+    badgeVariant: 'outline',
+    description: 'All transit operations mandate TLS 1.3 with forward secrecy. In-memory configuration caching is secured with AES-256-GCM envelope encryption and dual-custodian key management.'
   },
   {
     icon: Server,
-    title: 'VPC & Self-Hosted Ready',
-    badge: 'Air-Gapped Option',
-    badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
-    description: 'Need total data sovereignty? Deploy KaoinAI as an isolated container in your AWS, GCP, or Azure Virtual Private Cloud (VPC), or on-premise without external outbound data egress.'
+    title: 'Air-Gapped Sovereign VPC',
+    badge: 'Zero Outbound Egress',
+    badgeVariant: 'outline',
+    description: 'Deploy KaoinAI as an isolated sovereign container within your AWS (ap-southeast-1), Azure, or Google Cloud VPC, or on-premises without external network dependencies.'
   }
 ]
 
 const complianceItems = [
   {
-    name: 'Singapore PDPA & MAS TRM',
-    description: 'Living Data Inventory (RoPA) & statutory DPIAs bound directly to physical database tables containing PII.',
-    standard: 'Singapore Regulated'
+    name: 'Singapore MAS TRM Guidelines',
+    citation: 'Sections 11 & 12',
+    description: 'Enforces dual-custodian access controls, cyber resilience monitoring, and continuous audit trails for financial institutions.',
+    standard: 'Monetary Authority of SGP'
   },
   {
-    name: 'Malaysia PDPA (2024 Amendments)',
-    description: 'Data Inventory & Register of Processing Activities (Daftar Pemprosesan Data Peribadi) mandated under JPDP.',
-    standard: 'Malaysia JPDP'
+    name: 'Singapore PDPA 2012',
+    citation: 'Section 4(2) & Section 24',
+    description: 'Satisfies statutory Data Intermediary Protection Obligations and automates living Records of Processing Activities (RoPA).',
+    standard: 'Singapore Statutory'
   },
   {
-    name: 'Indonesia UU PDP (No. 27/2022)',
-    description: 'Inventaris Data Pribadi & Catatan Kegiatan Pemrosesan Data (Article 31 compliance) across local databases.',
-    standard: 'Indonesia Sovereign'
+    name: 'Table-Bound DPIA Ledgering',
+    citation: 'ISO/IEC 27701:2019',
+    description: 'Binds automated Data Protection Impact Assessments directly to physical schemas and column data types containing PII.',
+    standard: 'Privacy Engineering'
   },
   {
-    name: 'MAS TRM Guidelines',
-    description: 'Monetary Authority of Singapore Technology Risk Management security baseline compliance & schema auditing.',
-    standard: 'Financial Grade'
-  },
-  {
-    name: 'EU GDPR Article 30',
-    description: 'Automated Records of Processing Activities (RoPA) generated directly from live database schema metadata.',
-    standard: 'Global Privacy'
+    name: 'Malaysia PDPA & Indonesia UU PDP',
+    citation: 'Daftar & Article 31',
+    description: 'Regional cross-border alignment for ASEAN data sovereignty, processing registries, and cross-border data transfer rules.',
+    standard: 'ASEAN Regional'
   },
   {
     name: 'SOC 2 Type II Alignment',
-    description: 'Strict audit trails, role-based access control (RBAC), and continuous vulnerability monitoring.',
-    standard: 'Enterprise Ready'
+    citation: 'Security & Confidentiality',
+    description: 'Strict immutable audit logging, role-based access controls (RBAC), and continuous vulnerability verification.',
+    standard: 'Enterprise Assurance'
   }
 ]
 
@@ -88,19 +90,19 @@ export default function SecurityTrust() {
   }
 
   return (
-    <section id="security" className="py-16 sm:py-24 bg-purple-50/60 border-y border-purple-100/60 scroll-mt-20">
+    <section id="security" className="py-16 sm:py-24 bg-muted/30 border-y border-border/60 scroll-mt-20 text-foreground">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5b2d6e]/10 border border-[#5b2d6e]/20 text-[#5b2d6e] text-xs font-semibold mb-4">
-            <ShieldCheck size={15} />
-            <span>Enterprise Trust & Privacy by Design</span>
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 text-xs font-semibold">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>Institutional Security &amp; Statutory Compliance</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-            Your Data Stays Yours. Never Stored. Never Trained On.
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+            Your Customer Data Never Leaves Your VPC
           </h2>
-          <p className="text-base sm:text-lg text-slate-600">
-            We built KaoinAI specifically for security-conscious SME leaders, fintechs, and regulated operations who require enterprise AI without risking regulatory fines or confidential data leaks.
+          <p className="text-sm sm:text-base text-muted-foreground">
+            Architected specifically for Principal Data Architects, CISOs, and enterprise procurement teams who demand verifiable metadata-only cataloging, zero-egress boundaries, and Singapore statutory compliance.
           </p>
         </div>
 
@@ -109,44 +111,44 @@ export default function SecurityTrust() {
           {securityPillars.map((pillar, idx) => {
             const Icon = pillar.icon
             return (
-              <div 
+              <Card 
                 key={idx} 
-                className="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
+                className="p-6 border-border/70 bg-card text-card-foreground shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-purple-50 text-[#5b2d6e] flex items-center justify-center">
-                      <Icon size={24} />
+                    <div className="w-11 h-11 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                      <Icon className="w-5 h-5" />
                     </div>
-                    <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${pillar.badgeColor}`}>
+                    <Badge variant="outline" className="text-[10px] uppercase font-mono tracking-wider border-border/80">
                       {pillar.badge}
-                    </span>
+                    </Badge>
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-2">{pillar.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{pillar.description}</p>
+                  <h3 className="text-base font-bold mb-2">{pillar.title}</h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{pillar.description}</p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-emerald-700">
-                  <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+                <div className="mt-5 pt-4 border-t border-border/40 flex items-center gap-2 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>Verified Architecture</span>
                 </div>
-              </div>
+              </Card>
             )
           })}
         </div>
 
         {/* Compliance & Regulatory Framework Cards */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-8 border-b border-slate-100">
+        <Card className="p-6 sm:p-10 border-border/80 bg-card text-card-foreground shadow-sm">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-8 border-b border-border/60">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#5b2d6e] mb-1">
-                <FileCheck2 size={16} /> Regulatory Alignment
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 mb-1">
+                <FileCheck2 className="w-4 h-4" /> Statutory Regulatory Governance
               </div>
-              <h3 className="text-2xl font-bold text-slate-900">
-                Built for Singapore PDPA & Global Standards
+              <h3 className="text-xl sm:text-2xl font-bold">
+                Singapore MAS TRM Guidelines &amp; Singapore PDPA 2012
               </h3>
-              <p className="text-sm text-slate-600 max-w-2xl mt-1">
-                Our governance blueprints map directly to statutory guidelines so your compliance and legal teams can approve pilots in days, not quarters.
+              <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl mt-1">
+                Our automated governance blueprints map directly to MAS TRM Guidelines Section 11/12 controls and PDPA Section 24 Data Intermediary obligations.
               </p>
             </div>
 
@@ -154,13 +156,13 @@ export default function SecurityTrust() {
               <Button
                 onClick={handleWhitepaperClick}
                 variant="outline"
-                className="text-xs sm:text-sm border-slate-300 hover:bg-slate-50 text-slate-700"
+                className="text-xs sm:text-sm border-border/80 hover:bg-muted/60"
               >
-                <FileText size={15} className="mr-1.5 text-purple-600" />
-                Request Security Architecture Sheet
+                <FileText className="w-4 h-4 mr-1.5 text-purple-500" />
+                Request Architecture Sheet
               </Button>
               <a
-                href={getWhatsAppUrl('Hi KaoinAI, our security team has questions regarding your PDPA compliance and data architecture.')}
+                href={getWhatsAppUrl('Hi KaoinAI, our compliance team has questions regarding your MAS TRM and PDPA architecture.')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm shadow-sm transition-all"
@@ -173,32 +175,32 @@ export default function SecurityTrust() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
             {complianceItems.map((item, i) => (
-              <div key={i} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <div className="flex items-center justify-between mb-2">
-                  <h4 className="font-bold text-sm text-slate-900">{item.name}</h4>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">
-                    {item.standard}
-                  </span>
+              <div key={i} className="p-4 rounded-xl bg-muted/40 border border-border/60 space-y-2">
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="font-bold text-xs sm:text-sm">{item.name}</h4>
                 </div>
-                <p className="text-xs text-slate-600 leading-normal">{item.description}</p>
+                <Badge variant="outline" className="text-[9px] uppercase font-mono tracking-wider border-border/60 text-muted-foreground">
+                  {item.citation}
+                </Badge>
+                <p className="text-xs text-muted-foreground leading-normal">{item.description}</p>
               </div>
             ))}
           </div>
 
           {/* Table-to-DPIA Architectural Anchor Callout */}
-          <div className="mt-6 p-4 rounded-xl bg-purple-50/70 border border-purple-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="mt-6 p-4 rounded-xl bg-purple-500/10 border border-purple-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="text-[#5b2d6e] shrink-0" size={20} />
-              <div className="text-xs sm:text-sm text-slate-800 font-medium">
-                <span className="font-bold text-[#5b2d6e]">Table-Level DPIA Association: </span>
-                Every DPIA and Data Inventory entry is directly anchored to your physical database schemas and tables containing PII—eliminating disconnected spreadsheets and manual audit panic.
+              <ShieldCheck className="text-purple-600 dark:text-purple-400 shrink-0 w-5 h-5" />
+              <div className="text-xs sm:text-sm text-foreground font-medium">
+                <span className="font-bold text-purple-600 dark:text-purple-400">Table-Level DPIA Association: </span>
+                Every DPIA and Data Inventory entry is directly bound to physical database schemas and tables containing PII—eliminating disconnected spreadsheets and compliance drift.
               </div>
             </div>
-            <span className="shrink-0 text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2.5 py-1 rounded-full">
+            <Badge className="shrink-0 text-[11px] font-mono bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
               Live Schema Proof
-            </span>
+            </Badge>
           </div>
-        </div>
+        </Card>
       </div>
     </section>
   )

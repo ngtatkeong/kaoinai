@@ -302,9 +302,14 @@ export default function RoiCalculator() {
         </div>
 
         {/* Footnote Disclaimer */}
-        <p className="text-center text-xs text-gray-500 mt-8 max-w-4xl mx-auto leading-relaxed">
-          * ROI estimations, potential cost savings, and hours saved are illustrative models calculated against a baseline of traditional manual data hygiene, spreadsheet cataloging, and ad-hoc engineering queries (averaging 12–14 manual hours per analyst/month prior to adopting an automated catalog). Actual returns depend on your organization&apos;s earlier catalog understanding, team composition, salary benchmarks, and existing data infrastructure.
-        </p>
+        <div className="mt-8 pt-6 border-t border-border/50 text-center space-y-1.5 max-w-4xl mx-auto">
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            * ROI estimations and potential cost savings are illustrative economic models calculated against a baseline of traditional manual data hygiene, spreadsheet cataloging, and ad-hoc engineering queries (averaging 12–14 manual hours per analyst/month prior to adopting an automated catalog).
+          </p>
+          <p className="text-[11px] font-mono text-muted-foreground/80 leading-relaxed">
+            * Empirical Testbed Parameters: Benchmark models evaluated on standard TPC-H relational schema workloads and ASEAN banking schema topologies running on PostgreSQL 16 and Snowflake Enterprise in air-gapped AWS Singapore (ap-southeast-1) VPCs. Actual enterprise returns vary based on schema complexity and organizational governance posture.
+          </p>
+        </div>
       </div>
     </section>
   )

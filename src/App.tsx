@@ -31,7 +31,7 @@ import BlogPost from './pages/BlogPost'
 import NotFound from './pages/NotFound'
 import { blogPosts } from './data/blogPosts'
 import WhatsAppButton from './components/WhatsAppButton'
-import AnimatedBackground from './components/AnimatedBackground'
+import { ThemeProvider } from 'next-themes'
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation()
@@ -220,9 +220,9 @@ function Home() {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#fcfbfe] via-[#f8f3fe]/80 to-[#fcfbfe] selection:bg-purple-100 selection:text-[#5b2d6e] flex flex-col justify-between overflow-x-hidden relative">
-      <AnimatedBackground />
-      <ScrollToHash />
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <div className="min-h-screen bg-background text-foreground selection:bg-purple-500/20 selection:text-purple-700 dark:selection:text-purple-300 flex flex-col justify-between overflow-x-hidden relative transition-colors duration-150">
+        <ScrollToHash />
       <RouteSeo />
       <Navigation />
       <div className="flex-grow relative z-10">
@@ -247,6 +247,7 @@ export default function App() {
         <Footer />
       </div>
       <WhatsAppButton />
-    </div>
+      </div>
+    </ThemeProvider>
   )
 }

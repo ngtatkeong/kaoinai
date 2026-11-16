@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
 import { ArrowRight, Mail, CheckCircle2, Calendar, Sparkles, FileText, Server, Cloud } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { trackEvent } from '@/lib/analytics'
 import { getWhatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '@/lib/whatsapp'
 import LeadMagnetModal from '@/components/LeadMagnetModal'
+import CalendarBookingModal from '@/components/CalendarBookingModal'
 
 export default function CTA() {
   const [email, setEmail] = useState('')
@@ -14,6 +14,7 @@ export default function CTA() {
   const [loading, setLoading] = useState(false)
   const [refId, setRefId] = useState('')
   const [leadMagnetOpen, setLeadMagnetOpen] = useState(false)
+  const [calendarOpen, setCalendarOpen] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -231,14 +232,17 @@ export default function CTA() {
                 <span>💬 WhatsApp Us: <strong>{WHATSAPP_DISPLAY}</strong></span>
               </a>
               <span className="hidden sm:inline text-purple-300">•</span>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-1.5 text-purple-700 hover:text-purple-900 font-medium underline underline-offset-4"
-                onClick={() => trackEvent('click_cta', { location: 'footer', label: 'Schedule Consultation via CTA' })}
+              <button
+                type="button"
+                onClick={() => {
+                  trackEvent('click_cta', { location: 'cta', label: 'Schedule Consultation via CTA' })
+                  setCalendarOpen(true)
+                }}
+                className="inline-flex items-center gap-1.5 text-purple-700 dark:text-purple-400 hover:underline font-medium cursor-pointer"
               >
                 <Calendar size={14} />
-                Schedule Consultation with Our Consultant
-              </Link>
+                Schedule 1-on-1 Consultation
+              </button>
             </div>
           </div>
         )}
@@ -247,6 +251,10 @@ export default function CTA() {
       <LeadMagnetModal
         isOpen={leadMagnetOpen}
         onClose={() => setLeadMagnetOpen(false)}
+      />
+      <CalendarBookingModal
+        isOpen={calendarOpen}
+        onClose={() => setCalendarOpen(false)}
       />
     </section>
   )

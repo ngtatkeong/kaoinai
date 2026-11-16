@@ -206,6 +206,16 @@ export default function CaseStudies() {
             </a>
           </div>
         </div>
+
+        {/* Institutional NDA Disclaimer & Empirical Benchmark Footnote */}
+        <div className="mt-8 pt-6 border-t border-border/50 text-[11px] text-muted-foreground font-mono space-y-1.5">
+          <p>
+            * Client identities, proprietary schema names, and specific transaction telemetry have been anonymized or aggregated under mutual Non-Disclosure Agreements (NDAs) to safeguard enterprise confidentiality.
+          </p>
+          <p className="text-[10px] text-muted-foreground/80">
+            * Performance comparisons and audit acceleration benchmarks reflect observed customer migrations from manual spreadsheet mapping to KaoinAI automated AST lineage and continuous PII redaction. Individual organizational outcomes vary based on database schema complexity, existing documentation debt, and VPC deployment topology.
+          </p>
+        </div>
       </div>
     </section>
   )
