@@ -6,10 +6,8 @@ import { getWhatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '@/lib/whatsap
 const footerLinks = {
   Platform: [
     { label: 'Product Tour', href: '/#product-tour' },
-    { label: 'Sandbox (Simulation)', href: '/#sandbox' },
-    { label: 'Zero-Egress Architecture', href: '/#how-it-works' },
-    { label: 'Three Buyer Jobs', href: '/#buyer-jobs' },
-    { label: 'Database Integrations', href: '/#integrations' },
+    { label: 'Sandbox (Simulation)', href: '/sandbox' },
+    { label: 'Zero-Egress Architecture', href: '/security' },
   ],
   Governance: [
     { label: 'Security & Trust Layer', href: '/security' },

@@ -427,6 +427,11 @@ export default function ProductShowcase() {
                   <ArrowRight size={14} className="ml-1.5" />
                 </Button>
                 <Button asChild size="sm" variant="outline" className="border-white/20 text-white hover:bg-white/10 font-semibold rounded-xl bg-transparent">
+                  <Link to="/sandbox">
+                    Try the interactive simulation
+                  </Link>
+                </Button>
+                <Button asChild size="sm" variant="outline" className="border-white/20 text-white hover:bg-white/10 font-semibold rounded-xl bg-transparent">
                   <Link to="/contact">
                     Book an architecture review (15 min)
                   </Link>

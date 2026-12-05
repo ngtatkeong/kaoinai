@@ -62,6 +62,11 @@ function RouteSeo() {
         desc: 'Audit-ready data governance without your data leaving your VPC. Catalog schemas, mask PII, and bind DPIAs to physical tables — live in up to 48 hours.',
         url: 'https://kaoinai.com/',
       },
+      '/sandbox': {
+        title: 'Interactive Simulation Sandbox — KaoinAI',
+        desc: 'Client-side synthetic simulation demonstrating how KaoinAI indexes schemas, detects PII, and traces lineage without connecting to your database.',
+        url: 'https://kaoinai.com/sandbox',
+      },
       '/audit': {
         title: 'Free Data Governance Maturity & Risk Audit — KaoinAI',
         desc: 'Audit your data governance maturity and PDPA compliance risk in minutes. Instant score, prioritized remediation roadmap, and table-bound DPIA guidance — free.',
@@ -192,7 +197,6 @@ function Home() {
       <Hero />
       <ProblemSolution />
       <ProductShowcase />
-      <InteractiveDemo />
       <SecurityTrust />
       <CaseStudies />
       <Pricing />
@@ -212,6 +216,7 @@ export default function App() {
       <div className="flex-grow relative z-10">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/sandbox" element={<div className="pt-16"><InteractiveDemo /></div>} />
           <Route path="/audit" element={<Suspense fallback={null}><AuditPage /></Suspense>} />
           <Route path="/audit.html" element={<Suspense fallback={null}><AuditPage /></Suspense>} />
           <Route path="/contact" element={<Contact />} />
