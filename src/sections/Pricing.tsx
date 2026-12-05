@@ -76,9 +76,11 @@ export default function Pricing() {
   return (
     <section
       id="pricing"
-      className="py-16 sm:py-24 bg-background border-b border-border/60 scroll-mt-20"
+      className="relative overflow-hidden py-16 sm:py-24 bg-background border-b border-border/60 scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="absolute top-28 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-36 right-1/4 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
         {/* Heading + Trial Decoder Line */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <p className="text-xs font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">

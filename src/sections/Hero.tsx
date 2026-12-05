@@ -20,8 +20,8 @@ export function Hero() {
   return (
     <section className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 border-b border-border/60 bg-background text-foreground overflow-hidden">
       <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
-      <div className="absolute -top-24 right-1/4 w-96 h-96 bg-purple-500/15 dark:bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 left-1/3 w-80 h-80 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-20 right-10 w-[460px] h-[460px] bg-gradient-to-br from-purple-500/30 via-fuchsia-400/20 to-indigo-500/25 dark:from-purple-500/35 dark:to-indigo-500/25 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 left-1/4 w-96 h-96 bg-gradient-to-tr from-emerald-400/20 via-indigo-400/20 to-purple-500/20 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">

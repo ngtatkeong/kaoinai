@@ -70,10 +70,12 @@ export default function CTA() {
   return (
     <section
       id="pilot"
-      className="py-16 sm:py-24 bg-muted/30 border-b border-border/60 scroll-mt-20"
+      className="relative overflow-hidden py-16 sm:py-24 bg-muted/30 border-b border-border/60 scroll-mt-20"
     >
+      <div className="absolute top-20 left-1/3 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none" />
       <span id="cta" className="sr-only" aria-hidden="true" />
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
         <div className="space-y-3">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
             Audit-ready data governance, without your data leaving your VPC.
