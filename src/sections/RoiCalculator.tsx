@@ -118,8 +118,8 @@ export default function RoiCalculator() {
                   <div className="text-[10px] text-gray-500">Root-cause trace &amp; alerts</div>
                 </div>
               </div>
-              <div className="text-[10px] text-gray-500 pt-1 leading-snug">
-                • Grounded in Singapore MOM data engineering baseline ($45/hr loaded cost, 14 hrs/person/mo).
+              <div className="text-[11px] text-gray-600 pt-1 leading-snug">
+                • Illustrative model grounded in Singapore MOM data engineering baseline ($45 USD/hr / S$60 SGD loaded cost, 14 hrs/person/mo).
               </div>
             </div>
           </div>
@@ -127,21 +127,26 @@ export default function RoiCalculator() {
           {/* Results Summary Card */}
           <div className="lg:col-span-5 bg-gradient-to-br from-[#1a1a2e] to-[#2d1b4e] rounded-2xl p-5 sm:p-8 text-white flex flex-col justify-between shadow-xl">
             <div>
-              <span className="text-xs uppercase tracking-wider text-purple-300 font-semibold">
-                Estimated Annual Impact
-              </span>
+              <div className="flex items-center justify-between">
+                <span className="text-xs uppercase tracking-wider text-purple-300 font-semibold">
+                  Estimated Annual Impact
+                </span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/10 text-purple-200 border border-white/15">
+                  Illustrative Model
+                </span>
+              </div>
               <div className="mt-4 space-y-5">
                 <div>
                   <div className="text-xs text-gray-300 flex items-center gap-1.5">
                     <DollarSign size={14} className="text-emerald-400" />
-                    Estimated Annual Value & Savings
+                    Estimated Annual Value &amp; Savings (USD)
                   </div>
                   <div className="text-3xl sm:text-4xl font-extrabold text-white mt-1">
-                    Up to ${annualSavingsUsd.toLocaleString()}*
+                    Up to USD ${annualSavingsUsd.toLocaleString()}*
                     <span className="text-xs font-normal text-gray-400 ml-1">/yr</span>
                   </div>
                   <div className="text-[11px] text-purple-200/90 bg-white/10 px-2.5 py-1.5 rounded-lg border border-white/10 mt-2 font-mono">
-                    Formula: {teamSize} users × 14 hrs/mo × $45/hr loaded rate × 12 mos
+                    Formula: {teamSize} users × 14 hrs/mo × $45 USD/hr (S$60 SGD) × 12 mos
                   </div>
                 </div>
 
@@ -195,15 +200,15 @@ export default function RoiCalculator() {
                 size="lg"
                 className="w-full bg-gradient-brand hover:opacity-95 text-white font-semibold shadow-lg group py-6 text-sm"
                 onClick={() => {
-                  trackEvent('click_cta', { location: 'roi_calculator', label: 'Claim ROI Assessment' })
-                  document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' })
+                  trackEvent('click_cta', { location: 'roi_calculator', label: 'Start 14-day pilot' })
+                  document.getElementById('pilot')?.scrollIntoView({ behavior: 'smooth' })
                 }}
               >
-                Claim Free Risk Audit
+                Start 14-day pilot
                 <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
-              <p className="text-[11px] text-center text-gray-400 mt-2">
-                Includes full PII risk score and automated DQ benchmark.
+              <p className="text-[11px] text-center text-gray-300 mt-2">
+                In your own VPC or on-premises. No credit card required. Zero data egress.
               </p>
             </div>
           </div>

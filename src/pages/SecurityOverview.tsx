@@ -1,15 +1,77 @@
-import { ShieldCheck, Lock, Server, Database, KeyRound, CheckCircle2, ArrowLeft, FileCheck } from 'lucide-react'
+import { useState } from 'react'
+import { ShieldCheck, Lock, Server, EyeOff, Cpu, ArrowLeft, CheckCircle2, FileText } from 'lucide-react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { trackEvent } from '@/lib/analytics'
+
+const TRUST_STATUS_LINES = [
+  {
+    framework: 'MAS TRM Guidelines (Sections 11 & 12)',
+    status: 'Maps directly to dual-custodian access controls, cyber resilience monitoring, and continuous audit trails.',
+    lastUpdated: 'last updated 25 November 2026',
+  },
+  {
+    framework: 'Singapore PDPA 2012 (Sections 4(2) & 24)',
+    status: 'Supports Data Intermediary Protection Obligations and automated living RoPA.',
+    lastUpdated: 'last updated 25 November 2026',
+  },
+  {
+    framework: 'ISO/IEC 27701:2019',
+    status: 'Framework followed for table-bound DPIA ledgering (formal certification is not claimed).',
+    lastUpdated: 'last updated 5 December 2026',
+  },
+  {
+    framework: 'SOC 2 Type II & ISO 27001',
+    status: 'In progress — built according to SOC 2 Type II and ISO 27001 security standards; formal certification is not claimed.',
+    lastUpdated: 'last updated 5 December 2026',
+  },
+  {
+    framework: 'Malaysia PDPA, Indonesia UU PDP & GDPR',
+    status: 'Regional cross-border processing registry mappings (Malaysia PDPA, Indonesia UU PDP Article 31, GDPR Article 30).',
+    lastUpdated: 'last updated 25 November 2026',
+  },
+]
+
+const REQUESTABLE_DOCS = [
+  {
+    id: 'architecture-detail',
+    title: 'Zero-Egress Architecture & VPC Topology Detail',
+    description: 'Read-only metadata mesh, TLS 1.3 / AES-256-GCM key management, and AWS ap-southeast-1 / on-premises container specs.',
+    gate: 'Protected under mutual NDA',
+  },
+  {
+    id: 'dpia-ropa-sample',
+    title: 'Table-Bound DPIA & Living RoPA Sample Export',
+    description: 'Sample schema-bound DPIA and Singapore PDPA / MAS TRM statutory inventory demonstrated in the product tour.',
+    gate: 'Protected under mutual NDA',
+  },
+]
 
 export default function SecurityOverview() {
+  const [selectedDoc, setSelectedDoc] = useState(REQUESTABLE_DOCS[0].id)
+  const [workEmail, setWorkEmail] = useState('')
+  const [company, setCompany] = useState('')
+  const [role, setRole] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleRequestSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!workEmail.trim() || !company.trim() || !role.trim()) return
+    trackEvent('submit_lead', {
+      email: workEmail.trim(),
+      source: `trust_layer_doc_${selectedDoc}`,
+    })
+    setSubmitted(true)
+  }
+
   return (
-    <div className="pt-24 pb-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-slate-800">
-      {/* Breadcrumb / Back button */}
-      <div className="mb-8">
-        <Link 
-          to="/" 
-          className="inline-flex items-center gap-2 text-sm font-medium text-purple-700 hover:text-purple-900 transition-colors"
+    <div className="pt-24 pb-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-foreground space-y-12">
+      <div>
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 text-sm font-medium text-purple-700 dark:text-purple-400 hover:underline"
         >
           <ArrowLeft size={16} />
           Back to Home
@@ -17,151 +79,188 @@ export default function SecurityOverview() {
       </div>
 
       {/* Header */}
-      <div className="border-b border-slate-200 pb-8 mb-10">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold mb-4">
-          <ShieldCheck size={14} className="text-emerald-600" />
-          <span>Enterprise Security &amp; Trust Architecture</span>
+      <div className="border-b border-border pb-8 space-y-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
+          <ShieldCheck size={14} />
+          <span>Trust Layer • Security &amp; Compliance Detail</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight mb-3">
-          Security &amp; Compliance Whitepaper
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          Security, Zero-Egress Architecture &amp; Compliance Mappings
         </h1>
-        <p className="text-base text-slate-600">
-          How KaoinAI protects enterprise database metadata without replicating raw production data. Built for SOC 2 Type II, ISO 27001, Singapore PDPA, and MAS TRM compliance.
+        <p className="text-base text-muted-foreground">
+          How metadata-only cataloging, retention, and encryption work — and what to request under NDA.
         </p>
       </div>
 
-      {/* Core Architectural Pillars Grid */}
-      <div className="grid sm:grid-cols-2 gap-4 mb-12">
-        <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-purple-300 transition-colors">
-          <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center mb-4">
-            <Lock size={20} />
-          </div>
-          <h2 className="text-base font-bold text-slate-950 mb-2">Read-Only Metadata Mesh</h2>
-          <p className="text-xs text-slate-600 leading-relaxed">
-            KaoinAI connects using read-only database credentials restricted to system catalogs. We scan column definitions and statistics—raw database rows never leave your perimeter.
-          </p>
-        </div>
-
-        <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-purple-300 transition-colors">
-          <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-4">
-            <KeyRound size={20} />
-          </div>
-          <h2 className="text-base font-bold text-slate-950 mb-2">Military-Grade Encryption</h2>
-          <p className="text-xs text-slate-600 leading-relaxed">
-            All data in transit is encrypted using TLS 1.3 with forward secrecy. Metadata and token vaults are encrypted at rest using AES-256 with client-managed KMS options.
-          </p>
-        </div>
-
-        <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-purple-300 transition-colors">
-          <div className="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center mb-4">
-            <Server size={20} />
-          </div>
-          <h2 className="text-base font-bold text-slate-950 mb-2">Air-Gapped &amp; On-Premises</h2>
-          <p className="text-xs text-slate-600 leading-relaxed">
-            Deploy via certified Docker and Helm charts inside your AWS VPC, Google Cloud, or bare-metal environment with zero external telemetry egress required.
-          </p>
-        </div>
-
-        <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-xs hover:border-purple-300 transition-colors">
-          <div className="w-10 h-10 rounded-xl bg-pink-100 text-pink-700 flex items-center justify-center mb-4">
-            <Database size={20} />
-          </div>
-          <h2 className="text-base font-bold text-slate-950 mb-2">Table-Bound DPIA &amp; RoPA</h2>
-          <p className="text-xs text-slate-600 leading-relaxed">
-            Auditors verify mathematical schema bindings directly to Singapore PDPA §13 and GDPR Article 30 registries. Zero spreadsheets, zero audit panic.
-          </p>
-        </div>
-      </div>
-
-      {/* Deep-Dive Sections */}
-      <div className="space-y-10 text-sm leading-relaxed text-slate-700">
-        <section>
-          <h2 className="text-xl font-bold text-slate-950 mb-4">
-            1. Zero-Egress Database Connection Architecture
-          </h2>
-          <p className="mb-4">
-            Traditional data catalogs require massive ETL pipelines that dump entire data lakes into third-party cloud infrastructure. KaoinAI was designed specifically to eliminate this systemic risk:
-          </p>
-          <div className="bg-slate-950 text-slate-200 rounded-2xl p-5 font-mono text-xs overflow-x-auto border border-purple-500/20 mb-4">
-            <div className="text-slate-500 mb-2"># Principle of Least Privilege Database Role Example</div>
-            <div className="text-purple-400">CREATE ROLE kaoinai_governance WITH LOGIN PASSWORD &apos;...&apos;;</div>
-            <div className="text-slate-300">GRANT CONNECT ON DATABASE prod_db TO kaoinai_governance;</div>
-            <div className="text-slate-300">GRANT USAGE ON SCHEMA public TO kaoinai_governance;</div>
-            <div className="text-slate-500 mt-2">-- Restrict strictly to metadata catalogs (no table SELECT permissions)</div>
-            <div className="text-emerald-400">GRANT SELECT ON ALL TABLES IN SCHEMA information_schema TO kaoinai_governance;</div>
-          </div>
-          <p className="text-xs text-slate-600">
-            Our query planners execute exclusively against system catalogs (e.g., <code>information_schema.columns</code>, <code>pg_catalog</code>). Your customer data remains 100% untouched.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-bold text-slate-950 mb-4">
-            2. Regulatory Compliance Mappings
-          </h2>
-          <div className="space-y-3">
-            <div className="flex items-start gap-3 p-4 rounded-xl border border-purple-200 bg-purple-50/40">
-              <CheckCircle2 size={18} className="text-purple-600 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-slate-900 block text-xs">Singapore Personal Data Protection Act (PDPA 2012) &amp; Standard DPA</strong>
-                <p className="text-xs text-slate-600 mb-1.5">
-                  Fulfills the Protection Obligation (§24) and Accountability Obligation (§11-12) through automated table-level PII inventories, retention schedules, and DPIA drift tracking. KaoinAI acts as a Section 4(2) Data Intermediary governed by our standard DPA.
-                </p>
-                <div className="flex flex-wrap items-center gap-3 text-[11px] text-purple-900">
-                  <span><strong>Designated DPO:</strong> Ng Tat Keong (<a href="mailto:tk.ng@kaoinai.com" className="underline hover:text-purple-950">tk.ng@kaoinai.com</a>)</span>
-                  <span>&bull;</span>
-                  <Link to="/dpa" className="underline font-semibold text-purple-700 hover:text-purple-950">
-                    Review Singapore PDPA Agreement (DPA) &rarr;
-                  </Link>
-                </div>
-              </div>
+      {/* Four Security Tiles in Full */}
+      <section className="space-y-4">
+        <h2 className="text-xl font-bold">1. Core Security Architecture</h2>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div className="p-5 rounded-2xl bg-card border border-border space-y-2">
+            <div className="flex items-center gap-2 font-bold text-base">
+              <EyeOff className="w-4 h-4 text-purple-600" />
+              <span>Zero Raw Data Stored</span>
             </div>
-
-            <div className="flex items-start gap-3 p-4 rounded-xl border border-slate-200 bg-white">
-              <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-slate-900 block text-xs">MAS Technology Risk Management (TRM) Guidelines</strong>
-                <p className="text-xs text-slate-600">Complies with Section 9 (Data Security) and Section 10 (Access Control) by maintaining real-time schema lineage, preventing unauthorized PII pipeline exposure, and enforcing least privilege.</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3 p-4 rounded-xl border border-slate-200 bg-white">
-              <CheckCircle2 size={18} className="text-emerald-600 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-slate-900 block text-xs">EU GDPR &amp; UK GDPR Article 30</strong>
-                <p className="text-xs text-slate-600">Automates living Records of Processing Activities (RoPA) directly from database schemas, documenting legal processing basis, retention rules, and data subject categories.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h2 className="text-xl font-bold text-slate-950 mb-3">
-            3. Vulnerability Management &amp; Penetration Testing
-          </h2>
-          <p>
-            KaoinAI undergoes continuous automated static code analysis (SAST), software composition analysis (SCA) for third-party dependencies, and routine external third-party penetration testing. All code commits are signed and validated through CI/CD security gates before staging or production deployment.
-          </p>
-        </section>
-
-        {/* Action Callout */}
-        <div className="bg-gradient-to-r from-purple-900 via-indigo-950 to-slate-950 text-white rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
-          <div>
-            <h3 className="text-lg font-bold mb-1 flex items-center gap-2">
-              <FileCheck size={20} className="text-purple-300" />
-              Request Comprehensive Security Package
-            </h3>
-            <p className="text-xs text-slate-300 max-w-md">
-              Need to complete vendor risk assessments (SIG Lite, CAIQ, or custom CISO surveys)? Our compliance team provides audit packets upon request.
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              Operates exclusively on schema metadata, column definitions, and AST syntax trees; customer records and financial ledgers never leave the private database perimeter.
             </p>
           </div>
-          <Button asChild size="lg" className="bg-purple-600 hover:bg-purple-500 text-white shrink-0">
-            <Link to="/contact">
-              Contact Security Team
-            </Link>
-          </Button>
+          <div className="p-5 rounded-2xl bg-card border border-border space-y-2">
+            <div className="flex items-center gap-2 font-bold text-base">
+              <Cpu className="w-4 h-4 text-purple-600" />
+              <span>Zero AI Model Training</span>
+            </div>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              Strict contractual zero-retention SLAs; proprietary queries, table structures, and vocabulary are never stored or used to fine-tune public LLMs.
+            </p>
+          </div>
+          <div className="p-5 rounded-2xl bg-card border border-border space-y-2">
+            <div className="flex items-center gap-2 font-bold text-base">
+              <Lock className="w-4 h-4 text-purple-600" />
+              <span>Cryptographic Isolation</span>
+            </div>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              TLS 1.3 with forward secrecy in transit; in-memory configuration caching secured with AES-256-GCM envelope encryption and dual-custodian key management.
+            </p>
+          </div>
+          <div className="p-5 rounded-2xl bg-card border border-border space-y-2">
+            <div className="flex items-center gap-2 font-bold text-base">
+              <Server className="w-4 h-4 text-purple-600" />
+              <span>Air-Gapped Sovereign VPC</span>
+            </div>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              Deployable as an isolated sovereign container in AWS (ap-southeast-1), Azure, or Google Cloud VPC, or on-premises without external network dependencies.
+            </p>
+          </div>
         </div>
-      </div>
+        <p className="text-xs text-muted-foreground">
+          <strong>Deployment models:</strong> Self-hosted Docker, private VPC Kubernetes (Helm), Managed Cloud (AWS Singapore <code className="font-mono">ap-southeast-1</code>), or air-gapped on-premises.
+        </p>
+      </section>
+
+      {/* Statute Mappings with Dated Status Lines */}
+      <section className="space-y-4">
+        <h2 className="text-xl font-bold">2. Statutory &amp; Framework Mappings</h2>
+        <div className="space-y-3">
+          {TRUST_STATUS_LINES.map((item) => (
+            <div
+              key={item.framework}
+              className="p-4 rounded-xl bg-card border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+            >
+              <div className="space-y-1">
+                <h3 className="text-sm font-bold">{item.framework}</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">{item.status}</p>
+              </div>
+              <span className="text-[11px] font-mono text-muted-foreground shrink-0">
+                {item.lastUpdated}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Verified Security & DPO Contact Route */}
+      <section className="p-6 rounded-2xl bg-muted/40 border border-border space-y-2">
+        <h2 className="text-lg font-bold">3. Security &amp; Data Protection Contact</h2>
+        <p className="text-sm text-foreground">
+          Data Protection Officer (DPO): Ng Tat Keong (
+          <a href="mailto:tk.ng@kaoinai.com" className="underline">
+            tk.ng@kaoinai.com
+          </a>
+          )
+        </p>
+        <p className="text-xs text-muted-foreground">
+          Architecture &amp; Procurement: <a href="mailto:hello@kaoinai.com" className="underline">hello@kaoinai.com</a> • WhatsApp: +65 9389 3043 • Singapore • Kuala Lumpur • Global Enterprise Deployments
+        </p>
+      </section>
+
+      {/* Requestable Layer (NDA-Gated) */}
+      <section id="request-documents" className="p-6 sm:p-8 rounded-2xl bg-card border border-border space-y-6">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-purple-700 dark:text-purple-400">
+            <FileText className="w-4 h-4" />
+            <span>Requestable Documentation (NDA)</span>
+          </div>
+          <h2 className="text-xl font-bold">4. Request Architecture or DPIA/RoPA Sample Material</h2>
+          <p className="text-xs text-muted-foreground">
+            Available documents are listed below. Each item is gated under mutual NDA to protect proprietary deployment topologies. Third-party audit and penetration-test reports are in progress and are not listed here.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-3">
+          {REQUESTABLE_DOCS.map((doc) => (
+            <button
+              key={doc.id}
+              type="button"
+              onClick={() => setSelectedDoc(doc.id)}
+              className={`text-left p-4 rounded-xl border transition-colors cursor-pointer ${
+                selectedDoc === doc.id
+                  ? 'border-purple-600 bg-purple-50/50 dark:bg-purple-950/30'
+                  : 'border-border hover:border-purple-400'
+              }`}
+            >
+              <div className="text-sm font-bold">{doc.title}</div>
+              <p className="text-xs text-muted-foreground mt-1">{doc.description}</p>
+              <span className="inline-block text-[11px] font-mono text-purple-700 dark:text-purple-400 mt-2">
+                {doc.gate}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {submitted ? (
+          <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-start gap-3 text-sm">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+            <div>
+              <p className="font-semibold text-foreground">Request logged for {workEmail}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Our DPO / security team will review the NDA request and respond to {company}.
+              </p>
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={handleRequestSubmit} className="grid sm:grid-cols-3 gap-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="trust-email">Work email *</Label>
+              <Input
+                id="trust-email"
+                type="email"
+                required
+                value={workEmail}
+                onChange={(e) => setWorkEmail(e.target.value)}
+                placeholder="name@company.com"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="trust-company">Company *</Label>
+              <Input
+                id="trust-company"
+                type="text"
+                required
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                placeholder="Company name"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="trust-role">Role *</Label>
+              <Input
+                id="trust-role"
+                type="text"
+                required
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+                placeholder="e.g. CISO, DPO, Data Architect"
+              />
+            </div>
+            <div className="sm:col-span-3">
+              <Button type="submit" className="font-semibold">
+                Request NDA Document Access
+              </Button>
+            </div>
+          </form>
+        )}
+      </section>
     </div>
   )
 }

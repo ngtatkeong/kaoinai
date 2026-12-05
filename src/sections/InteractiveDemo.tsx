@@ -332,7 +332,8 @@ export default function InteractiveDemo() {
   }
 
   return (
-    <section id="demo" className="py-24 sm:py-32 bg-gradient-to-b from-purple-50 via-white to-purple-100 text-purple-950 relative overflow-hidden scroll-mt-20">
+    <section id="sandbox" className="py-20 sm:py-28 bg-gradient-to-b from-purple-50 via-white to-purple-100 text-purple-950 relative overflow-hidden scroll-mt-20">
+      <span id="demo" className="sr-only" aria-hidden="true" />
       {/* Background ambient lighting */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-32 left-1/4 w-96 h-96 bg-purple-600/15 rounded-full blur-3xl" />
@@ -342,15 +343,18 @@ export default function InteractiveDemo() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 border border-purple-200 text-purple-700 text-xs font-semibold mb-4 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider mb-4 shadow-xs">
             <Sparkles size={14} />
-            <span>Interactive Simulated Sandbox</span>
+            <span>Simulation • Synthetic Data Only</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-purple-950 tracking-tight mb-4">
             See KaoinAI in Action (Simulation) — Before Touching Your Database
           </h2>
-          <p className="text-base sm:text-lg text-purple-900/70 leading-relaxed mb-4">
-            This section is an interactive client-side <strong>simulation</strong> demonstrating how KaoinAI autonomously indexes schemas, synthesizes audit-ready definitions, and traces table-bound lineage without connecting to your production infrastructure.
+          <p className="text-base sm:text-lg text-purple-950 font-semibold leading-relaxed mb-2">
+            Simulation — synthetic data only; no connection to your database.
+          </p>
+          <p className="text-sm sm:text-base text-purple-900/75 leading-relaxed mb-4">
+            Five pre-written scenario cards and a mock console demonstrating how KaoinAI indexes schemas, detects PII, and traces lineage without connecting to your production infrastructure.
           </p>
           <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-purple-50 border border-purple-200/80 text-sm text-purple-950 shadow-xs">
             <span className="text-purple-700 font-medium">Looking for the real production app?</span>
@@ -378,7 +382,7 @@ export default function InteractiveDemo() {
                 className={`flex flex-col justify-between text-left p-4 sm:p-5 rounded-2xl transition-all border cursor-pointer ${
                   isSelected
                     ? 'bg-purple-50 border-purple-400 ring-2 ring-purple-300 shadow-xl shadow-purple-200/60'
-                    : 'bg-white border-purple-200/80 hover:bg-purple-50 hover:border-purple-300 shadow-sm'
+                    : 'liquid-glass hover:border-purple-300'
                 }`}
               >
                 <div>
@@ -626,9 +630,9 @@ export default function InteractiveDemo() {
           </div>
         </div>
 
-        {/* Footnote Disclaimer */}
-        <p className="text-[11px] text-slate-500 text-center -mt-6 mb-10 max-w-4xl mx-auto leading-relaxed">
-          * <strong>Scenario Evaluation Methodology:</strong> Specific scenario outputs (e.g. $284,500 ARR risk across 42 accounts, 1,420 NRIC identifiers, $5,700 currency discrepancy across 43 checkouts, 1,680 golden records, and 14 tables) are demonstrated using standardized multi-source benchmark sandbox datasets (incorporating synthetic Stripe billing logs, Shopify order events, and PostgreSQL CRM schemas). Query execution latencies (&lt; 120ms to 210ms) and confidence scores are evaluated against baseline manual querying workflows (e.g. manual ad-hoc SQL formulation averaging 3–5 days, unindexed staging tables, and disconnected spreadsheets). Live query response times and match precision vary based on underlying database engine, hardware sizing, and network topography.
+        {/* Methodology Note (visible, readable size) */}
+        <p className="text-xs text-slate-700 text-center -mt-4 mb-10 max-w-4xl mx-auto leading-relaxed bg-white/80 p-4 rounded-xl border border-purple-200/70">
+          <strong>Simulation Methodology:</strong> Specific scenario outputs (e.g. $284,500 ARR risk across 42 accounts, 1,420 NRIC identifiers, $5,700 currency discrepancy across 43 checkouts, 1,680 golden records, and 14 tables) are demonstrated using standardized multi-source benchmark sandbox datasets (incorporating synthetic Stripe billing logs, Shopify order events, and PostgreSQL CRM schemas). Query execution latencies (&lt; 120ms to 210ms) and confidence scores are evaluated against baseline manual querying workflows (e.g. manual ad-hoc SQL formulation averaging 3–5 days, unindexed staging tables, and disconnected spreadsheets). Live query response times and match precision vary based on underlying database engine, hardware sizing, and network topography.
         </p>
 
         {/* Try Your Own Prompt Interactive Box */}
@@ -652,19 +656,24 @@ export default function InteractiveDemo() {
               <div className="text-xs text-purple-700 bg-purple-50 p-3 rounded border border-purple-200">
                 To execute this query across your live schema with zero data retention, activate your complimentary 14-day on-premises pilot (exclusive to On-Prem / VPC) or test directly with an engineer.
               </div>
-              <div className="flex flex-col sm:flex-row gap-2 pt-1">
-                <Button
-                  onClick={handleScrollToCta}
-                  size="sm"
-                  className="bg-gradient-brand text-white font-semibold text-xs"
-                >
-                  Start 14-Day Free On-Prem Pilot
-                </Button>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 pt-1">
+                <div className="space-y-1">
+                  <Button
+                    onClick={handleScrollToCta}
+                    size="sm"
+                    className="bg-gradient-brand text-white font-semibold text-xs"
+                  >
+                    Start 14-day pilot on your actual database schema
+                  </Button>
+                  <p className="text-[11px] text-purple-900/70">
+                    In your own VPC or on-premises. No credit card required. Zero data egress.
+                  </p>
+                </div>
                 <a
                   href={getWhatsAppUrl(`Hi KaoinAI, I want to test this query on our database: "${customPrompt}"`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs"
                 >
                   Test on WhatsApp with Data Engineer
                 </a>

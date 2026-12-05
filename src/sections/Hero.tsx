@@ -1,167 +1,137 @@
-import { useState } from 'react'
-import {
-  ArrowRight,
-  Shield,
-  Database,
-  Lock,
-  Calendar,
-  Code2,
-  CheckCircle2,
-} from 'lucide-react'
+import { ArrowRight, PlayCircle, Database, ShieldCheck, Lock, FileCheck2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Card } from '@/components/ui/card'
 import { trackEvent } from '@/lib/analytics'
-import AstLineageViewer from '@/components/terminal/AstLineageViewer'
-import CalendarBookingModal from '@/components/CalendarBookingModal'
 
 export function Hero() {
-  const [isCalendarOpen, setIsCalendarOpen] = useState(false)
-
-  const handleOpenCalendar = (trigger: string) => {
+  const scrollToSection = (id: string, label: string) => {
     trackEvent('click_cta', {
       location: 'hero',
-      label: trigger,
+      label,
     })
-    setIsCalendarOpen(true)
-  }
-
-  const handleScrollToDemo = () => {
-    trackEvent('click_cta', {
-      location: 'hero',
-      label: 'inspect_ast_lineage_spec',
-    })
-    const el = document.getElementById('interactive-demo')
+    const el = document.getElementById(id)
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' })
+      const header = document.querySelector('header')
+      const headerHeight = header ? header.getBoundingClientRect().height : 76
+      const y = el.getBoundingClientRect().top + window.pageYOffset - headerHeight - 12
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' })
     }
   }
 
   return (
     <section className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 border-b border-border/60 bg-background text-foreground overflow-hidden">
-      {/* Subtle institutional grid texture */}
       <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
+      <div className="absolute -top-24 right-1/4 w-96 h-96 bg-purple-500/15 dark:bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 left-1/3 w-80 h-80 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* 12-Column Responsive Bento Hero Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Left Column (Cols 1-6): Enterprise Value Proposition & Dual CTAs */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Plain-English Option A Hero */}
           <div className="lg:col-span-6 space-y-6">
-            {/* Top Governance Badges */}
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge
-                variant="outline"
-                className="text-[11px] font-mono tracking-wider uppercase border-purple-500/30 bg-purple-500/10 text-purple-600 dark:text-purple-400 py-1 px-2.5"
-              >
-                Institutional Data Infrastructure
-              </Badge>
-              <Badge
-                variant="outline"
-                className="text-[11px] font-mono tracking-wider uppercase border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 py-1 px-2.5"
-              >
-                MAS TRM Sec 11/12 & PDPA Sec 24
-              </Badge>
-            </div>
-
-            {/* Main Headline */}
-            <div className="space-y-2">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15]">
-                Autonomous AI Data Governance &amp; Living Knowledgebase
-              </h1>
-              <p className="text-xl sm:text-2xl font-medium text-muted-foreground">
-                for Mission-Critical Enterprise Databases
-              </p>
-            </div>
-
-            {/* Sub-description */}
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Designed for Principal Data Architects and Enterprise CISOs. Eliminate tribal knowledge,
-              catalog schemas via zero-egress AST parsing in &lt;15ms, and bind real-time Data Protection
-              Impact Assessments (DPIA) to physical tables. Zero raw customer data ever leaves your air-gapped VPC boundary.
+            <p className="text-xs font-mono font-semibold tracking-wider uppercase text-purple-700 dark:text-purple-400">
+              For IT, Data &amp; Security Teams in Singapore &amp; ASEAN
             </p>
 
-            {/* Enterprise Feature Proof Strip */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-              <Card className="p-3 border-border/60 bg-muted/40 shadow-none">
-                <div className="flex items-center gap-2 text-foreground font-semibold text-xs">
-                  <Lock className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>Zero-Egress AST</span>
-                </div>
-                <p className="text-[11px] text-muted-foreground mt-1">
-                  In-memory metadata scan. 0 bytes customer data touched.
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15]">
+              Document, mask, and audit your databases — inside your network.
+            </h1>
+
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+              Know what every table means, hide customer NRICs automatically, and keep PDPA &amp; MAS TRM audit records ready without raw data leaving your servers.
+            </p>
+
+            {/* Primary & Secondary CTAs with explicit next-step expectations */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="space-y-1.5">
+                <Button
+                  size="lg"
+                  onClick={() => scrollToSection('pilot', 'hero_start_14_day_pilot')}
+                  className="w-full gap-2 text-sm font-semibold h-11 px-5 shadow-sm"
+                >
+                  <span>Start 14-day pilot</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+                <p className="text-xs text-muted-foreground leading-snug">
+                  Self-hosted in your VPC or on-premises. Setup instructions sent within 2 working days.
                 </p>
-              </Card>
-
-              <Card className="p-3 border-border/60 bg-muted/40 shadow-none">
-                <div className="flex items-center gap-2 text-foreground font-semibold text-xs">
-                  <Shield className="w-4 h-4 text-purple-500 shrink-0" />
-                  <span>Statutory RoPA</span>
-                </div>
-                <p className="text-[11px] text-muted-foreground mt-1">
-                  Auto-mapped to Singapore PDPA &amp; MAS TRM Sec 11/12.
-                </p>
-              </Card>
-
-              <Card className="p-3 border-border/60 bg-muted/40 shadow-none">
-                <div className="flex items-center gap-2 text-foreground font-semibold text-xs">
-                  <Database className="w-4 h-4 text-indigo-500 shrink-0" />
-                  <span>0 Hallucinations</span>
-                </div>
-                <p className="text-[11px] text-muted-foreground mt-1">
-                  Living catalog grounding prevents AI Text-to-SQL drift.
-                </p>
-              </Card>
-            </div>
-
-            {/* Dual CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-              <Button
-                size="lg"
-                onClick={() => handleOpenCalendar('hero_schedule_consultation')}
-                className="gap-2 text-sm font-semibold h-11 px-5 shadow-sm"
-              >
-                <Calendar className="w-4 h-4" />
-                Schedule Architecture Consultation
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-
-              <Button
-                size="lg"
-                variant="outline"
-                onClick={handleScrollToDemo}
-                className="gap-2 text-sm font-semibold h-11 px-5 border-border/80 hover:bg-muted/60"
-              >
-                <Code2 className="w-4 h-4 text-purple-500" />
-                Inspect AST Lineage Spec
-              </Button>
-            </div>
-
-            {/* Institutional Footnote Disclaimers */}
-            <div className="space-y-1 pt-2 border-t border-border/40 text-[11px] text-muted-foreground font-mono">
-              <div className="flex items-start gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                <span>
-                  * Benchmark Claim: Empirically evaluated on standard TPC-H and banking database schemas (PostgreSQL 16, Snowflake Enterprise) in isolated AWS Singapore (ap-southeast-1) VPCs.
-                </span>
               </div>
-              <div className="text-[10px] text-muted-foreground/80 pl-5">
-                Client identities, proprietary schemas, and specific transaction telemetry are anonymized under mutual Non-Disclosure Agreements (NDAs).
+
+              <div className="space-y-1.5">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  onClick={() => scrollToSection('product-tour', 'hero_see_product_tour')}
+                  className="w-full gap-2 text-sm font-semibold h-11 px-5 border-border/80 hover:bg-muted/60"
+                >
+                  <PlayCircle className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                  <span>See the product tour</span>
+                </Button>
+                <p className="text-xs text-muted-foreground leading-snug">
+                  The actual dashboards — lineage, DPIA/RoPA, catalog and masking. No sign-up.
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Right Column (Cols 7-12): Interactive AST Lineage Viewer */}
+          {/* Right Column: Clean, Scannable Liquid Glass Card */}
           <div className="lg:col-span-6">
-            <AstLineageViewer />
+            <div className="liquid-glass rounded-3xl text-card-foreground p-6 sm:p-8 space-y-5">
+              <div className="flex items-center justify-between border-b border-border/60 pb-4">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 flex items-center justify-center">
+                    <Database className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-foreground">Your Database Estate</div>
+                    <div className="text-xs text-muted-foreground">PostgreSQL • Snowflake • MySQL • BigQuery</div>
+                  </div>
+                </div>
+                <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+                  Read-only
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 flex items-start gap-3">
+                  <FileCheck2 className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-bold text-foreground">1. Plain-English Table Definitions</div>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Every column documented automatically so Marketing and Finance use the same numbers.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 flex items-start gap-3">
+                  <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-bold text-foreground">2. Automatic NRIC &amp; PII Masking</div>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Sensitive columns flagged and masked (e.g. <code className="font-mono">S*****123A</code>) before anyone or any AI sees them.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 flex items-start gap-3">
+                  <ShieldCheck className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-bold text-foreground">3. Live PDPA &amp; MAS TRM Audit Records</div>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      DPIAs and data inventories stay bound to physical tables and update when schemas change.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground">
+                <span>Runs inside your VPC or on-premises</span>
+                <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+                  0 bytes raw data exported
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-
-      {/* Direct Google Calendar Booking Modal */}
-      <CalendarBookingModal
-        isOpen={isCalendarOpen}
-        onClose={() => setIsCalendarOpen(false)}
-      />
     </section>
   )
 }

@@ -123,7 +123,7 @@ export function CalendarBookingModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => (!open ? onClose() : undefined)}>
-      <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto p-6 bg-card text-card-foreground border-border/80 shadow-2xl">
+      <DialogContent className="sm:max-w-xl max-h-[90vh] overflow-y-auto p-6 liquid-glass text-card-foreground shadow-2xl">
         <DialogHeader className="space-y-2">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-purple-500/10 text-purple-600 dark:text-purple-400">
@@ -198,7 +198,7 @@ export function CalendarBookingModal({
                         </span>
                       )}
                     </div>
-                    <div className="text-[11px] leading-tight line-clamp-1 mt-0.5">
+                    <div className="text-[11px] leading-snug mt-0.5">
                       {session.title}
                     </div>
                   </button>
@@ -223,8 +223,7 @@ export function CalendarBookingModal({
                         : 'border-border/70 hover:border-border hover:bg-muted/50 text-muted-foreground'
                     }`}
                   >
-                    <div className="text-xs">{day.label.split(' ')[0]}</div>
-                    <div className="text-[11px] opacity-80">{day.label.split(' ')[1] || ''}</div>
+                    <div className="text-xs leading-snug">{day.label}</div>
                   </button>
                 ))}
               </div>

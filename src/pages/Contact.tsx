@@ -54,6 +54,7 @@ export default function Contact() {
     const topicParam = searchParams.get('topic')
     if (topicParam) {
       setBookingTopic(topicParam)
+      setInquiryType(topicParam)
       setActiveTab('calendar')
     }
   }, [searchParams])
@@ -1115,6 +1116,8 @@ Consultant Direct Email: consultant@kaoinai.com`
                         className="w-full h-11 sm:h-10 px-3 py-2 text-base sm:text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent text-gray-800"
                       >
                         <option value="Data Governance & Compliance">Data Governance &amp; Compliance (PDPA/GDPR)</option>
+                        <option value="$0 Founding Customer Cohort (First 3 Only)">$0 Founding Customer Cohort (First 3 Only)</option>
+                        <option value="Anonymised Case Study Request">Anonymised Case Study Request (NDA)</option>
                         <option value="Automated PII Detection">Automated PII Scanning &amp; Masking</option>
                         <option value="Data Quality & MDM">Data Quality Monitoring &amp; Golden Records</option>
                         <option value="ERP & Warehouse Connectors">ERP / Database Connectors &amp; Setup</option>

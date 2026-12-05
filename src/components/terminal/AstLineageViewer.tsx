@@ -84,7 +84,7 @@ export function AstLineageViewer({
             >
               <span>{sc.pillLabel}</span>
               {isActive && (
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse motion-reduce:animate-none" />
               )}
             </button>
           )
@@ -148,7 +148,7 @@ export function AstLineageViewer({
                       <ArrowRight className="w-3 h-3 text-purple-400" />
                     )}
                   </div>
-                  <div className="text-[11px] font-semibold truncate mt-0.5 text-zinc-200">
+                  <div className="text-[11px] font-semibold leading-snug mt-0.5 text-zinc-200">
                     {st.title.replace(`Stage ${st.stageNumber}: `, '')}
                   </div>
                 </button>

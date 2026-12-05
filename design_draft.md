@@ -1,263 +1,158 @@
-# Tier-1 Enterprise Infrastructure Website Overhaul
+# KaoinAI Homepage Rebuild & Plain-English Architecture
 
 * **Author:** KaoinAI Platform Engineering & Design
-* **Status:** Draft
-* **Date:** 2026-11-16
+* **Status:** Updated (Aligned with Repository State)
+* **Date:** 2026-12-05
 
 ---
 
 ## Overview
 
-This project overhauls the KaoinAI public web application into a tier-1 enterprise data infrastructure platform modeled after industry leaders (Cloudflare, Datadog, Snowflake, Neon). The overhaul replaces consumer-facing marketing elements (canvas coordinate loops, glowing blur circles, and floating chat prompts) with an institutional, high-density Bento-Grid architecture, dual-audience technical positioning (AI-based Autonomous Data Governance for Data Architects; statutory MAS TRM and PDPA compliance for CIOs and CISOs), a high-contrast dark/light theme toggle, direct Google Calendar consultation booking, and strict institutional NDA disclaimers and empirical footnotes on all quantitative claims.
+This document specifies the rebuilt KaoinAI public web application (`kaoinai.com`), focusing on plain-English clarity for IT, data, and security teams in Singapore and ASEAN. It streamlines the homepage from 16+ dense sections into 9 focused sections, replaces jargon-heavy hero copy with an immediately scannable value proposition (`Document, mask, and audit your databases — inside your network.`), removes the duplicate cohort banner and bottom ticker, enforces USD pricing and honest NDA/compliance framing, and preserves all deeper technical and statutory material on dedicated routes (`/security`, `/audit`, `/blog`, `/contact`, `/dpa`, `/privacy`, `/terms`).
+
+---
 
 ## The Problem
 
-The current KaoinAI web presence suffers from three critical architectural and positioning deficits:
+1. **Unclear Value Proposition Above the Fold**: Jargon-led headlines and dense 4-stage SQL terminals prevent an average IT reader from quickly answering *"Is this for me?"* or explaining the product to management within 30 seconds.
+2. **Homepage Clutter & Repetition**: Repeating the `$0` founding cohort offer across banners, cards, and duplicate panels, alongside 16+ back-to-back sections and an overlapping bottom ticker, buries the product tour and interactive simulation.
+3. **Ambiguous Next Steps & Unqualified Claims**: CTAs without explicit post-click expectations (who responds, when, and where the pilot runs), missing currency codes, outdated grant references, and absolute phrasing (`0 Hallucinations`, `guaranteed` paired with `up to`) reduce trust with enterprise procurement and compliance teams.
 
-1. **Amateur Visual Signal & Resource Waste**: The primary hero section relies on `ThreeDDataMesh.tsx` and `AnimatedBackground.tsx` executing continuous `requestAnimationFrame` canvas coordinate calculations. This induces unnecessary GPU load on corporate laptops, triggers layout shifts, and projects an informal "consumer AI wrapper" impression rather than the operational stability expected of enterprise database infrastructure.
-2. **Technical Credibility Gap for Enterprise Buyers**: Enterprise evaluation requires immediate validation from both Principal Data Architects (who inspect query safety, AST parsing overhead, and zero-raw-data-egress guarantees) and Information Security Officers / Procurement (who require statutory Singapore MAS TRM Section 11/12 controls and PDPA Article 24 accountability). The current website blends these audiences into generic marketing prose and ungrounded percentage claims without verifiable methodology notes or explicit Non-Disclosure Agreement (NDA) caveat disclaimers.
-3. **Fragmented Conversion Funnel**: Primary conversion actions are currently obscured by low-intent floating chat triggers rather than a frictionless, institutional engagement funnel enabling technical buyers to schedule 1-on-1 architecture consultations directly via Google Calendar or download sovereign compliance packs.
+---
 
 ## Goals
 
-* **Goal 1: High-Density Bento-Grid Architecture**: Deploy a responsive 12-column Bento-Grid layout using matte surfaces (`bg-zinc-900/40`, `bg-slate-50`), subtle structural borders (`border-border/60`), monospace metadata labels, and tabular numerals.
-* **Goal 2: Persistent Dark/Light Theme Switching**: Implement a seamless dark/light theme toggle with client-side persistence, enabling technical engineering inspection in dark mode and executive boardroom presentation in high-contrast light mode.
-* **Goal 3: Interactive AI Data Governance Proof**: Build an interactive hero terminal (`AstLineageViewer`) demonstrating 3 deterministic AI Data Governance scenarios: zero-egress semantic schema discovery, automated table-bound DPIA generation under MAS TRM, and hallucination-proof living knowledgebase text-to-SQL validation.
-* **Goal 4: Institutional NDA & Benchmark Caveat Policy**: Standardize reusable disclaimer and footnote components across all case studies and quantitative metrics, clearly stating client identity anonymization under mutual NDAs and empirical benchmark testing parameters.
-* **Goal 5: Direct Google Calendar Consultation Booking**: Embed a friction-free consultation booking workflow in the primary conversion funnel wired directly to Google Calendar slots and analytics telemetry.
-* **Goal 6: Production Performance & Clean Build Invariants**: Retain 100% clean production TypeScript compilation (`tsc -b && vite build`) with sub-second First Contentful Paint and zero runtime canvas loops.
+* **Goal 1: Plain-English Hero & 9-Section Homepage**: Present a 10-word jargon-free H1 (`Document, mask, and audit your databases — inside your network.`), a 23-word subhead, and a clean 3-step visual card in `src/sections/Hero.tsx`, followed by 8 focused sections (`ProblemSolution`, `ProductShowcase`, `InteractiveDemo`, `SecurityTrust`, `CaseStudies`, `Pricing`, `FAQ`, `CTA`).
+* **Goal 2: Explicit Post-CTA Expectations**: Display what happens next directly beneath every primary and secondary button (`Self-hosted in your VPC or on-premises. Setup instructions sent within 2 working days.` and `The actual dashboards — lineage, DPIA/RoPA, catalog and masking. No sign-up.`).
+* **Goal 3: Self-Serve Product Exploration**: Keep the 4-tab Product Tour (`#product-tour`) and the synthetic Sandbox Simulation (`#sandbox`) ungated, with prominent `(Simulation)` labeling and a clear link distinction from `app.kaoinai.com`.
+* **Goal 4: Honest Compliance, NDA & Pricing Framing**: Use `maps to` / `aligned` / `In progress` wording on `/security` (`last updated 5 December 2026`), attribute case archetypes to NDA-protected roles (`Payments & Fintech`, `Omnichannel Retail`, `Healthcare & Telemedicine`), state `USD` on all prices, and reflect Enterprise Singapore's **EDGE Grant** (which replaced EDG/PSG on 30 September 2026).
+* **Goal 5: Clean Production Build**: Maintain zero-error TypeScript compilation and Vite bundling (`npm run build`, exit code 0).
+
+---
 
 ## Non-Goals
 
-* **Non-Goal 1: Runtime WebAssembly SQL Compiler**: The browser client will not compile or execute arbitrary raw SQL queries via an embedded WebAssembly engine; interactive demonstrations will execute deterministic AST token and lineage graphs across canonical schema workloads.
-* **Non-Goal 2: Standalone Legal Policy Page Redesigns**: Legal policy routes (`/privacy`, `/terms`, `/dpa`) will inherit global navigation, footer, and theme tokens but will not undergo textual restructuring.
-* **Non-Goal 3: Authentication & Cloud SaaS Provisioning**: The marketing application will not implement user sign-in, session state, or live cloud database provisioning.
+* **Non-Goal 1: Runtime WebAssembly SQL Compiler**: The browser client will not compile or execute arbitrary SQL via WebAssembly; interactive demonstrations use deterministic client-side fixtures.
+* **Non-Goal 2: Backend Auth or SaaS Provisioning**: The marketing site remains a static Vite SPA (`tsc -b && vite build`) with no user sign-in, session state, or live database provisioning.
+* **Non-Goal 3: Legal Policy Text Overhaul**: `/privacy`, `/terms`, and `/dpa` retain their existing legal text while inheriting global navigation, footer, and theme tokens.
 
-## Open Questions
+---
 
-* **Question 1**: Should the theme toggle default to system preference, dark mode (infrastructure standard), or light mode?
-  - *Resolution:* Default to system preference with explicit toggle persistence stored in localStorage via `next-themes`.
-* **Question 2**: Should the Google Calendar booking interface render inside a native modal dialog or navigate to a dedicated booking subview?
-  - *Resolution:* Render inside an accessible Radix Dialog modal (`CalendarBookingModal.tsx`) to prevent disruptive page reloads and maintain user context.
+## Key Design Decisions
+
+* **Theme Default & Persistence**: Defaults to system preference via `ThemeProvider` (`next-themes`) in `src/App.tsx` with `localStorage` persistence in `src/components/ThemeToggle.tsx`.
+* **Consultation Scheduling Mechanism**: `src/components/CalendarBookingModal.tsx` (Radix `Dialog`) collects qualification fields in-app, dispatches `trackEvent('book_calendar_slot', ...)`, and opens a pre-filled Google Calendar event URL in a new tab (`generateGoogleCalendarUrl` in `src/lib/calendar.ts`), with `/contact` and `hello@kaoinai.com` as fallbacks. No backend OAuth or Google Calendar API credentials are stored in the SPA.
+* **Pilot & Cohort Lead Capture**: `src/sections/CTA.tsx` (`#pilot`) uses a 4-field form (`Work email`, `Name`, `Company`, `Primary database` — no phone or credit card) posting to Formspree with a 2-working-day response commitment. `Pricing.tsx` links `"Reserve a $0 founding slot"` to `/contact?topic=%240%20Founding%20Customer%20Cohort%20(First%203%20Only)` with topic preselection fixed.
+
+---
 
 ## Critical User Journeys (CUJs)
 
-### CUJ 1: Principal Data Architect Technical Validation
-* **Given**: A Principal Data Architect visits the KaoinAI homepage evaluating data catalog security.
-* **When**: The architect views the hero terminal and clicks the "AI Data Governance & AST" tab, selecting the "Zero-Egress Ingestion" scenario.
-* **Then**: The terminal renders the 4-stage pipeline (SQL DDL $\to$ AST Syntax Tokens $\to$ Column Dependency Graph $\to$ Zero-Egress Policy Gate), proving that only schema metadata is cataloged and customer data never leaves their self-hosted boundary.
+### CUJ 1: IT / Data Lead Evaluating Fit in 30 Seconds
+* **Given**: A visitor lands on `/` (`Hero.tsx`).
+* **When**: They read the H1, subhead, and 3-step summary card, then scroll to `ProblemSolution.tsx` (Ghost Revenue 4% vs. 19%).
+* **Then**: They understand what KaoinAI does (plain-English table documentation, automatic NRIC/PII masking, live PDPA & MAS TRM audit records inside their own network) without decoding acronyms.
 
-### CUJ 2: Chief Information Security Officer (CISO) Regulatory Audit
-* **Given**: A CISO or compliance officer arrives on the website to verify Singapore MAS TRM and PDPA obligations.
-* **When**: The CISO toggles the hero inspector to the "MAS TRM / PDPA Policy" tab and scrolls to the Regulatory Bento Grid.
-* **Then**: The interface displays statutory MAS TRM Section 11/12 access control matrices, PDPA Article 24 RoPA mappings, and explicit NDA confidentiality disclaimers on enterprise references.
+### CUJ 2: Self-Serve Product Tour & Synthetic Simulation
+* **Given**: A visitor clicks `See the product tour` in `Hero.tsx` or navigates to `#sandbox`.
+* **When**: They switch between the 4 tabs in `ProductShowcase.tsx` (Column-Level Lineage, Table-Bound DPIA & RoPA, AI-Enhanced Data Catalog, MDM Golden Records) or run scenarios in `InteractiveDemo.tsx`.
+* **Then**: Both tools operate ungated, and `InteractiveDemo.tsx` clearly states `Simulation — synthetic data only; no connection to your database`.
 
-### CUJ 3: Enterprise Consultation Scheduling
-* **Given**: An enterprise buyer decides to initiate a technical proof-of-concept.
-* **When**: The buyer clicks "Schedule Architecture Consultation" in the hero or conversion hub.
-* **Then**: An integrated Google Calendar scheduling interface presents available consultation slots, captures corporate contact details, emits analytics telemetry, and confirms the appointment.
+### CUJ 3: CISO / DPO Compliance & Consultation Booking
+* **Given**: A CISO or Data Protection Officer (DPO) reviews `SecurityTrust.tsx` and clicks `See security & compliance detail` (`/security`), or clicks `Book Consultation` in `Navigation.tsx`.
+* **When**: They inspect dated statute mappings (`MAS TRM Guidelines` — Monetary Authority of Singapore Technology Risk Management, `PDPA` — Singapore Personal Data Protection Act, `DPIA` — Data Protection Impact Assessment, `RoPA` — Record of Processing Activities), request NDA documents, or submit `CalendarBookingModal.tsx`.
+* **Then**: `SecurityOverview.tsx` lists only available NDA-gated documents (`Architecture Detail`, `DPIA/RoPA Sample Export`), marks SOC 2 Type II & ISO 27001 as `In progress`, and `CalendarBookingModal.tsx` opens a pre-filled Google Calendar event URL while dispatching `trackEvent('book_calendar_slot', ...)`.
+
+---
+
+## Risks & Mitigations
+
+1. **Third-Party Google Calendar Link / Popup Blocking**: Corporate browsers or popup blockers may block `window.open` to `calendar.google.com`. *Mitigation*: `CalendarBookingModal.tsx` renders a direct `"Open Google Calendar"` link in its confirmation view and `/contact` provides a full-page fallback plus `hello@kaoinai.com` and WhatsApp (`+65 9389 3043`).
+2. **Client-Side Theme Flash (FOUC)**: `next-themes` in a pure client-rendered Vite SPA can briefly flash the default theme before hydration if system dark mode is active. *Mitigation*: Keep `ThemeProvider` at the root of `src/App.tsx` with `disableTransitionOnChange`, and optionally add a blocking pre-paint script in `index.html` if dark-mode FOUC is observed.
+3. **Simulated Output & Compliance Misinterpretation**: Visitors could mistake synthetic sandbox outputs or alignment mappings for certified audit guarantees. *Mitigation*: `InteractiveDemo.tsx` displays a prominent `Simulation • Synthetic Data Only` badge and methodology note; `SecurityOverview.tsx` explicitly states `formal certification is not claimed` and marks SOC 2 Type II / ISO 27001 as `In progress`.
+4. **Formspree Endpoint Availability**: `CTA.tsx` and `Contact.tsx` submit leads to Formspree (`https://formspree.io/f/xyegdyyj`). *Mitigation*: Both forms catch network errors gracefully, display the generated reference ID, and offer direct `mailto:` / WhatsApp contact routes.
 
 ---
 
 ## Technical Plan (Architecture)
 
-### 1. System Architecture & High-Altitude Topology
-
-The redesigned application surface transitions from disconnected marketing widgets into a unified, token-driven Bento-Grid component architecture:
+### 1. Homepage & Route Topology
 
 ```mermaid
 flowchart TD
-    AppShell["Application Root (App.tsx)"] --> ThemeRoot["ThemeProvider (next-themes)"]
-    ThemeRoot --> Nav["Global Navigation & ThemeToggle"]
-    ThemeRoot --> Hero["Hero Bento Section (12 Columns)"]
-    ThemeRoot --> Strip["Institutional Trust & Connectors Strip"]
-    ThemeRoot --> EngineBento["AST Lineage & Governance Bento"]
-    ThemeRoot --> RegulatoryBento["MAS TRM & PDPA Statutory Grid"]
-    ThemeRoot --> Conversion["Enterprise Calendar Booking Funnel"]
-    ThemeRoot --> Footer["Enterprise Compliance Footer"]
+    AppRoot["App.tsx (ThemeProvider + RouteSeo)"] --> Nav["Navigation.tsx (5 nav items + ThemeToggle + Book Consultation)"]
+    AppRoot --> Home["Home() — 9 Focused Sections"]
+    AppRoot --> Routes["Dedicated Routes (/security, /audit, /blog, /contact, /dpa, /privacy, /terms, /who-are-we)"]
 
-    Hero --> HeroText["Left: Value Thesis & Dual CTA"]
-    Hero --> HeroTerminal["Right: AstLineageViewer (Interactive Proof)"]
-
-    HeroTerminal --> TabAST["Tab 1: AST Query & Zero-Egress Graph"]
-    HeroTerminal --> TabPolicy["Tab 2: MAS TRM / PDPA Statutory Policy"]
-
-    Conversion --> CalendarModal["Google Calendar 1-on-1 Appointment Modal"]
-    CalendarModal --> Telemetry["Analytics Emitter (trackEvent)"]
+    Home --> S1["1. Hero.tsx (Plain-English Option A + 3-Step Card)"]
+    Home --> S2["2. ProblemSolution.tsx (Ghost Revenue Slider)"]
+    Home --> S3["3. ProductShowcase.tsx (4-Tab Ungated Tour)"]
+    Home --> S4["4. InteractiveDemo.tsx (#sandbox Synthetic Simulation)"]
+    Home --> S5["5. SecurityTrust.tsx (4 Tiles + Connector Strip + /security link)"]
+    Home --> S6["6. CaseStudies.tsx (3 NDA Case Archetypes)"]
+    Home --> S7["7. Pricing.tsx ($0 Cohort + USD Standard Tiers)"]
+    Home --> S8["8. FAQ.tsx (7 Q&As + FAQPage JSON-LD)"]
+    Home --> S9["9. CTA.tsx (#pilot 4-Field Form + Checklist PDF)"]
+    AppRoot --> Footer["Footer.tsx (4 Columns + DPO + Legal Links)"]
 ```
 
-### 2. Component Taxonomy & Directory Boundaries
+### 2. Active Component & Section Map (Existing & Updated)
 
-The overhaul introduces modular, reusable UI primitives adhering to clean separation of concerns:
-
-| Subsystem | New/Modified Component Path | Architectural Scope & Responsibilities |
+| Subsystem | File Path | Responsibility |
 | :--- | :--- | :--- |
-| **Bento System** | `src/components/bento/BentoGrid.tsx` | Responsive 12-column CSS Grid container with consistent gutter tokens (`gap-4 md:gap-6`). |
-| **Bento System** | `src/components/bento/BentoCard.tsx` | Structural card container supporting variable column spans (`col-span-12`, `md:col-span-6`, `lg:col-span-4`), matte backgrounds, subtle border tokens, and hover states. |
-| **Theme System** | `src/components/ThemeToggle.tsx` | Minimalist dark/light mode toggle with smooth icon transition and localStorage persistence via `next-themes`. |
-| **Terminal System** | `src/components/terminal/TerminalWindow.tsx` | MacOS/Unix-style terminal chrome with window control buttons, tabbed header, monospace console, and status badges. |
-| **Interactive Engine** | `src/components/terminal/AstLineageViewer.tsx` | Deterministic simulation engine executing the 4-stage AI Data Governance pipeline across 3 scenarios: (1) Zero-Egress DDL Ingestion, (2) MAS TRM Table-Bound DPIA, (3) Hallucination-Proof Text-to-SQL. |
-| **Compliance System** | `src/components/compliance/NdaBadge.tsx` | Reusable footnote component rendering confidential disclosure caveats and testbed benchmark methodology notes. |
-| **Conversion System** | `src/components/CalendarBookingModal.tsx` | Accessible modal dialog encapsulating 1-on-1 Google Calendar appointment scheduling with contact field validation. |
-
-### 3. Interactive AI Data Governance Pipeline Architecture
-
-Rather than executing an unvetted runtime compiler, `AstLineageViewer` models the deterministic 4-stage data transformation lifecycle:
-
-```mermaid
-flowchart LR
-    subgraph ClientExecution["Deterministic Client Simulation Engine"]
-        SQL["1. Raw SQL Query / DDL Ingestion"] --> AST["2. Lexical & AST Tokenizer"]
-        AST --> Lineage["3. Column-Level Lineage Graph"]
-        Lineage --> Policy["4. Zero-Egress & MAS TRM Enforcement"]
-    end
-
-    Policy --> ResultA["Zero Raw Data Leaves VPC"]
-    Policy --> ResultB["MAS TRM Access Rule Logged"]
-    Policy --> ResultC["LLM Hallucination Prevented"]
-```
-
-#### Detailed Scenario Specifications:
-1. **Scenario 1: Zero-Egress Semantic Schema Ingestion (PostgreSQL)**
-   - *Input SQL*: `CREATE TABLE customers (id UUID, pan_encrypted BYTEA, full_name TEXT, kyc_status VARCHAR);`
-   - *AST Tokens*: `[CREATE_TABLE, Identifier("customers"), ColumnDef("pan_encrypted", BYTEA, SENSITIVE_PII), ColumnDef("full_name", TEXT, PII)]`
-   - *Lineage Edge*: `customers.id` $\to$ Primary Key; `customers.pan_encrypted` $\to$ AES-256 GCM Required.
-   - *Policy Gate*: `[VERIFIED]: Metadata extracted in 12ms. Customer operational records inspected: 0 bytes. Egress: Denied.`
-2. **Scenario 2: Automated Table-Bound DPIA & MAS TRM Policy (Snowflake)**
-   - *Input SQL*: `SELECT o.order_id, c.credit_card_hash, o.amount FROM orders o JOIN customers c ON o.cust_id = c.id;`
-   - *AST Tokens*: `[SELECT_STMT, Projection("order_id", "credit_card_hash"), Join(Inner, Table("orders"), Table("customers"))]`
-   - *Lineage Edge*: `orders.cust_id` $\leftrightarrow$ `customers.id` (Validated Foreign Key).
-   - *Policy Gate*: `[MAS TRM SEC 11.2]: Column 'credit_card_hash' requires Tokenization. Singapore PDPA RoPA entry automatically generated.`
-3. **Scenario 3: Hallucination-Proof Living Knowledgebase (BigQuery Text-to-SQL)**
-   - *Natural Language Prompt*: "Show all active premium subscribers and their latest payment date."
-   - *Generated AST Candidate*: `SELECT s.sub_id, p.payment_date FROM subscriptions s JOIN billing p ON s.user_id = p.account_id;`
-   - *Validation Gate*: `[AST VERIFIER]: Foreign key 's.user_id' -> 'p.account_id' does not exist in live schema. Automatically reconciled to 's.user_id' -> 'p.user_id'. Hallucination mitigated.`
-
-### 4. Enterprise Compliance, NDA Caveats & Disclaimers
-
-All quantitative metrics and enterprise case studies must enforce strict disclaimer styling:
-- **Case Study Disclaimers**: Rendered in 11px muted slate typography at the base of `CaseStudies.tsx`:
-  > "*Client identities, proprietary schema names, and specific transaction telemetry have been anonymized or aggregated under mutual Non-Disclosure Agreements (NDAs) to safeguard enterprise confidentiality."
-- **Quantitative Benchmark Footnotes**: Every performance claim (e.g., "99.8% semantic accuracy", "85% reduction in manual documentation overhead") carries an explicit reference tag linking to testbed specifications:
-  > "*Empirically benchmarked on standard TPC-H and banking database schemas (PostgreSQL 16, Snowflake Enterprise) running in isolated, air-gapped AWS Singapore (ap-southeast-1) VPCs. Individual customer results vary based on schema complexity and network configuration."
-
-### 5. Conversion Funnel & Google Calendar Integration
-
-The primary conversion trigger replaces casual external links with a deterministic Google Calendar scheduling modal:
-- **Trigger**: "Schedule Architecture Consultation" (Primary Button in Hero and Sticky Header).
-- **Interface**: Embeds an accessible Radix Dialog (`CalendarBookingModal.tsx`) providing:
-  - Enterprise qualification inputs (Work Email, Organization Name, Primary Database Engines).
-  - Direct 1-on-1 consultation slot picker connected to Google Calendar appointment scheduling.
-  - Event dispatch to `src/lib/analytics.ts` (`trackEvent('book_calendar_slot', ...)`).
-  - Graceful fallback to `support@kaoinai.com` and statutory Singapore DPO contacts.
+| **App Shell** | `src/App.tsx` | Eager `/contact` import, 9-section `Home()`, `RouteSeo`, `ScrollToHash`, `ThemeProvider`. |
+| **Navigation** | `src/sections/Navigation.tsx` | 4 dropdowns + top-level `Pricing`, click/hover/keyboard menus, `ThemeToggle`, `CalendarBookingModal`. |
+| **Hero** | `src/sections/Hero.tsx` | Option A H1/subhead, primary/secondary CTAs with expectation lines, 3-step summary card. |
+| **Problem Slider** | `src/components/HorrorStoryBeforeAfter.tsx` | Single Ghost Revenue scenario (4% vs. 19%) with keyboard buttons and drag slider. |
+| **Product Tour** | `src/sections/ProductShowcase.tsx` | Role entry points + 4-tab UI walkthrough (`lineage`, `dpia`, `sql`, `mdm`). |
+| **Sandbox** | `src/sections/InteractiveDemo.tsx` | `#sandbox` synthetic simulation (5 scenarios, mock console, visible methodology note). |
+| **Security & Trust** | `src/sections/SecurityTrust.tsx`, `src/pages/SecurityOverview.tsx` | 4 security tiles + `/security` trust layer (dated statuses, DPO, 3-field NDA request form). |
+| **Case Archetypes** | `src/sections/CaseStudies.tsx` | 3 NDA-protected sector cases (`Payments & Fintech`, `Omnichannel Retail`, `Healthcare & Telemedicine`). |
+| **Pricing** | `src/sections/Pricing.tsx` | Block A (`$0 Founding Cohort`, closes when 3 sign) + Block B (`Starter USD $490`, `Growth USD $990`, `Enterprise USD $2,790`), EDGE Grant note. |
+| **FAQ & Closing** | `src/sections/FAQ.tsx`, `src/sections/CTA.tsx`, `src/sections/Footer.tsx` | 7 Q&As + `FAQPage` JSON-LD; `#pilot` 4-field form + checklist PDF; 4-column footer with DPO (`tk.ng@kaoinai.com`). |
+| **Booking & Telemetry** | `src/components/CalendarBookingModal.tsx`, `src/lib/analytics.ts`, `src/pages/Contact.tsx` | Pre-filled Google Calendar URL modal, `EventPayloads`, `/contact?topic=...` preselection. |
 
 ---
 
 ## Alternatives Considered
 
-### Alternative 1: Retaining Canvas 3D Mesh with Reduced Opacity
-* **Pros**: Reuses existing coordinate geometry in `ThreeDDataMesh.tsx`.
-* **Cons**: Continuous `requestAnimationFrame` loops cause GPU resource drains on corporate laptops, degrade battery life, and project an informal "consumer AI/crypto wrapper" aesthetic.
-* **Reason for Rejection**: Fails enterprise technical credibility standards. Top tier-1 infrastructure sites (Datadog, Snowflake, Cloudflare) prioritize high-density information architecture over non-functional particle animations.
+### Alternative 1: Retaining Canvas 3D Mesh (`ThreeDDataMesh.tsx`, `AnimatedBackground.tsx`)
+* **Pros**: Visual motion in the hero.
+* **Cons**: Continuous `requestAnimationFrame` loops increase GPU usage and distract from the product explanation.
+* **Reason for Rejection**: Already retired from `Hero.tsx` and `App.tsx`.
 
-### Alternative 2: Full Client-Side WebAssembly SQL Parser Engine
-* **Pros**: Parses arbitrary user-typed SQL statements directly in the browser runtime.
-* **Cons**: Adds over 1.5MB to client JavaScript bundles, drastically inflates First Contentful Paint (FCP), and breaks unpredictably on proprietary vendor dialect extensions.
-* **Reason for Rejection**: A deterministic tokenized simulator demonstrating 3 canonical production scenarios (PostgreSQL, Snowflake, BigQuery) provides higher reliability, sub-millisecond execution, and zero bundle bloat.
+### Alternative 2: Full Client-Side WebAssembly SQL Parser
+* **Pros**: Executes arbitrary user-typed SQL in-browser.
+* **Cons**: Adds >1.5MB to client JS bundles, slows First Contentful Paint (FCP), and breaks on dialect extensions.
+* **Reason for Rejection**: Deterministic client-side fixtures in `InteractiveDemo.tsx` and `AstLineageViewer.tsx` keep bundle size smaller and avoid runtime parser failures.
 
-### Alternative 3: Persona-Siloed Subsites ("For Architects" vs. "For CISOs")
-* **Pros**: Isolates deep technical AST jargon from high-level regulatory governance messaging.
-* **Cons**: Doubles navigation complexity, fractures SEO link authority, and ignores that enterprise evaluations are conducted jointly by technical architects and security officers reviewing the same platform.
-* **Reason for Rejection**: An integrated asymmetric 12-column hero fold with in-place tab toggling (`AST Engine` vs. `MAS TRM Policy`) presents both perspectives collaboratively without silo friction.
-
-### Alternative 4: Unqualified Quantitative Claims Without Disclaimers
-* **Pros**: Shorter, punchier marketing headlines.
-* **Cons**: Enterprise legal and procurement teams immediately discount claims like "85% cost reduction" or unnamed case studies as unsubstantiated marketing hyperbole.
-* **Reason for Rejection**: Professional enterprise engineering standards demand explicit testbed parameters and mutual NDA anonymization caveats.
+### Alternative 3: 16-Section All-In-One Homepage
+* **Pros**: Puts every calculator, comparison table, and 11 whitepapers on `/`.
+* **Cons**: Creates scroll fatigue and buries the primary conversion path.
+* **Reason for Rejection**: Streamlining `/` to 9 sections while keeping `/audit`, `/security`, and `/blog` intact preserves depth without homepage clutter.
 
 ---
 
 ## Detailed Implementation Plan
 
-### Target Files to Create/Modify
+All core rebuild changes have been applied to the repository. Remaining maintenance or verification tasks are organized into incremental phases below:
 
-#### 1. `src/components/bento/BentoGrid.tsx` (Create)
-* **Type / Scope**: Layout Primitive Component
-* **Proposed Changes**: Implement a responsive 12-column grid layout wrapper (`grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 w-full`) with dark/light theme border and background tokens.
+### Phase 1: Implemented Core Homepage & Navigation (Completed)
+1. **`src/sections/Navigation.tsx`**: 4 dropdowns + top-level `Pricing`, click/hover/keyboard dropdown handlers, removed `AnnouncementBar`.
+2. **`src/sections/Hero.tsx`**: Option A plain-English H1/subhead, explicit post-CTA expectation lines, and 3-step summary card.
+3. **`src/components/HorrorStoryBeforeAfter.tsx` & `src/sections/ProblemSolution.tsx`**: Single Ghost Revenue scenario with button + drag slider.
+4. **`src/sections/ProductShowcase.tsx` & `src/sections/InteractiveDemo.tsx`**: Role entry points, `#sandbox` anchor fix, prominent `(Simulation)` notice, and updated pilot CTAs.
 
-#### 2. `src/components/bento/BentoCard.tsx` (Create)
-* **Type / Scope**: Layout Card Component
-* **Proposed Changes**: Implement a configurable container component supporting `colSpan` (`1-12`), optional monospace section label, subtle border styling (`border border-slate-200/80 dark:border-zinc-800/80`), matte background (`bg-white/80 dark:bg-zinc-900/60 backdrop-blur-sm`), and subtle hover border glow.
+### Phase 2: Trust, Cases, Pricing, FAQ & Forms (Completed)
+5. **`src/sections/SecurityTrust.tsx` & `src/pages/SecurityOverview.tsx`**: 4 security tiles, supported-connector strip, dated status lines (`In progress` for SOC 2 Type II / ISO 27001), DPO contact, and 3-field NDA request form.
+6. **`src/sections/CaseStudies.tsx`**: 3 NDA-attributed archetypes (`Payments & Fintech`, `Omnichannel Retail`, `Healthcare & Telemedicine`).
+7. **`src/sections/Pricing.tsx`**: Block A (`$0 Founding Cohort`, closes when 3 customers sign, waitlist at standard USD pricing) + Block B (`USD $490 / $990 / $2,790`), and EnterpriseSG **EDGE Grant** note.
+8. **`src/sections/FAQ.tsx`, `src/sections/CTA.tsx`, `src/sections/Footer.tsx`**: 7 Q&As + `FAQPage` JSON-LD, `#pilot` 4-field form (2-working-day response), wired checklist PDF (`/downloads/2026-SME-Data-Governance-PDPA-Checklist.pdf`), 4-column footer.
+9. **`src/App.tsx`, `src/pages/Contact.tsx`, `src/components/CalendarBookingModal.tsx`**: 9-section `Home()`, eager `Contact` import, `/contact?topic=...` preselection fix, modal label/day-number truncation fixes.
 
-#### 3. `src/components/ThemeToggle.tsx` (Create)
-* **Type / Scope**: Navigation & Theme Primitive
-* **Proposed Changes**: Implement an accessible theme switch component using `next-themes` (`useTheme`) toggling between `'dark'` and `'light'`, rendering animated Lucide `Sun` and `Moon` icons with an accessible `aria-label`.
-
-#### 4. `src/components/terminal/TerminalWindow.tsx` (Create)
-* **Type / Scope**: Chrome Shell Component
-* **Proposed Changes**: Implement a Unix/macOS terminal window shell with three traffic-light action dots (`bg-red-500/80`, `bg-amber-500/80`, `bg-emerald-500/80`), tabbed header switching, monospace code canvas, and active status telemetry badge.
-
-#### 5. `src/components/terminal/AstLineageViewer.tsx` (Create)
-* **Type / Scope**: Interactive Demonstration Engine
-* **Proposed Changes**: Implement a deterministic 4-stage pipeline viewer displaying SQL DDL input, AST syntax tokens, column-level lineage graph, and policy enforcement verification for the 3 specified scenarios (PostgreSQL Zero-Egress, Snowflake MAS TRM DPIA, and BigQuery Hallucination Guardrails).
-
-#### 6. `src/components/compliance/NdaBadge.tsx` (Create)
-* **Type / Scope**: Institutional Legal Footnote Component
-* **Proposed Changes**: Implement reusable disclaimer badges and footnote containers displaying mutual NDA confidentiality notices and empirical testbed benchmark specifications.
-
-#### 7. `src/components/CalendarBookingModal.tsx` (Create)
-* **Type / Scope**: Enterprise Conversion Dialog
-* **Proposed Changes**: Implement an accessible Radix Dialog modal (`Dialog`, `DialogContent`, `DialogHeader`, `DialogTitle`) encapsulating Google Calendar 1-on-1 consultation scheduling with contact qualification fields and `trackEvent` integration.
-
-#### 8. `src/sections/Hero.tsx` (Modify)
-* **Type / Scope**: Landing Page Section
-* **Proposed Changes**: Replace continuous canvas math (`ThreeDDataMesh`, `AnimatedBackground`) with the 12-column Bento Hero fold. Wire Left Column (Cols 1-6) with the value thesis, benchmark footnote, and dual CTA ("Schedule Architecture Consultation" and "Inspect AST Lineage Spec"). Wire Right Column (Cols 7-12) to mount `AstLineageViewer`.
-
-#### 9. `src/sections/Navigation.tsx` (Modify)
-* **Type / Scope**: Global Navigation Bar
-* **Proposed Changes**: Integrate `ThemeToggle` into desktop and mobile menus; update navigation links to target Architecture, AST Lineage Engine, and MAS TRM; wire primary action button to trigger `CalendarBookingModal`.
-
-#### 10. `src/sections/CaseStudies.tsx` (Modify)
-* **Type / Scope**: Customer Evidence Section
-* **Proposed Changes**: Annotate all enterprise case studies (finTech, global logistics, retail) with `NdaBadge` mutual non-disclosure agreement notices.
-
-#### 11. `src/sections/RoiCalculator.tsx` (Modify)
-* **Type / Scope**: Financial Modeling Section
-* **Proposed Changes**: Add empirical testbed footnote disclaimers linking annual cost savings estimates to baseline banking schema benchmarks.
-
-#### 12. `src/sections/SecurityTrust.tsx` (Modify)
-* **Type / Scope**: Governance & Compliance Section
-* **Proposed Changes**: Reorganize into a high-density regulatory compliance matrix detailing MAS TRM Section 11/12 controls, Singapore PDPA Article 24 data intermediary protections, and air-gapped sovereign VPC architectures.
-
-#### 13. `src/sections/CTA.tsx` (Modify)
-* **Type / Scope**: Conversion Hub Section
-* **Proposed Changes**: Streamline into a dual-track enterprise conversion block offering direct Google Calendar booking alongside the Enterprise Architecture & MAS TRM Compliance Pack download.
-
-#### 14. `src/sections/Footer.tsx` (Modify)
-* **Type / Scope**: System Footer
-* **Proposed Changes**: Add statutory Singapore DPO registration details (`tk.ng@kaoinai.com`), general legal disclaimers, and live system status indicators.
-
-#### 15. `src/lib/analytics.ts` (Modify)
-* **Type / Scope**: Telemetry Schema
-* **Proposed Changes**: Add `select_ast_scenario` and `toggle_theme` event definitions to `EventPayloads` to track user engagement.
-
-#### 16. `src/components/ThreeDDataMesh.tsx` & `src/components/AnimatedBackground.tsx` (Retire)
-* **Type / Scope**: Deprecated Visual Modules
-* **Proposed Changes**: Remove from active rendering tree to eliminate GPU loop overhead and layout shifts.
-
-#### 17. Contract Documentation (Modify)
-* **Type / Scope**: Repository Documentation Contracts
-* **Proposed Changes**: Update `src/components/README.md`, `src/sections/README.md`, and `README.md` to reflect new Bento, Terminal, and Compliance primitives.
-
-### Verification Plan
-
-* **Compilation/Build**: `npm run build` (`tsc -b && vite build`) must execute cleanly with exit code 0.
-* **Static Analysis & Linting**: `npx eslint src/` must pass with 0 errors.
-* **Theme Switching Assertion**: Verify in browser that toggling dark/light mode applies the `dark` class to `document.documentElement`, persists in `localStorage`, and preserves high-contrast text contrast (WCAG 2.1 AA).
-* **Interactive AST Engine Test**: Verify that clicking through all 3 scenarios in `AstLineageViewer` deterministically renders the 4 pipeline stages without JavaScript errors.
-* **Calendar Booking Interaction**: Verify clicking "Schedule Architecture Consultation" opens `CalendarBookingModal` with functioning form inputs and analytics dispatch.
-* **Smoke Probe**: Run `node desktop-dashboard/verify-live.mjs` to ensure the rendered page height exceeds 5000px, contains at least 5 structured sections, and emits 0 unhandled exceptions.
-
----
-
-*Drafted with EGM*
+### Phase 3: Pre-Launch Verification (In Progress / Staging Required)
+1. **Compilation/Build**: `npm run build` (`tsc -b && vite build`) must complete with exit code 0.
+2. **Linting**: `npm run lint` (`eslint .`) must complete with 0 errors.
+3. **Live Browser & Mobile Check**: Start `npm run preview` outside the sandbox and verify 1920px desktop and mobile viewports (dropdowns, `#sandbox` anchor, `#pilot` form, `/contact?topic=$0%20Founding%20Customer%20Cohort%20(First%203%20Only)` preselection, `/downloads/2026-SME-Data-Governance-PDPA-Checklist.pdf` download).
+4. **Performance & Accessibility Baseline**: Measure Lighthouse / Core Web Vitals on a throttled mobile profile and run an accessibility scan (WCAG 2.2 Level AA) before production launch.
+5. **Smoke Probe**: If running `node desktop-dashboard/verify-live.mjs`, pass the target staging/preview URL explicitly (default targets `https://kaoinai.com/`).

@@ -5,28 +5,30 @@ import { getWhatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '@/lib/whatsap
 
 const footerLinks = {
   Platform: [
-    { label: 'Autonomous Data Governance', href: '/#features' },
-    { label: 'Zero-Egress AST Lineage Engine', href: '/#demo' },
-    { label: 'Automated Table-Bound DPIA', href: '/#security' },
-    { label: 'PII Detection & Tokenization', href: '/#features' },
-    { label: 'Schema Drift Detection', href: '/#features' },
-    { label: 'Living DB Knowledgebase', href: '/#features' },
+    { label: 'Product Tour', href: '/#product-tour' },
+    { label: 'Sandbox (Simulation)', href: '/#sandbox' },
+    { label: 'Zero-Egress Architecture', href: '/#how-it-works' },
+    { label: 'Three Buyer Jobs', href: '/#buyer-jobs' },
+    { label: 'Database Integrations', href: '/#integrations' },
   ],
   Governance: [
-    { label: 'MAS TRM & PDPA Gap Audit', href: '/audit' },
-    { label: 'Security & Trust Whitepaper', href: '/security' },
+    { label: 'Security & Trust Layer', href: '/security' },
+    { label: 'Maturity & Risk Assessment', href: '/audit' },
     { label: 'Data Protection Agreement (DPA)', href: '/dpa' },
-    { label: 'Singapore PDPA Article 24 Standard', href: '/privacy' },
-    { label: 'Enterprise Air-Gapped VPC', href: '/#how-it-works' },
-    { label: 'ROI & Savings Calculator', href: '/#roi-calculator' },
+    { label: 'PDPA Privacy Policy', href: '/privacy' },
   ],
   Company: [
-    { label: 'Who We Are (Executive Leadership)', href: '/who-are-we' },
-    { label: 'Customer Case Studies', href: '/#case-studies' },
-    { label: 'Engineering & Compliance Blog', href: '/blog' },
-    { label: 'Enterprise Pricing & Cohort', href: '/#pricing' },
-    { label: 'Technical Architecture FAQ', href: '/#faq' },
-    { label: 'Schedule 1-on-1 Consultation', href: '/contact' },
+    { label: 'Who We Are', href: '/who-are-we' },
+    { label: 'Case Archetypes', href: '/#case-studies' },
+    { label: 'Pricing & Cohort', href: '/#pricing' },
+    { label: 'Contact Advisory', href: '/contact' },
+  ],
+  Resources: [
+    { label: 'Knowledge Center (11 Papers)', href: '/blog' },
+    { label: 'ROI & Risk Estimator', href: '/#roi-calculator' },
+    { label: 'Compare vs Legacy', href: '/#compare' },
+    { label: 'Technical FAQ', href: '/#faq' },
+    { label: 'Start 14-Day Pilot', href: '/#pilot' },
   ],
 }
 
@@ -37,7 +39,7 @@ export default function Footer() {
   return (
     <footer className="bg-card text-card-foreground border-t border-border/80 py-16 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-10 mb-12">
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-2">
               <img

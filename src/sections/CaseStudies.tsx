@@ -1,220 +1,142 @@
-import { 
-  ArrowRight, 
-  Quote, 
-  CheckCircle2,
-  Sparkles
-} from 'lucide-react'
+import { Link } from 'react-router'
+import { ArrowRight, Quote, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { trackEvent } from '@/lib/analytics'
-import { getWhatsAppUrl } from '@/lib/whatsapp'
 
-interface CaseStudy {
-  company: string
-  industry: string
-  logoText: string
-  headlineMetric: string
-  metricLabel: string
-  challenge: string
-  solution: string
-  results: string[]
-  quote: string
-  author: string
+interface CaseArchetype {
+  id: string
+  sector: string
+  stack: string
   role: string
+  headlineOutcome: string
+  challenge: string
+  outcomes: string[]
+  quote: string
 }
 
-const caseStudies: CaseStudy[] = [
+const CASE_ARCHETYPES: CaseArchetype[] = [
   {
-    company: 'NextPay Technologies',
-    industry: 'Fintech & Payment Gateway',
-    logoText: 'NextPay',
-    headlineMetric: 'Up to 92%* Faster',
-    metricLabel: 'MAS Compliance Audit Prep',
-    challenge: 'Quarterly compliance audits required 3 data engineers spending 3 full weeks manually tracing transaction lineages across Stripe, PostgreSQL, and AWS S3 ledgers.',
-    solution: 'Deployed KaoinAI to autonomously index schema metadata and build real-time column lineage graphs with continuous PII scanning.',
-    results: [
-      'Audit report generation compressed by up to 96%* (from earlier baseline of 15 business days down to 4 hours)',
-      'Identified and masked up to 14* legacy developer endpoints exposing customer NRICs',
-      'Zero non-compliance flags during annual MAS technology review'
+    id: 'payments-fintech',
+    sector: 'Payments & Fintech',
+    stack: 'PostgreSQL • Stripe • AWS S3 • MAS TRM',
+    role: 'Principal Security Architect (Protected under NDA)',
+    headlineOutcome: 'Up to 92% faster MAS TRM audit preparation',
+    challenge:
+      'Quarterly audits required 3 engineers spending 3 weeks manually tracing transaction lineage across Stripe, PostgreSQL, and AWS S3.',
+    outcomes: [
+      'Audit report generation compressed up to 96% (from baseline 15 business days down to 4 hours).',
+      'Identified and masked up to 14 legacy endpoints exposing customer NRICs.',
     ],
-    quote: 'KaoinAI turned our quarterly regulatory audit nightmare into a one-click automated report. The automated lineage alone saved us hundreds of engineering hours.',
-    author: 'Darren K.',
-    role: 'Head of Engineering & Compliance'
+    quote:
+      'KaoinAI turned our quarterly regulatory audit into an automated report. Column lineage alone saved hundreds of engineering hours.',
   },
   {
-    company: 'UrbanCart Commerce',
-    industry: 'Omnichannel Retail (50K+ SKUs)',
-    logoText: 'UrbanCart',
-    headlineMetric: 'Up to 18 hrs/wk*',
-    metricLabel: 'Saved in Manual Ops Reporting',
-    challenge: 'Operations and analytics teams wasted days deciphering undocumented database schemas and conflicting SKU definitions across Shopify, warehouse WMS, and TikTok Shop.',
-    solution: 'Deployed KaoinAI’s AI-Enhanced Data Catalog, living database knowledgebase, and automated golden product master records.',
-    results: [
-      'Up to 18 hours* per week saved for senior business analysts (relative to baseline of 20+ analyst hours/week on manual spreadsheets)',
-      'Inventory reconciliation errors reduced by up to 87%* within the first 30 days (against pre-implementation baseline discrepancy frequency)',
-      'Eliminated stockout blind spots across 4 regional fulfillment centers'
+    id: 'omnichannel-retail',
+    sector: 'Omnichannel Retail',
+    stack: 'Snowflake • Shopify • WMS • PDPA §24',
+    role: 'VP of Data Engineering (Protected under NDA)',
+    headlineOutcome: 'Up to 18 hrs/week saved on reporting',
+    challenge:
+      'Operations and analytics teams spent 20+ analyst hours/week deciphering undocumented schemas across Shopify, warehouse WMS, and order channels.',
+    outcomes: [
+      'Up to 18 hours/week saved for senior analysts (baseline: 20+ analyst hours/week on manual spreadsheets).',
+      'Reconciliation errors reduced by up to 87% in 30 days (against pre-implementation discrepancy frequency).',
     ],
-    quote: 'Our teams now search the AI-aided database knowledgebase to instantly understand schema definitions, table relationships, and verified SKU lineage without interrupting our data engineers.',
-    author: 'Rachel T.',
-    role: 'VP of E-Commerce Operations'
+    quote:
+      'Our teams search the AI-aided database knowledgebase to understand schema definitions and verified SKU lineage without interrupting data engineers.',
   },
   {
-    company: 'MediSync Asia',
-    industry: 'Digital Health & Telemedicine',
-    logoText: 'MediSync',
-    headlineMetric: 'Up to 100%* Pass',
-    metricLabel: 'Zero PII Leaks Across 12 Clinics',
-    challenge: 'Scaling doctor-patient consultation portals created an urgent risk of patient health identifiers slipping into staging databases and analytics dashboards.',
-    solution: 'Implemented KaoinAI Privacy Shield to enforce autonomous metadata scanning and automated dynamic SHA-256 masking rules across all 12 database clusters.',
-    results: [
-      'Over 45,000 historical patient records audited and protected in up to 48 hours* (compared to pre-deployment manual sample audits covering < 15% of tables)',
-      'Zero sensitive data transferred to third-party AI models',
-      'Full compliance with Singapore PDPA and MOH telemedicine guidelines'
+    id: 'healthcare-telemedicine',
+    sector: 'Healthcare & Telemedicine',
+    stack: 'MySQL (12 clusters) • MOH Telemed / PDPA',
+    role: 'Chief Medical & Technology Officer (Protected under NDA)',
+    headlineOutcome: 'Over 45,000 patient records audited in up to 48 hours',
+    challenge:
+      'Scaling consultation portals created risk of patient health identifiers slipping into staging databases and analytics dashboards.',
+    outcomes: [
+      'Over 45,000 patient records audited in up to 48 hours (baseline: manual sample audits covering <15% of tables).',
+      'Zero PII leaks across 12 database clusters; zero sensitive data sent to external AI models.',
     ],
-    quote: 'The deciding factor was KaoinAI’s zero-raw-data retention guarantee. We get the intelligence of generative AI without exposing a single patient record.',
-    author: 'Dr. Aaron Lim',
-    role: 'Chief Medical & Technology Officer'
-  }
+    quote:
+      'The deciding factor was the zero-raw-data retention architecture. We get AI-assisted governance without exposing a single patient record.',
+  },
 ]
 
 export default function CaseStudies() {
-  const handleScrollToCta = () => {
-    trackEvent('click_case_study_cta', { location: 'case_studies_section' })
-    const el = document.getElementById('cta')
-    if (el) {
-      const yOffset = -80
-      const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset
-      window.scrollTo({ top: y, behavior: 'smooth' })
-    }
-  }
-
   return (
-    <section id="case-studies" className="py-16 sm:py-24 bg-white/75 scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 border border-purple-100 text-[#5b2d6e] text-xs font-semibold mb-4">
-            <Sparkles size={14} />
-            <span>Proven Customer Results</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-            Enterprise Deployments. Measurable Architectural ROI.
+    <section
+      id="case-studies"
+      className="py-16 sm:py-24 bg-background border-b border-border/60 scroll-mt-20"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div className="text-center max-w-3xl mx-auto space-y-3">
+          <p className="text-xs font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
+            Case Archetypes (Protected Under NDA)
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+            Measured Outcomes Across Regulated Sectors
           </h2>
-          <p className="text-base sm:text-lg text-slate-600">
-            See how regulated enterprises and agile engineering teams eliminate compliance drift and automate governance with KaoinAI.
+          <p className="text-base text-muted-foreground leading-relaxed">
+            Client names are withheld under mutual NDA. Outcomes are reported with their pre-implementation baselines.
           </p>
         </div>
 
-        {/* Case Studies Grid */}
-        <div className="grid lg:grid-cols-3 gap-8 mb-12">
-          {caseStudies.map((study, idx) => (
+        <div className="grid lg:grid-cols-3 gap-6">
+          {CASE_ARCHETYPES.map((item) => (
             <div
-              key={idx}
-              className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 relative"
+              key={item.id}
+              className="bg-card text-card-foreground rounded-2xl border border-border p-6 flex flex-col justify-between shadow-2xs"
             >
-              <div>
-                {/* Industry & Badge */}
-                <div className="flex items-center justify-between gap-2 mb-6">
-                  <span className="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-3 py-1 rounded-full border border-purple-100">
-                    {study.industry}
+              <div className="space-y-4">
+                <div className="space-y-1">
+                  <span className="text-xs font-mono font-semibold text-purple-700 dark:text-purple-400">
+                    {item.sector}
                   </span>
-                  <span className="text-xs font-bold text-slate-400 font-mono">
-                    {study.company}
-                  </span>
+                  <h3 className="text-lg font-bold text-foreground leading-snug">
+                    {item.headlineOutcome}
+                  </h3>
+                  <p className="text-xs font-mono text-muted-foreground">{item.stack}</p>
                 </div>
 
-                {/* Hero Metric */}
-                <div className="mb-6 p-4 rounded-2xl bg-gradient-to-br from-purple-50/60 to-slate-50 border border-purple-100/80">
-                  <div className="text-3xl sm:text-4xl font-extrabold text-[#5b2d6e] tracking-tight">
-                    {study.headlineMetric}
-                  </div>
-                  <div className="text-xs sm:text-sm font-semibold text-slate-700 mt-1">
-                    {study.metricLabel}
-                  </div>
-                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  {item.challenge}
+                </p>
 
-                {/* The Challenge & Solution */}
-                <div className="space-y-3 mb-6 text-xs sm:text-sm">
-                  <div>
-                    <span className="font-bold text-slate-900 block mb-0.5">The Challenge:</span>
-                    <p className="text-slate-600 leading-relaxed">{study.challenge}</p>
-                  </div>
-                  <div>
-                    <span className="font-bold text-slate-900 block mb-0.5">The KaoinAI Solution:</span>
-                    <p className="text-slate-600 leading-relaxed">{study.solution}</p>
-                  </div>
-                </div>
-
-                {/* Bullet Results */}
-                <div className="space-y-2 mb-6 pt-4 border-t border-slate-100">
-                  <span className="text-xs font-bold text-slate-900 uppercase tracking-wide">Key Outcomes:</span>
-                  {study.results.map((res, rIdx) => (
-                    <div key={rIdx} className="flex items-start gap-2 text-xs text-slate-700">
-                      <CheckCircle2 size={15} className="text-emerald-600 shrink-0 mt-0.5" />
-                      <span>{res}</span>
-                    </div>
+                <ul className="space-y-2 pt-2 border-t border-border/60">
+                  {item.outcomes.map((outcome, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs text-foreground leading-relaxed">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      <span>{outcome}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
+
+                <blockquote className="p-3.5 rounded-xl bg-muted/40 border border-border/60 text-xs text-muted-foreground italic space-y-1.5">
+                  <div className="flex items-start gap-2">
+                    <Quote className="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5" />
+                    <span>&ldquo;{item.quote}&rdquo;</span>
+                  </div>
+                  <footer className="not-italic font-mono text-[11px] text-foreground pt-1">
+                    — {item.role}
+                  </footer>
+                </blockquote>
               </div>
 
-              {/* Testimonial Quote */}
-              <div className="pt-5 border-t border-slate-100 bg-slate-50/70 -mx-6 -mb-6 sm:-mx-8 sm:-mb-8 p-5 sm:p-6 rounded-b-3xl mt-4">
-                <Quote size={20} className="text-[#5b2d6e]/40 mb-2" />
-                <p className="text-xs sm:text-sm text-slate-700 italic mb-3 leading-relaxed">
-                  &ldquo;{study.quote}&rdquo;
-                </p>
-                <div>
-                  <div className="font-bold text-xs sm:text-sm text-slate-900">{study.author}</div>
-                  <div className="text-[11px] text-slate-500">{study.role} • {study.company}</div>
-                </div>
+              <div className="pt-5 mt-5 border-t border-border/60">
+                <Button asChild variant="outline" size="sm" className="w-full gap-1.5 font-semibold">
+                  <Link
+                    to="/contact?topic=Anonymised%20Case%20Study%20Request"
+                    onClick={() =>
+                      trackEvent('click_case_study_cta', { location: `case_${item.id}` })
+                    }
+                  >
+                    <span>Request the full anonymised case study</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </Button>
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Footnote Disclaimer */}
-        <p className="text-center text-xs text-slate-500 mb-10 -mt-6 max-w-4xl mx-auto leading-relaxed">
-          * Specific operational performance metrics, percentage reductions, time savings, and audit speedups are evaluated based upon each customer&apos;s earlier pre-implementation baseline—measuring automated performance against historical manual spreadsheet governance, uncataloged schemas, and manual query drafting prior to KaoinAI deployment. Actual operational returns depend on baseline catalog maturity, initial data cleanliness, and existing staff workflows.
-        </p>
-
-        {/* Bottom CTA Banner */}
-        <div className="bg-gradient-to-r from-purple-100 via-purple-50 to-purple-100 rounded-3xl p-6 sm:p-10 text-purple-950 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl shadow-purple-200/50 border border-purple-200 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-purple-300/30 rounded-full blur-3xl pointer-events-none" />
-          <div className="relative z-10">
-            <h3 className="text-xl sm:text-2xl font-bold mb-2">
-              Ready to achieve similar results for your company?
-            </h3>
-            <p className="text-xs sm:text-sm text-purple-900/70 max-w-xl">
-              Get an automated data health audit and lineage map on your database schema in under 1 day during your free 14-day on-premises pilot (exclusive to On-Prem / VPC).
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <Button
-              onClick={handleScrollToCta}
-              size="lg"
-              className="bg-gradient-brand text-white font-semibold text-xs sm:text-sm px-6 py-5 rounded-xl shadow-lg hover:opacity-90"
-            >
-              Start Free 14-Day On-Prem Pilot
-              <ArrowRight size={15} className="ml-1.5" />
-            </Button>
-            <a
-              href={getWhatsAppUrl('Hi KaoinAI, I would like to explore a pilot tailored to our industry.')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs sm:text-sm shadow-sm transition-all"
-            >
-              <span>Discuss via WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Institutional NDA Disclaimer & Empirical Benchmark Footnote */}
-        <div className="mt-8 pt-6 border-t border-border/50 text-[11px] text-muted-foreground font-mono space-y-1.5">
-          <p>
-            * Client identities, proprietary schema names, and specific transaction telemetry have been anonymized or aggregated under mutual Non-Disclosure Agreements (NDAs) to safeguard enterprise confidentiality.
-          </p>
-          <p className="text-[10px] text-muted-foreground/80">
-            * Performance comparisons and audit acceleration benchmarks reflect observed customer migrations from manual spreadsheet mapping to KaoinAI automated AST lineage and continuous PII redaction. Individual organizational outcomes vary based on database schema complexity, existing documentation debt, and VPC deployment topology.
-          </p>
         </div>
       </div>
     </section>

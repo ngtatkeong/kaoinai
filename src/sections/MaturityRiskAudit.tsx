@@ -253,6 +253,7 @@ export default function MaturityRiskAudit({ asHeading1 = false }: MaturityRiskAu
 
   return (
     <section id="audit" className="py-20 sm:py-28 bg-gradient-to-b from-purple-50 via-white to-purple-100 text-purple-950 relative overflow-hidden scroll-mt-20 border-b border-purple-100">
+      <span id="maturity-audit" className="sr-only" aria-hidden="true" />
       {/* Ambient background glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[650px] h-[650px] bg-gradient-to-r from-purple-400/20 via-purple-300/15 to-pink-300/20 rounded-full blur-3xl" />
@@ -473,11 +474,11 @@ export default function MaturityRiskAudit({ asHeading1 = false }: MaturityRiskAu
                 size="lg"
                 className="w-full sm:w-auto bg-purple-600 text-white hover:bg-purple-700 font-semibold text-sm px-8 py-6 rounded-xl shadow-lg shadow-purple-200 transition-colors"
                 onClick={() => {
-                  trackEvent('click_cta', { location: 'audit_results', label: `Deploy Pilot (Score ${totalScore})` })
-                  document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' })
+                  trackEvent('click_cta', { location: 'audit_results', label: `Start 14-day pilot (Score ${totalScore})` })
+                  document.getElementById('pilot')?.scrollIntoView({ behavior: 'smooth' })
                 }}
               >
-                Deploy KaoinAI to Remediate Vulnerabilities (14-Day On-Prem Pilot)
+                Start 14-day pilot
                 <ArrowRight size={16} className="ml-2" />
               </Button>
 

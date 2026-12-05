@@ -2,24 +2,16 @@ import { useEffect, lazy, Suspense } from 'react'
 import { Routes, Route, useLocation } from 'react-router'
 import Navigation from './sections/Navigation'
 import Hero from './sections/Hero'
-import TrustedBy from './components/TrustedBy'
 import ProblemSolution from './sections/ProblemSolution'
 import ProductShowcase from './sections/ProductShowcase'
 import InteractiveDemo from './sections/InteractiveDemo'
-import Integrations from './sections/Integrations'
-import Features from './sections/Features'
 import SecurityTrust from './sections/SecurityTrust'
-import Comparison from './sections/Comparison'
 import CaseStudies from './sections/CaseStudies'
-import HowItWorks from './sections/HowItWorks'
-import RoiCalculator from './sections/RoiCalculator'
-import MaturityRiskAudit from './sections/MaturityRiskAudit'
 import Pricing from './sections/Pricing'
-import KnowledgeCenter from './sections/KnowledgeCenter'
 import FAQ from './sections/FAQ'
 import CTA from './sections/CTA'
 import Footer from './sections/Footer'
-const Contact = lazy(() => import('./pages/Contact'))
+import Contact from './pages/Contact'
 const AuditPage = lazy(() => import('./pages/Audit'))
 const WhoAreWe = lazy(() => import('./pages/WhoAreWe'))
 import PrivacyPolicy from './pages/PrivacyPolicy'
@@ -66,8 +58,8 @@ function RouteSeo() {
 
     const staticMeta: Record<string, { title: string; desc: string; url: string }> = {
       '/': {
-        title: 'KaoinAI — AI-Enhanced Data Catalog & Living DB Knowledgebase',
-        desc: 'AI-Enhanced Data Catalog & Living DB Knowledgebase for enterprise databases. Eliminate LLM hallucinations, map undocumented schemas, and automate Singapore PDPA & MAS TRM living compliance.',
+        title: 'KaoinAI — Audit-ready data governance for Singapore enterprises',
+        desc: 'Audit-ready data governance without your data leaving your VPC. Catalog schemas, mask PII, and bind DPIAs to physical tables — live in up to 48 hours.',
         url: 'https://kaoinai.com/',
       },
       '/audit': {
@@ -198,20 +190,12 @@ function Home() {
   return (
     <main>
       <Hero />
-      <TrustedBy />
       <ProblemSolution />
       <ProductShowcase />
       <InteractiveDemo />
-      <Integrations />
-      <Features />
       <SecurityTrust />
-      <Comparison />
       <CaseStudies />
-      <HowItWorks />
-      <RoiCalculator />
-      <MaturityRiskAudit />
       <Pricing />
-      <KnowledgeCenter />
       <FAQ />
       <CTA />
     </main>
@@ -230,7 +214,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/audit" element={<Suspense fallback={null}><AuditPage /></Suspense>} />
           <Route path="/audit.html" element={<Suspense fallback={null}><AuditPage /></Suspense>} />
-          <Route path="/contact" element={<Suspense fallback={null}><Contact /></Suspense>} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/who-are-we" element={<Suspense fallback={null}><WhoAreWe /></Suspense>} />
           <Route path="/about" element={<Suspense fallback={null}><WhoAreWe /></Suspense>} />
           <Route path="/privacy" element={<PrivacyPolicy />} />

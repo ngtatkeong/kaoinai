@@ -18,6 +18,12 @@ type ShowcaseTab = 'lineage' | 'dpia' | 'sql' | 'mdm'
 export default function ProductShowcase() {
   const [activeTab, setActiveTab] = useState<ShowcaseTab>('lineage')
 
+  const roleEntries = [
+    { role: 'Principal Data Architect', tab: 'lineage' as ShowcaseTab, label: 'Lineage & Impact Analysis' },
+    { role: 'Enterprise CISO', tab: 'sql' as ShowcaseTab, label: 'AI Catalog & Masking' },
+    { role: 'Compliance / DPO', tab: 'dpia' as ShowcaseTab, label: 'Table-Bound DPIA & RoPA' },
+  ]
+
   const tabs = [
     {
       id: 'lineage' as ShowcaseTab,
@@ -66,6 +72,25 @@ export default function ProductShowcase() {
           </p>
         </div>
 
+        {/* Role Entry Points */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
+          <span className="text-xs font-mono text-slate-500 mr-1">Jump by role:</span>
+          {roleEntries.map((entry) => (
+            <button
+              key={entry.role}
+              type="button"
+              onClick={() => setActiveTab(entry.tab)}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                activeTab === entry.tab
+                  ? 'bg-purple-100 text-purple-800 border-purple-300'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-purple-300'
+              }`}
+            >
+              {entry.role}: {entry.label}
+            </button>
+          ))}
+        </div>
+
         {/* Navigation Tabs */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
           {tabs.map((tab) => {
@@ -78,7 +103,7 @@ export default function ProductShowcase() {
                 className={`text-left p-4 sm:p-5 rounded-2xl border transition-all ${
                   isActive
                     ? 'bg-purple-600 text-white border-purple-600 shadow-xl shadow-purple-200 ring-2 ring-purple-300'
-                    : 'bg-white text-slate-800 border-slate-200 hover:border-purple-300 hover:bg-purple-50/30'
+                    : 'liquid-glass text-slate-900 hover:border-purple-300'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -380,16 +405,33 @@ export default function ProductShowcase() {
             )}
 
             {/* Bottom Showcase CTA Strip */}
-            <div className="pt-6 mt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="text-xs text-slate-400">
-                Want to see this running on your own database schemas? 15-minute zero-commitment demo.
+            <div className="pt-6 mt-6 border-t border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="text-xs font-semibold text-white">
+                  Ready to run this on your own schemas?
+                </div>
+                <p className="text-[11px] text-slate-400">
+                  In your own VPC or on-premises. No credit card required. Zero data egress.
+                </p>
               </div>
-              <Button asChild size="sm" className="bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-xl">
-                <Link to="/contact">
-                  Schedule Live Platform Demo
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    const el = document.getElementById('pilot')
+                    if (el) el.scrollIntoView({ behavior: 'smooth' })
+                  }}
+                  className="bg-purple-600 hover:bg-purple-500 text-white font-semibold rounded-xl"
+                >
+                  Start 14-day pilot
                   <ArrowRight size={14} className="ml-1.5" />
-                </Link>
-              </Button>
+                </Button>
+                <Button asChild size="sm" variant="outline" className="border-white/20 text-white hover:bg-white/10 font-semibold rounded-xl bg-transparent">
+                  <Link to="/contact">
+                    Book an architecture review (15 min)
+                  </Link>
+                </Button>
+              </div>
             </div>
           </div>
         </div>

@@ -1,26 +1,27 @@
 import { useState } from 'react'
-import { ArrowRight, Mail, CheckCircle2, Calendar, Sparkles, FileText, Server, Cloud } from 'lucide-react'
+import { ArrowRight, CheckCircle2, FileText, Download, Server, Cloud } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { trackEvent } from '@/lib/analytics'
-import { getWhatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '@/lib/whatsapp'
-import LeadMagnetModal from '@/components/LeadMagnetModal'
-import CalendarBookingModal from '@/components/CalendarBookingModal'
 
 export default function CTA() {
   const [email, setEmail] = useState('')
+  const [name, setName] = useState('')
+  const [company, setCompany] = useState('')
+  const [primaryDatabase, setPrimaryDatabase] = useState('')
   const [deploymentType, setDeploymentType] = useState<'onprem' | 'cloud'>('onprem')
   const [submitted, setSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState(false)
   const [loading, setLoading] = useState(false)
   const [refId, setRefId] = useState('')
-  const [leadMagnetOpen, setLeadMagnetOpen] = useState(false)
-  const [calendarOpen, setCalendarOpen] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!email || !email.includes('@')) return
 
     setLoading(true)
+    setSubmitError(false)
     const generatedRef = `PILOT-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`
     setRefId(generatedRef)
 
@@ -28,234 +29,231 @@ export default function CTA() {
       const formData = new FormData()
       formData.append('email', email.trim())
       formData.append('_replyto', email.trim())
-      formData.append('deployment_mode', deploymentType === 'onprem' ? 'On-Premises / Private VPC (14-Day Free Trial)' : 'Managed Cloud SaaS (Dedicated Cloud Instance - Paid / Founding Cohort)')
-      formData.append('inquiry_type', deploymentType === 'onprem' ? '14-Day Free Pilot Activation (On-Premises / VPC)' : 'Managed Cloud SaaS Enterprise Inquiry')
+      if (name.trim()) formData.append('name', name.trim())
+      if (company.trim()) formData.append('company', company.trim())
+      if (primaryDatabase.trim()) formData.append('primary_database', primaryDatabase.trim())
+      formData.append(
+        'deployment_mode',
+        deploymentType === 'onprem'
+          ? 'On-Premises / Private VPC (14-Day Pilot)'
+          : 'Managed Cloud (Paid Plan / Founding Cohort)'
+      )
       formData.append('reference_id', generatedRef)
-      formData.append('_subject', `[${deploymentType === 'onprem' ? '14-Day Free On-Prem Pilot' : 'Managed Cloud SaaS'}] Request #${generatedRef} from ${email.trim()}`)
+      formData.append(
+        '_subject',
+        `[${deploymentType === 'onprem' ? '14-Day VPC Pilot' : 'Managed Cloud'}] Request #${generatedRef} from ${email.trim()}`
+      )
       formData.append('recipient', 'tk.ng@kaoinai.com')
 
-      await fetch('https://formspree.io/f/xyegdyyj', {
+      const res = await fetch('https://formspree.io/f/xyegdyyj', {
         method: 'POST',
         body: formData,
         headers: { Accept: 'application/json' },
       })
+      if (!res.ok) {
+        throw new Error('Submission failed')
+      }
+      setSubmitted(true)
+      trackEvent('submit_lead', {
+        email: email.trim(),
+        source: 'pilot_cta_form',
+        reference_id: generatedRef,
+        deployment_mode: deploymentType,
+      })
     } catch {
-      // Graceful fallback: lead is acknowledged locally with refId
+      setSubmitError(true)
     } finally {
       setLoading(false)
-      setSubmitted(true)
-      trackEvent('submit_lead', { email, source: 'cta_form', reference_id: generatedRef, deployment_mode: deploymentType })
     }
   }
 
   return (
-    <section id="cta" className="py-16 sm:py-24 bg-gradient-to-br from-purple-100 via-white to-purple-50 relative overflow-hidden scroll-mt-20">
-      {/* Ambient background glow */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-24 right-10 w-96 h-96 bg-purple-400/20 rounded-full blur-3xl" />
-        <div className="absolute -bottom-24 left-10 w-96 h-96 bg-purple-300/20 rounded-full blur-3xl" />
-      </div>
-
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 border border-purple-200 text-purple-700 text-xs font-semibold mb-6">
-          <Sparkles size={14} className="text-purple-500" />
-          <span>Enterprise Security • Singapore PDPA &amp; MAS TRM Compliant</span>
-        </div>
-
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-purple-950 mb-4 sm:mb-6 tracking-tight">
-          Ready to Automate Your Data Governance?
-        </h2>
-        <p className="text-sm sm:text-lg text-purple-900/70 max-w-2xl mx-auto mb-6 sm:mb-8 leading-relaxed">
-          Join engineering and compliance leaders who trust KaoinAI to automate table-bound DPIAs, detect schema drift, and eliminate PII exposure in up to 48 hours*.
-        </p>
-
-        {/* Free trial exclusivity badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-semibold mb-6">
-          <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
-          <span>14-Day Free Private VPC/Docker Trial (Zero Data Egress) or Apply for $0 Founding Enterprise Cohort</span>
+    <section
+      id="pilot"
+      className="py-16 sm:py-24 bg-muted/30 border-b border-border/60 scroll-mt-20"
+    >
+      <span id="cta" className="sr-only" aria-hidden="true" />
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+        <div className="space-y-3">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+            Audit-ready data governance, without your data leaving your VPC.
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            14-day pilot: on-premises / private VPC only, no credit card, zero data egress. Managed Cloud: a paid plan, or $0 as a{' '}
+            <a href="#pricing" className="underline text-purple-700 dark:text-purple-400">
+              founding customer
+            </a>
+            .
+          </p>
         </div>
 
         {submitted ? (
-          <div className="max-w-md mx-auto bg-white backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-green-200 text-purple-950 shadow-lg shadow-purple-100 animate-fade-in text-center space-y-3">
-            <div className="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center mx-auto">
-              <CheckCircle2 size={28} />
+          <div className="bg-card text-card-foreground rounded-2xl p-6 sm:p-8 border border-emerald-500/40 shadow-sm text-left space-y-3 max-w-xl mx-auto">
+            <div className="flex items-center gap-2.5 text-emerald-600 dark:text-emerald-400 font-bold text-lg">
+              <CheckCircle2 className="w-6 h-6 shrink-0" />
+              <span>
+                {deploymentType === 'onprem'
+                  ? '14-Day Pilot Request Logged'
+                  : 'Managed Cloud Request Logged'}
+              </span>
             </div>
-            <h3 className="text-xl font-bold">
-              {deploymentType === 'onprem' ? '14-Day Free On-Prem Trial Logged!' : 'Managed Cloud Request Logged!'}
-            </h3>
-            <p className="text-sm text-purple-900/70">
-              We have acknowledged your registration for <strong className="text-purple-950">{email}</strong> ({deploymentType === 'onprem' ? 'On-Premises / Private VPC' : 'Managed Cloud SaaS'}).
+            <p className="text-sm text-muted-foreground">
+              Request recorded for <strong className="text-foreground">{email}</strong>. Reference ID:{' '}
+              <code className="font-mono font-bold text-foreground">{refId}</code>
             </p>
-            <div className="inline-block px-3 py-1.5 rounded-lg bg-purple-50 text-xs font-mono font-bold text-purple-700 border border-purple-200">
-              Ref ID: {refId}
-            </div>
-            <p className="text-xs text-purple-900/60 pt-1">
-              Need immediate onboarding support?
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Next step: our engineering team responds within 2 working days with VPC or on-premises onboarding instructions.
             </p>
-            <a
-              href={getWhatsAppUrl(`Hi KaoinAI, I just requested a ${deploymentType === 'onprem' ? '14-day free on-premises trial' : 'managed cloud deployment'} (Ref: ${refId}) for ${email}. Could you assist with onboarding?`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs shadow-sm transition-all"
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setSubmitted(false)
+                setEmail('')
+                setName('')
+                setCompany('')
+                setPrimaryDatabase('')
+              }}
             >
-              <span>Chat Directly on WhatsApp</span>
-            </a>
+              Submit another request
+            </Button>
           </div>
         ) : (
-          <div className="space-y-6">
-            {/* Deployment selector toggle */}
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-md mx-auto bg-white/80 p-1.5 rounded-2xl border border-purple-200 text-xs shadow-xs">
+          <form
+            onSubmit={handleSubmit}
+            className="liquid-glass text-card-foreground rounded-2xl p-6 sm:p-8 text-left space-y-5"
+          >
+            {/* Deployment Mode Toggle */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() => setDeploymentType('onprem')}
-                className={`flex-1 w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold transition-all cursor-pointer ${
+                className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                   deploymentType === 'onprem'
-                    ? 'bg-purple-600 text-white shadow-sm'
-                    : 'text-purple-700 hover:text-purple-950'
+                    ? 'bg-purple-600 text-white border-purple-600'
+                    : 'bg-muted/50 text-foreground border-border hover:bg-muted'
                 }`}
               >
-                <Server size={14} />
-                <span>On-Prem / Private VPC</span>
-                <span className="text-[10px] bg-emerald-500 text-white font-extrabold px-1.5 py-0.5 rounded-md">
-                  14-Day Free Trial
-                </span>
+                <Server className="w-4 h-4 shrink-0" />
+                <span>On-Premises / Private VPC (14-Day Pilot)</span>
               </button>
               <button
                 type="button"
                 onClick={() => setDeploymentType('cloud')}
-                className={`flex-1 w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl font-bold transition-all cursor-pointer ${
+                className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                   deploymentType === 'cloud'
-                    ? 'bg-purple-600 text-white shadow-sm'
-                    : 'text-purple-700 hover:text-purple-950'
+                    ? 'bg-purple-600 text-white border-purple-600'
+                    : 'bg-muted/50 text-foreground border-border hover:bg-muted'
                 }`}
               >
-                <Cloud size={14} />
-                <span>Managed Cloud (SaaS)</span>
-                <span className="text-[10px] bg-purple-100 text-purple-800 font-semibold px-1.5 py-0.5 rounded-md">
-                  Paid / $0 Cohort
-                </span>
+                <Cloud className="w-4 h-4 shrink-0" />
+                <span>Managed Cloud (Paid / Cohort)</span>
               </button>
             </div>
 
-            {/* Explanatory note based on selected deployment */}
-            <div className="text-xs max-w-lg mx-auto">
-              {deploymentType === 'onprem' ? (
-                <p className="text-emerald-800 font-medium">
-                  ✨ <strong>On-Premises / VPC:</strong> Includes 14-day free evaluation trial in your own Docker/Kubernetes environment. Zero data egress, no credit card required.
-                </p>
-              ) : (
-                <p className="text-purple-800 font-medium">
-                  ☁️ <strong>Managed Cloud:</strong> Dedicated AWS Singapore cluster with backups &amp; SLA. <em>(Free trial is on-prem only; Cloud is available as paid plan or via Founding Cohort slot.)</em>
-                </p>
-              )}
-            </div>
-
-            <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 justify-center items-center max-w-lg mx-auto">
-              <div className="relative w-full">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-purple-400" size={18} />
+            {/* 4 Visible-Label Fields (No phone, no credit card) */}
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="pilot-email">Work email *</Label>
                 <Input
+                  id="pilot-email"
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your work email (e.g. name@company.com)"
-                  className="pl-11 py-5 sm:py-6 bg-white border-purple-200 text-purple-950 placeholder:text-purple-400/70 w-full focus:ring-2 focus:ring-purple-400 focus:border-transparent rounded-xl text-base sm:text-sm shadow-sm"
+                  placeholder="name@company.com"
                 />
               </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="pilot-name">Name</Label>
+                <Input
+                  id="pilot-name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="pilot-company">Company</Label>
+                <Input
+                  id="pilot-company"
+                  type="text"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  placeholder="Company name"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="pilot-db">Primary database</Label>
+                <Input
+                  id="pilot-db"
+                  type="text"
+                  value={primaryDatabase}
+                  onChange={(e) => setPrimaryDatabase(e.target.value)}
+                  placeholder="e.g. PostgreSQL, Snowflake"
+                />
+              </div>
+            </div>
+
+            {submitError && (
+              <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-foreground space-y-1">
+                <p className="font-semibold text-rose-700 dark:text-rose-400">
+                  Unable to reach the form endpoint right now.
+                </p>
+                <p className="text-muted-foreground">
+                  Please email{' '}
+                  <a href="mailto:hello@kaoinai.com" className="underline text-foreground">
+                    hello@kaoinai.com
+                  </a>{' '}
+                  or message WhatsApp <span className="font-mono">+65 9389 3043</span> directly.
+                </p>
+              </div>
+            )}
+
+            <div className="space-y-2 pt-1">
               <Button
                 type="submit"
-                disabled={loading}
                 size="lg"
-                className="bg-purple-600 text-white hover:bg-purple-700 transition-colors px-8 py-5 sm:py-6 text-sm font-semibold whitespace-nowrap group w-full sm:w-auto rounded-xl shadow-lg shadow-purple-200"
+                disabled={loading}
+                className="w-full gap-2 font-semibold h-11"
               >
-                {loading ? 'Initiating...' : (deploymentType === 'onprem' ? 'Deploy 14-Day Free Trial' : 'Inquire Managed Cloud')}
-                <ArrowRight size={16} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                <span>
+                  {loading
+                    ? 'Submitting...'
+                    : deploymentType === 'onprem'
+                      ? 'Start 14-day pilot'
+                      : 'Inquire Managed Cloud'}
+                </span>
+                <ArrowRight className="w-4 h-4" />
               </Button>
-            </form>
-
-            <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-purple-900/70">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-green-600" /> Free trial strictly On-Prem / VPC
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-green-600" /> No credit card required
-              </span>
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-green-600" /> Zero raw data stored
-              </span>
+              <p className="text-xs text-muted-foreground text-center">
+                Setup instructions sent by our engineering team within 2 working days. In your own VPC or on-premises — no credit card required.
+              </p>
             </div>
-
-            {/* Lead Magnet Callout Card */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-white/80 border border-purple-200 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center shrink-0">
-                  <FileText size={20} />
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-purple-950">
-                    Not ready for a software pilot today?
-                  </div>
-                  <div className="text-xs text-purple-900/70">
-                    Download our complimentary <strong>2026 Singapore SME Data Governance & PDPA Checklist</strong>.
-                  </div>
-                </div>
-              </div>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => {
-                  trackEvent('open_lead_magnet_modal', { source: 'cta_card' })
-                  setLeadMagnetOpen(true)
-                }}
-                className="text-xs font-semibold border-purple-300 text-purple-700 hover:text-purple-800 hover:bg-purple-100 shrink-0"
-              >
-                Get Free Checklist (PDF)
-              </Button>
-            </div>
-
-            {/* Footnote Disclaimer */}
-            <p className="text-[11px] text-purple-900/50 text-center max-w-2xl mx-auto -mt-2 mb-2 leading-relaxed">
-              * Setup and PII remediation timeframes of up to 48 hours are measured against typical enterprise baselines of multi-week manual remediation and unindexed staging audits. Actual speed depends on single-instance deployment coordination with internal database administrators.
-            </p>
-
-            <div className="pt-6 border-t border-purple-200/70 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-purple-900/60">
-              <a
-                href={getWhatsAppUrl('Hi KaoinAI, I have an enquiry about your data governance platform.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-emerald-600 hover:text-emerald-700 font-semibold"
-                onClick={(e) => {
-                  e.currentTarget.href = getWhatsAppUrl('Hi KaoinAI, I have an enquiry about your data governance platform.')
-                  trackEvent('click_whatsapp', { number: WHATSAPP_NUMBER, location: 'cta_section' })
-                }}
-              >
-                <span>💬 WhatsApp Us: <strong>{WHATSAPP_DISPLAY}</strong></span>
-              </a>
-              <span className="hidden sm:inline text-purple-300">•</span>
-              <button
-                type="button"
-                onClick={() => {
-                  trackEvent('click_cta', { location: 'cta', label: 'Schedule Consultation via CTA' })
-                  setCalendarOpen(true)
-                }}
-                className="inline-flex items-center gap-1.5 text-purple-700 dark:text-purple-400 hover:underline font-medium cursor-pointer"
-              >
-                <Calendar size={14} />
-                Schedule 1-on-1 Consultation
-              </button>
-            </div>
-          </div>
+          </form>
         )}
-      </div>
 
-      <LeadMagnetModal
-        isOpen={leadMagnetOpen}
-        onClose={() => setLeadMagnetOpen(false)}
-      />
-      <CalendarBookingModal
-        isOpen={calendarOpen}
-        onClose={() => setCalendarOpen(false)}
-      />
+        {/* Tertiary Checklist Offer (Wired to actual PDF) */}
+        <div className="pt-4">
+          <a
+            href="/downloads/2026-SME-Data-Governance-PDPA-Checklist.pdf"
+            download="2026-SME-Data-Governance-PDPA-Checklist.pdf"
+            onClick={() =>
+              trackEvent('download_lead_magnet', {
+                email: 'ungated_checklist_cta',
+                reference_id: 'KAI-UNIV-OP-2026-04',
+              })
+            }
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-purple-700 dark:text-purple-400 hover:underline"
+          >
+            <FileText className="w-4 h-4 shrink-0" />
+            <span>Not ready for a pilot? Download the 2026 Singapore SME Data Governance &amp; PDPA Checklist — no sign-in</span>
+            <Download className="w-3.5 h-3.5 shrink-0" />
+          </a>
+        </div>
+      </div>
     </section>
   )
 }

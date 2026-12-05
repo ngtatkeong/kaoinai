@@ -1,511 +1,284 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { 
-  Check, 
-  CheckCircle2, 
-  ArrowRight, 
-  ShieldCheck, 
-  Sparkles, 
-  Wrench, 
-  Cloud, 
-  Server,
-  Landmark,
-  Award
-} from 'lucide-react'
+import { Check, ArrowRight, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
 import { trackEvent } from '@/lib/analytics'
-import { getWhatsAppUrl } from '@/lib/whatsapp'
 
-interface PricingPlan {
+interface StandardTier {
   name: string
-  badge: string
-  cloudMonthly: number
-  cloudAnnual: number
-  cloudSetup: number
-  onpremMonthly: number
-  onpremAnnual: number
-  onpremSetup: number
-  descriptionCloud: string
-  descriptionOnPrem: string
-  highlight: boolean
-  featuresCloud: string[]
-  featuresOnPrem: string[]
-  cta: string
+  badge?: string
+  monthlyPrice: string
+  annualPrice: string
+  annualEquivalent: string
+  onboardingFee: string
+  summary: string
+  features: string[]
+  highlighted?: boolean
 }
 
-const plans: PricingPlan[] = [
+const STANDARD_TIERS: StandardTier[] = [
   {
     name: 'Starter',
     badge: 'Essential Governance',
-    cloudMonthly: 590,
-    cloudAnnual: 490,
-    cloudSetup: 990,
-    onpremMonthly: 390,
-    onpremAnnual: 320,
-    onpremSetup: 990,
-    descriptionCloud: 'Includes KaoinAI-managed AWS Singapore cluster, automated updates, daily backups, and bundled query compute.',
-    descriptionOnPrem: 'Leaner software license for Docker in your private AWS/GCP VPC or local server. Customer provides compute.',
-    highlight: false,
-    featuresCloud: [
-      'Up to 3 Connected Data Sources (Postgres, Snowflake, RDS)',
-      'Automated PII Scanning & Dynamic SHA-256 Masking',
-      'Continuous Schema Drift & Anomaly Alerts',
-      'AI-Enhanced Data Catalog & DB Knowledgebase (1,500 lookups/mo)',
-      'Daily Automated Health Reports via Email',
-      'Assisted 30-Min Connection Verification',
-      'Standard Technical Support'
+    monthlyPrice: 'USD $590',
+    annualPrice: 'USD $490',
+    annualEquivalent: 'USD $5,880/year',
+    onboardingFee: 'USD $990',
+    summary: 'Managed AWS Singapore cluster or single-node Docker in your VPC.',
+    features: [
+      'Up to 3 connected data sources',
+      'Automated PII scanning & dynamic SHA-256 masking',
+      'Continuous schema drift & anomaly alerts',
+      'AI-enhanced data catalog & DB knowledgebase',
+      'Standard technical support',
     ],
-    featuresOnPrem: [
-      'Single-Node Docker Deployment in Customer VPC',
-      'Zero External Data Transmission (Air-gapped ready)',
-      'Up to 3 Local Databases / Warehouses Indexed',
-      'Automated PII Scanning & Local Dynamic Masking',
-      'Local Metadata Storage (Stays 100% within your network)',
-      'Assisted VPC Peering & Docker Compose Kickoff',
-      'Standard Technical Support'
-    ],
-    cta: 'Start 14-Day Free VPC Trial'
   },
   {
     name: 'Growth',
-    badge: 'Enterprise Standard • Most Selected',
-    cloudMonthly: 1290,
-    cloudAnnual: 990,
-    cloudSetup: 1990,
-    onpremMonthly: 890,
-    onpremAnnual: 690,
-    onpremSetup: 1990,
-    descriptionCloud: 'Complete autonomous catalog, column lineage, and MDM with full KaoinAI-managed AWS hosting and LLM compute included.',
-    descriptionOnPrem: 'High-security Kubernetes / VPC cluster for regulated fintech, health, and commerce. Customer provides compute.',
-    highlight: true,
-    featuresCloud: [
-      'Up to 10 Connected Data Sources (DBs, CRMs, ERPs, APIs)',
-      'Table-Bound DPIA & Living Data Inventory (RoPA)',
-      'Real-Time Column-Level Data Lineage Graph',
-      'Golden Record MDM Engine (Shopify, CRM, Zendesk)',
-      'Autonomous dbt Model Synthesis with AI',
-      'Singapore PDPA, MAS TRM & GDPR Statutory Reports',
-      'Unlimited AI-Aided DB Knowledgebase & Semantic Catalog',
-      'White-Glove Architecture Onboarding Included',
-      'Dedicated Slack Connect & WhatsApp Direct Channel'
+    badge: 'Most Selected / Recommended',
+    monthlyPrice: 'USD $1,290',
+    annualPrice: 'USD $990',
+    annualEquivalent: 'USD $11,880/year',
+    onboardingFee: 'USD $1,990',
+    summary: 'Complete autonomous catalog, column lineage, table-bound DPIA/RoPA, and MDM.',
+    features: [
+      'Up to 10 connected data sources (DBs, CRMs, ERPs)',
+      'Table-bound DPIA & living Data Inventory (RoPA)',
+      'Real-time column-level lineage DAG',
+      'Golden Record MDM engine',
+      'Singapore PDPA, MAS TRM & GDPR statutory reports',
     ],
-    featuresOnPrem: [
-      'Multi-Container Kubernetes Helm Deployment in Customer VPC',
-      'Strict Zero-Egress Architecture (Air-gapped compliance)',
-      'Air-Gapped Table-Bound DPIA & Data Inventory Storage',
-      'Up to 10 Internal Data Sources Indexed',
-      'Local Column Lineage Engine & Autonomous Metadata Graph',
-      'On-Premise Golden Record MDM Deduplication Engine',
-      'Custom Singapore PDPA & MAS TRM Compliance Reports',
-      'White-Glove On-Premise Installation & Hardening Call',
-      'Dedicated Slack Connect & WhatsApp Senior Architect'
-    ],
-    cta: 'Start 14-Day Free VPC Trial'
+    highlighted: true,
   },
   {
     name: 'Enterprise',
-    badge: 'Custom Scale & Air-Gapped',
-    cloudMonthly: 3490,
-    cloudAnnual: 2790,
-    cloudSetup: 3990,
-    onpremMonthly: 2490,
-    onpremAnnual: 1990,
-    onpremSetup: 3990,
-    descriptionCloud: 'Dedicated isolated cloud cluster with custom RBAC, private VPC peering, 99.9% SLA, and all hosting compute included.',
-    descriptionOnPrem: 'Full air-gapped sovereign deployment inside your private VPC/HSM. Zero data egress, customer provides hardware.',
-    highlight: false,
-    featuresCloud: [
-      'Unlimited Connected Data Sources & Warehouses',
-      'Dedicated Isolated Cloud Cluster (Singapore Region)',
-      'Multi-Database DPIA Drift Auditing & Custom RoPA Exports',
-      'Custom Role-Based Access Controls (RBAC) & Okta SSO',
-      'Custom DPA, Security Audit & Penetration Test Review',
-      'Up to 99.9%* Uptime SLA Guarantee',
-      'Dedicated Named AI Systems Architect'
+    badge: 'Sovereign & Multi-Cluster',
+    monthlyPrice: 'USD $3,490',
+    annualPrice: 'USD $2,790',
+    annualEquivalent: 'USD $33,480/year',
+    onboardingFee: 'USD $3,990',
+    summary: 'Air-gapped Kubernetes / VPC cluster with custom SLAs and dedicated architect.',
+    features: [
+      'Unlimited connected data sources & clusters',
+      'Air-gapped sovereign VPC / on-premises deployment',
+      'Dedicated Senior AI Data Architect onboarding',
+      'Contractual SLA up to 99.9% / 99.99% (1-hr Sev-1 response)',
+      'Custom JDBC/ODBC connectors & dual-custodian KMS',
     ],
-    featuresOnPrem: [
-      'Unlimited Data Sources Across Multi-Cloud / Bare Metal',
-      'Air-Gapped Multi-Node HA Kubernetes Cluster',
-      'Full Sovereign DPIA Registry & Air-Gapped Table Lineage',
-      'Hardware Security Module (HSM) / Custom KMS Key Support',
-      'Zero-Trust Network Access (ZTNA) & Okta/SAML Integration',
-      'Custom Regulatory Architecture Review & Pentest Clearance',
-      'Up to 99.99%* Architecture SLA with Up to 1-Hour* Severity-1 Response',
-      'Dedicated Named Principal Architect on Call'
-    ],
-    cta: 'Schedule Architecture Review'
-  }
+  },
 ]
 
 export default function Pricing() {
-  const [deploymentMode, setDeploymentMode] = useState<'cloud' | 'onprem'>('cloud')
-  const [isAnnual, setIsAnnual] = useState(true)
-
-  const isOnPrem = deploymentMode === 'onprem'
+  const [billing, setBilling] = useState<'annual' | 'monthly'>('annual')
+  const [showFullDetails, setShowFullDetails] = useState(false)
 
   return (
-    <section id="pricing" className="py-24 sm:py-32 bg-purple-50/60 scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-emerald-50 via-purple-50 to-emerald-50 border border-emerald-300 text-emerald-900 text-xs sm:text-sm font-bold mb-4 shadow-xs">
-            <Sparkles size={15} className="text-emerald-600" />
-            <span>FOUNDING ENTERPRISE COHORT: $0 FOR FIRST 3 CUSTOMERS ONLY</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4 tracking-tight">
-            Pricing: $0 for First 3 Customers Only
-          </h2>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            To establish our flagship reference architectures in Singapore &amp; ASEAN, <strong>pricing is $0 for our first 3 customers only</strong>. Full enterprise platform license, zero data egress deployment, and architecture onboarding are completely complimentary in exchange for collaboration &amp; product feedback.
+    <section
+      id="pricing"
+      className="py-16 sm:py-24 bg-background border-b border-border/60 scroll-mt-20"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* Heading + Trial Decoder Line */}
+        <div className="text-center max-w-3xl mx-auto space-y-3">
+          <p className="text-xs font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
+            Pricing &amp; Founding Cohort
           </p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+            Transparent Tiers &amp; Founding Cohort
+          </h2>
+          <p className="text-sm sm:text-base text-foreground font-medium bg-muted/60 border border-border rounded-xl p-3.5 leading-relaxed">
+            14-day pilot: on-premises / private VPC only, no credit card, zero data egress. Managed Cloud: a paid plan, or USD $0 as a founding customer.
+          </p>
+          <p className="text-xs text-muted-foreground">
+            All prices and onboarding fees below are in USD.
+          </p>
+        </div>
 
-          {/* Cohort Status Counter & Singapore Grant Badges */}
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-emerald-200 shadow-xs text-xs">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="font-bold text-slate-800">Cohort Quota:</span>
-              <span className="text-emerald-700 font-semibold">1 Claimed (Fintech, SG) • 2 Slots Remaining at $0</span>
-            </div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/90 border border-blue-200 shadow-xs text-xs text-blue-900">
-              <Landmark size={13} className="text-blue-700" />
-              <span className="font-semibold">Singapore EDG &amp; PSG Eligible:</span>
-              <span className="text-blue-700 font-bold">Up to 50%–70% grant support for qualifying SMEs</span>
-            </div>
-          </div>
-
-          {/* Controls: Deployment Mode & Billing Toggle */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8 mt-10">
-            {/* Deployment Switcher */}
-            <div className="inline-flex p-1.5 rounded-2xl bg-white border border-gray-200 shadow-sm">
-              <button
-                type="button"
-                onClick={() => {
-                  setDeploymentMode('cloud')
-                  trackEvent('click_cta', { location: 'pricing', label: 'Select Deployment: Cloud' })
-                }}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                  !isOnPrem
-                    ? 'bg-[#5b2d6e] text-white shadow-sm'
-                    : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                <Cloud size={16} />
-                <span>Managed Cloud (SaaS)</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setDeploymentMode('onprem')
-                  trackEvent('click_cta', { location: 'pricing', label: 'Select Deployment: On-Prem VPC' })
-                }}
-                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                  isOnPrem
-                    ? 'bg-[#5b2d6e] text-white shadow-sm'
-                    : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                <Server size={16} />
-                <span>Self-Hosted On-Prem / VPC</span>
-                <span className="text-[10px] font-extrabold bg-emerald-400 text-emerald-950 px-2 py-0.5 rounded-full shadow-2xs">
-                  14-Day Free Trial
-                </span>
-              </button>
+        {/* BLOCK A — Founding Cohort (Presented Once, Authoritatively) */}
+        <div className="rounded-3xl liquid-glass ring-1 ring-purple-500/35 p-6 sm:p-8 space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-border/60">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Founding Cohort • $0 for First 3 Customers Only</span>
+              </div>
+              <h3 className="text-2xl font-extrabold text-foreground">
+                $0 Founding Enterprise Cohort
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                For our initial cohort of 3 regulated enterprise teams in Singapore &amp; ASEAN.
+              </p>
             </div>
 
-            {/* Annual vs Monthly Switcher */}
-            <div className="flex items-center gap-3">
-              <span className={`text-xs sm:text-sm font-semibold ${!isAnnual ? 'text-gray-900' : 'text-gray-500'}`}>
-                Monthly
+            <div className="flex flex-col sm:items-end gap-1.5 shrink-0">
+              <Badge variant="outline" className="font-mono text-xs border-purple-500/40 text-purple-700 dark:text-purple-300">
+                Cohort Quota: 1 Claimed (Fintech, SG) • 2 Slots Remaining at USD $0
+              </Badge>
+              <span className="text-xs text-muted-foreground">
+                Closes when 3 customers are signed (waitlist at standard USD pricing thereafter).
               </span>
-              <button
-                onClick={() => {
-                  const nextState = !isAnnual
-                  setIsAnnual(nextState)
-                  trackEvent('click_cta', { location: 'pricing', label: `Toggle Billing: ${nextState ? 'Annual' : 'Monthly'}` })
-                }}
-                className="w-13 h-7 flex items-center bg-[#5b2d6e] rounded-full p-1 transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-400"
-                aria-label="Toggle annual billing"
-              >
-                <div
-                  className={`bg-white w-5 h-5 rounded-full shadow-md transform transition-transform duration-200 ${
-                    isAnnual ? 'translate-x-6' : 'translate-x-0'
-                  }`}
-                />
-              </button>
-              <div className="flex items-center gap-1.5">
-                <span className={`text-xs sm:text-sm font-semibold ${isAnnual ? 'text-gray-900' : 'text-gray-500'}`}>
-                  Annual Plan
-                </span>
-                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                  Save up to 20%* + Setup Waived
-                </span>
-              </div>
             </div>
           </div>
 
-          {/* Dynamic Sub-banner explaining selected deployment mode & Free Trial availability */}
-          <div className="mt-5 text-xs font-medium max-w-3xl mx-auto">
-            {isOnPrem ? (
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-emerald-950 bg-emerald-50 px-4 py-2.5 rounded-2xl border border-emerald-200/90 shadow-2xs text-center sm:text-left">
-                <span className="inline-flex items-center gap-1.5 font-bold text-emerald-800 shrink-0">
-                  <CheckCircle2 size={15} className="text-emerald-600" />
-                  14-Day Free Trial Available for On-Prem / VPC:
-                </span>
-                <span className="text-emerald-900">
-                  Deploy Docker/Helm in your private VPC with zero data egress. No credit card required.
-                </span>
+          <div className="grid md:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div className="p-4 rounded-xl bg-muted/40 border border-border/60 space-y-1">
+              <span className="font-mono text-xs uppercase text-muted-foreground">What is included</span>
+              <p className="text-foreground font-medium">
+                Full platform, zero-egress deployment, and onboarding fee (USD $990 / $1,990 / $3,990) waived for the first 3.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-muted/40 border border-border/60 space-y-1">
+              <span className="font-mono text-xs uppercase text-muted-foreground">What is asked in return</span>
+              <p className="text-foreground font-medium">
+                In exchange for product feedback and collaboration (bi-weekly feedback sessions, a reference call, and permission for an anonymised case study).
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-muted/40 border border-border/60 flex flex-col justify-between gap-3">
+              <div>
+                <span className="font-mono text-xs uppercase text-muted-foreground">Next step</span>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Selects the cohort topic on our contact form.
+                </p>
               </div>
-            ) : (
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-purple-950 bg-purple-50 px-4 py-2.5 rounded-2xl border border-purple-200 shadow-2xs text-center sm:text-left">
-                <span className="inline-flex items-center gap-1.5 font-bold text-purple-900 shrink-0">
-                  <Cloud size={15} className="text-purple-700" />
-                  Managed Cloud (SaaS) — Dedicated Infrastructure:
-                </span>
-                <span className="text-purple-800">
-                  Includes AWS Singapore hosting, updates &amp; up to 99.9%* SLA. <strong className="text-purple-950">(Free trial is available on On-Premises only; Cloud requires paid plan or $0 Founding Cohort slot.)</strong>
-                </span>
-              </div>
-            )}
+              <Button asChild size="sm" className="w-full gap-1.5 font-semibold">
+                <Link
+                  to="/contact?topic=%240%20Founding%20Customer%20Cohort%20(First%203%20Only)"
+                  onClick={() => trackEvent('click_cta', { location: 'pricing', label: 'Reserve a $0 founding slot' })}
+                >
+                  <span>Reserve a $0 founding slot</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 items-stretch mb-14">
-          {plans.map((plan, i) => {
-            const price = isOnPrem
-              ? (isAnnual ? plan.onpremAnnual : plan.onpremMonthly)
-              : (isAnnual ? plan.cloudAnnual : plan.cloudMonthly)
+        {/* BLOCK B — Standard Pricing (One Price Per Card) */}
+        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 className="text-xl font-bold text-foreground">Standard Tiers</h3>
+              <p className="text-xs text-muted-foreground">
+                Founding cohort: $0 — see Block A above. Standard onboarding fees apply after the first 3 customers.
+              </p>
+            </div>
 
-            const setupFee = isOnPrem ? plan.onpremSetup : plan.cloudSetup
-            const description = isOnPrem ? plan.descriptionOnPrem : plan.descriptionCloud
-            const features = isOnPrem ? plan.featuresOnPrem : plan.featuresCloud
-
-            return (
-              <div
-                key={i}
-                className={`rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
-                  plan.highlight
-                    ? 'bg-white border-2 border-[#5b2d6e] shadow-2xl relative md:scale-105 z-10'
-                    : 'bg-white border border-gray-200 shadow-sm hover:shadow-md'
+            {/* Billing Toggle */}
+            <div className="inline-flex items-center rounded-xl bg-muted p-1 border border-border self-start">
+              <button
+                type="button"
+                onClick={() => setBilling('annual')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  billing === 'annual'
+                    ? 'bg-background text-foreground shadow-2xs'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <div>
-                  <div className="flex justify-between items-center mb-4">
-                    <span
-                      className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
-                        plan.highlight
-                          ? 'bg-purple-100 text-[#5b2d6e]'
-                          : 'bg-gray-100 text-gray-700'
-                      }`}
-                    >
-                      {plan.badge}
-                    </span>
-                    {plan.highlight && (
-                      <span className="text-xs font-semibold text-emerald-600 flex items-center gap-1">
-                        <ShieldCheck size={14} /> Recommended
-                      </span>
+                Annual (Save up to 20% + Setup Waived)
+              </button>
+              <button
+                type="button"
+                onClick={() => setBilling('monthly')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  billing === 'monthly'
+                    ? 'bg-background text-foreground shadow-2xs'
+                    : 'text-muted-foreground hover:text-foreground'
+                }`}
+              >
+                Month-to-Month
+              </button>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {STANDARD_TIERS.map((tier) => (
+              <div
+                key={tier.name}
+                className={`rounded-2xl border p-6 flex flex-col justify-between bg-card text-card-foreground ${
+                  tier.highlighted ? 'border-purple-600 ring-1 ring-purple-600/30 shadow-md' : 'border-border'
+                }`}
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="text-lg font-bold">{tier.name}</h4>
+                    {tier.badge && (
+                      <Badge variant="outline" className="text-[10px] font-mono">
+                        {tier.badge}
+                      </Badge>
                     )}
                   </div>
 
-                  <h3 className="text-2xl font-bold text-gray-900">{plan.name}</h3>
-                  <p className="text-xs text-gray-500 mt-2 min-h-[32px]">{description}</p>
-
-                  <div className="mt-6 mb-4">
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold mb-2 shadow-2xs">
-                      <Sparkles size={11} className="text-emerald-600" />
-                      <span>First 3 Customers: $0 / mo</span>
+                  {/* Single Price Per Card */}
+                  <div>
+                    <div className="text-3xl font-extrabold text-foreground">
+                      {billing === 'annual' ? tier.annualPrice : tier.monthlyPrice}
+                      <span className="text-sm font-normal text-muted-foreground">/mo</span>
                     </div>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-4xl sm:text-5xl font-extrabold text-[#5b2d6e]">
-                        $0
-                      </span>
-                      <span className="text-sm font-semibold text-gray-600">/month</span>
-                      <span className="text-sm font-medium text-gray-400 line-through">
-                        ${price.toLocaleString()}/mo
-                      </span>
-                    </div>
-                    <div className="text-[11px] text-emerald-700 font-bold mt-1.5">
-                      100% free for first 3 customers only • Standard ${price.toLocaleString()}/mo after
-                    </div>
-                    <div className="text-[10px] text-gray-500 mt-0.5">
-                      {isAnnual ? `Annual equivalent value: $${(price * 12).toLocaleString()}/year` : 'Monthly equivalent value'}
-                    </div>
-
-                    {isOnPrem ? (
-                      <div className="mt-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">
-                        <CheckCircle2 size={12} className="text-emerald-600 shrink-0" />
-                        <span>14-Day Free Trial Available on VPC</span>
-                      </div>
-                    ) : (
-                      <div className="mt-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-50 border border-purple-200 text-purple-900 text-[11px] font-semibold">
-                        <Cloud size={12} className="text-purple-700 shrink-0" />
-                        <span>Paid Managed Cloud (Free Trial is On-Prem Only)</span>
-                      </div>
-                    )}
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Annual equivalent {tier.annualEquivalent} • Onboarding {tier.onboardingFee} (waived on annual / first 3)
+                    </p>
                   </div>
 
-                  {/* Setup & Onboarding Fee Callout */}
-                  <div className="mb-6 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
-                    <div className="flex items-center justify-between">
-                      <span className="text-slate-600 font-medium">
-                        {isOnPrem ? 'VPC Setup & Deployment:' : 'Architecture Onboarding:'}
-                      </span>
-                      <div className="flex items-center gap-1.5 font-bold text-emerald-700">
-                        <span className="line-through text-slate-400 font-normal">${setupFee.toLocaleString()}</span>
-                        <span className="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded text-[11px] font-bold">$0 (Waived for First 3)</span>
-                      </div>
-                    </div>
-                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{tier.summary}</p>
 
-                  {/* Features List */}
-                  <div className="border-t border-gray-100 pt-6 space-y-3">
-                    {features.map((feature, fIdx) => (
-                      <div key={fIdx} className="flex items-start gap-2.5">
-                        <div className="w-4 h-4 rounded-full bg-purple-100 flex items-center justify-center shrink-0 mt-0.5">
-                          <Check size={11} className="text-[#5b2d6e]" />
-                        </div>
-                        <span className="text-xs text-gray-700 leading-tight">{feature}</span>
-                      </div>
+                  <ul className="space-y-2 pt-3 border-t border-border/60">
+                    {tier.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2 text-xs text-foreground">
+                        <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-gray-100">
+                <div className="pt-6 mt-6 border-t border-border/60 space-y-1.5">
                   <Button
-                    size="lg"
-                    className={`w-full py-6 text-sm font-semibold group ${
-                      plan.highlight
-                        ? 'bg-gradient-brand text-white hover:opacity-95 shadow-md'
-                        : 'bg-purple-600 text-white hover:bg-purple-700'
-                    }`}
+                    variant={tier.highlighted ? 'default' : 'outline'}
+                    className="w-full font-semibold"
                     onClick={() => {
-                      trackEvent('click_cta', { location: 'pricing', label: `${plan.name} (${deploymentMode}) - ${plan.cta}` })
-                      document.getElementById('cta')?.scrollIntoView({ behavior: 'smooth' })
+                      trackEvent('click_cta', { location: 'pricing', label: `Start 14-day pilot (${tier.name})` })
+                      document.getElementById('pilot')?.scrollIntoView({ behavior: 'smooth' })
                     }}
                   >
-                    {plan.cta}
-                    <ArrowRight size={15} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                    Start 14-day pilot
                   </Button>
-                  <p className="text-[11px] text-center text-emerald-700 font-semibold mt-2">
-                    🎯 Founding Cohort: 100% Waived Software & Onboarding for First 3 Customers
+                  <p className="text-[11px] text-muted-foreground text-center">
+                    On-premises / private VPC only. No credit card required.
                   </p>
                 </div>
               </div>
-            )
-          })}
+            ))}
+          </div>
         </div>
 
-        {/* Footnote Disclaimer */}
-        <div className="text-[11px] text-gray-500 text-center -mt-6 mb-12 max-w-4xl mx-auto leading-relaxed space-y-1">
-          <p>
-            * <strong>Annual Savings &amp; Fee Waivers:</strong> Annual commitment discount of up to 20% (e.g. 23.2% on Growth Cloud at $990/mo vs. $1,290/mo, and 20.1% on Enterprise Cloud at $2,790/mo vs. $3,490/mo) is calculated directly against month-to-month billing rates. Standard onboarding/setup fees ($990–$3,990) are waived under 12-month contracts.
-          </p>
-          <p>
-            * <strong>SLA Commitments &amp; Rapid Go-Live:</strong> 99.9% and 99.99% availability targets are contractual commitments under Enterprise tier agreements backed by multi-AZ AWS Singapore clusters or high-availability Kubernetes deployments. Up to 1-hour Severity-1 response applies to business-critical outages. Production go-live in up to 48 hours is evaluated against traditional 3–9 month manual data engineering consultant baselines; actual duration depends on client VPC provisioning and administrator sign-off.
-          </p>
-        </div>
-
-        {/* Why the Setup / Deployment Package? */}
-        <div className="bg-white rounded-3xl p-6 sm:p-9 border border-gray-200 shadow-sm max-w-4xl mx-auto">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-purple-100 text-[#5b2d6e] flex items-center justify-center">
-              <Wrench size={20} />
-            </div>
-            <div>
-              <h4 className="text-lg font-bold text-gray-900">
-                {isOnPrem 
-                  ? 'What Does the On-Premises / Private VPC Setup Package Include?' 
-                  : 'What Does the Architecture Onboarding Package Include?'}
-              </h4>
-              <p className="text-xs text-gray-500">
-                Guaranteed production go-live in up to 48 hours* without burdening your internal engineering team.
+        {/* Expandable Full Pricing Footnotes & Grant Note */}
+        <div className="rounded-2xl bg-muted/40 border border-border p-5 space-y-3 text-xs text-muted-foreground">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span className="font-semibold text-foreground">
+              Worked Annual Savings, SLA Commitments &amp; Grant Eligibility
+            </span>
+            <button
+              type="button"
+              onClick={() => setShowFullDetails(!showFullDetails)}
+              className="text-xs font-semibold text-purple-700 dark:text-purple-400 hover:underline self-start sm:self-auto cursor-pointer"
+            >
+              {showFullDetails ? 'Hide full pricing notes' : 'See full pricing notes'}
+            </button>
+          </div>
+          {showFullDetails && (
+            <div className="space-y-2 pt-2 border-t border-border/60 leading-relaxed">
+              <p>
+                <strong>Annual Savings Worked Examples:</strong> Growth Managed Cloud is USD $990/mo billed annually vs USD $1,290/mo month-to-month (23.2% savings) + USD $1,990 onboarding waived. Enterprise Managed Cloud annual savings are 20.1% (USD $2,790/mo vs USD $3,490/mo) + USD $3,990 onboarding waived.
+              </p>
+              <p>
+                <strong>Enterprise SLA:</strong> Up to 99.9% / 99.99% uptime SLA and 1-hour Severity-1 response are contractual commitments under Enterprise agreements backed by multi-AZ AWS Singapore clusters.
+              </p>
+              <p>
+                <strong>Grants (Singapore SMEs):</strong> Enterprise Singapore consolidated EDG and PSG into the EDGE Grant on 30 September 2026. Qualifying Singapore SMEs (registered and operating in Singapore, ≥30% local shareholding, annual turnover ≤S$100M or ≤200 employees) may apply via the Business Grants Portal for up to 50% support on standard digital/capability projects (subject to EnterpriseSG approval before any contract or payment).
               </p>
             </div>
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-4 text-xs text-gray-700 pt-3">
-            <div className="flex items-start gap-2 bg-gray-50 p-3.5 rounded-xl border border-gray-100">
-              <CheckCircle2 size={16} className="text-[#5b2d6e] shrink-0 mt-0.5" />
-              <div>
-                <strong>{isOnPrem ? 'VPC Topology & Subnet Peering:' : '1-on-1 Topology Review:'}</strong> {isOnPrem ? 'Containerized deployment inside your AWS/GCP/Azure VPC with private subnet routing and egress lockdown.' : 'Live connection & schema mapping session with a Senior AI Data Architect.'}
-              </div>
-            </div>
-            <div className="flex items-start gap-2 bg-gray-50 p-3.5 rounded-xl border border-gray-100">
-              <CheckCircle2 size={16} className="text-[#5b2d6e] shrink-0 mt-0.5" />
-              <div>
-                <strong>Statutory PDPA Leak Audit:</strong> Baseline scan of internal databases to detect, report, and mask unencrypted customer PII.
-              </div>
-            </div>
-            <div className="flex items-start gap-2 bg-gray-50 p-3.5 rounded-xl border border-gray-100">
-              <CheckCircle2 size={16} className="text-[#5b2d6e] shrink-0 mt-0.5" />
-              <div>
-                <strong>Semantic Glossary Calibration:</strong> Custom mapping of company abbreviations, KPIs, and operational formulas directly to SQL views.
-              </div>
-            </div>
-            <div className="flex items-start gap-2 bg-gray-50 p-3.5 rounded-xl border border-gray-100">
-              <CheckCircle2 size={16} className="text-[#5b2d6e] shrink-0 mt-0.5" />
-              <div>
-                <strong>Dedicated Engineer Channel:</strong> Private Slack Connect or WhatsApp channel with an up to 2-hour* SLA during onboarding.
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-5 pt-4 border-t border-gray-100 text-center text-xs text-purple-900 font-semibold">
-            ✨ Founding Cohort Guarantee: First 3 enterprise customers receive the complete Architecture Onboarding &amp; Software License 100% waived ($0).
-          </div>
-        </div>
-
-        {/* Founding Cohort ($0 for First 3 Customers) */}
-        <div className="max-w-4xl mx-auto mt-10 p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-purple-100 via-white to-purple-50 border border-purple-200 shadow-2xl shadow-purple-200/60 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-purple-300/30 rounded-full blur-3xl pointer-events-none" />
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 relative z-10">
-            <div className="w-12 h-12 rounded-2xl bg-purple-100 border border-purple-200 text-purple-600 flex items-center justify-center shrink-0 shadow-sm">
-              <Sparkles size={24} className="text-emerald-600" />
-            </div>
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 text-xs font-semibold uppercase tracking-wider mb-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Founding Cohort • First 3 Customers Only</span>
-              </div>
-              <h4 className="text-lg sm:text-xl font-bold text-purple-950 tracking-tight">
-                Get Enterprise KaoinAI at $0 (100% Free for First 3 Customers)
-              </h4>
-              <p className="text-xs sm:text-sm text-purple-900/70 mt-1.5 max-w-xl leading-relaxed">
-                We are admitting our initial cohort of 3 regulated enterprise teams in Singapore &amp; ASEAN at <strong>$0 platform pricing</strong>. Selected partners receive dedicated solutions architecture, custom connector prioritization, and zero software licensing costs in exchange for product feedback and collaboration.
-              </p>
-              <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] text-purple-950/80 font-medium">
-                <span className="inline-flex items-center gap-1 bg-white/80 px-2 py-0.5 rounded border border-purple-200">
-                  <CheckCircle2 size={12} className="text-emerald-600" /> 1 Slot Claimed (Fintech, SG)
-                </span>
-                <span className="inline-flex items-center gap-1 bg-white/80 px-2 py-0.5 rounded border border-purple-200 font-bold text-emerald-800">
-                  <Sparkles size={12} className="text-emerald-600" /> 2 Slots Remaining at $0
-                </span>
-                <span className="inline-flex items-center gap-1 bg-blue-50 px-2 py-0.5 rounded border border-blue-200 text-blue-900">
-                  <Award size={12} className="text-blue-700" /> PSG / EDG Grant Ready
-                </span>
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-2.5 shrink-0 w-full md:w-auto relative z-10">
-            <Link
-              to="/contact?topic=%240%20Founding%20Customer%20Cohort%20(First%203%20Only)"
-              onClick={() => {
-                trackEvent('click_cta', { location: 'pricing_cohort', label: `Apply $0 Cohort Instant Booking (${deploymentMode})` })
-              }}
-              className="inline-flex items-center justify-center bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl shadow transition-colors cursor-pointer"
-            >
-              Reserve $0 Founding Slot
-              <ArrowRight size={14} className="ml-1.5" />
-            </Link>
-            <a
-              href={getWhatsAppUrl(`Hi KaoinAI, I would like to inquire about claiming one of the $0 founding customer slots for our team (${isOnPrem ? 'On-Prem / Private VPC' : 'Managed Cloud'}).`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-700 border border-purple-200 font-medium text-xs transition-colors"
-            >
-              <span>WhatsApp Inquiries</span>
-            </a>
-          </div>
+          )}
         </div>
       </div>
     </section>

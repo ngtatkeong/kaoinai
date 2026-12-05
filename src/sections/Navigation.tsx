@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router'
 import { Menu, X, ChevronDown, Calendar } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 import { getWhatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '@/lib/whatsapp'
-import AnnouncementBar from '@/components/AnnouncementBar'
 import ThemeToggle from '@/components/ThemeToggle'
 import CalendarBookingModal from '@/components/CalendarBookingModal'
 
@@ -27,11 +26,11 @@ const NAVIGATION_TAXONOMY: NavPillar[] = [
     id: 'platform',
     label: 'Platform',
     items: [
-      { label: 'Live Demo', href: '#demo', description: 'Interactive sandbox with sample enterprise schemas' },
-      { label: 'Product Tour UI', href: '#product-tour', description: 'Visual DAG & automated PII scanner walkthrough' },
-      { label: 'Core Capabilities', href: '#features', description: 'Automated schema cataloging & living metadata' },
-      { label: 'Database Integrations', href: '#integrations', description: 'PostgreSQL, Snowflake, BigQuery, Supabase' },
-      { label: 'Architecture & Engine', href: '#how-it-works', description: 'Read-only metadata mesh & zero raw data egress' },
+      { label: 'Product Tour', href: '#product-tour', description: 'Live UI walkthrough of lineage, DPIA/RoPA, catalog & masking' },
+      { label: 'Sandbox (Simulation)', href: '#sandbox', description: 'Client-side synthetic simulation before touching your database' },
+      { label: 'Zero-Egress Architecture', href: '#how-it-works', description: 'Read-only metadata mesh & 4-step deployment flow' },
+      { label: 'Three Buyer Jobs', href: '#buyer-jobs', description: 'Workflows for Principal Architects, CISOs & DPOs' },
+      { label: 'Database Integrations', href: '#integrations', description: 'PostgreSQL, Snowflake, BigQuery, Oracle, SAP & more' },
     ],
   },
   {
@@ -39,9 +38,10 @@ const NAVIGATION_TAXONOMY: NavPillar[] = [
     label: 'Governance & Security',
     shortLabel: 'Governance',
     items: [
-      { label: 'Maturity Audit Tool', href: '/audit', description: 'Free 5-minute PDPA & MAS TRM gap analysis', isRoute: true },
-      { label: 'Security & Trust Whitepaper', href: '/security', description: 'Zero-egress architecture, encryption & SOC 2', isRoute: true },
-      { label: 'Singapore PDPA Compliance', href: '#security', description: 'Table-bound DPIA & automated RoPA inventory' },
+      { label: 'Security & Trust Layer', href: '/security', description: 'Zero-egress architecture, encryption & dated status lines', isRoute: true },
+      { label: 'Security & Compliance Summary', href: '#security', description: 'Four security pillars & table-bound DPIA / RoPA' },
+      { label: 'Maturity & Risk Assessment', href: '#maturity-audit', description: '5-dimension DAMA & ISO/IEC 38505 readiness check' },
+      { label: 'Full Maturity Audit Page', href: '/audit', description: 'Complete assessment & remediation roadmap', isRoute: true },
       { label: 'Data Protection Agreement (DPA)', href: '/dpa', description: 'Statutory clauses for enterprise data intermediaries', isRoute: true },
     ],
   },
@@ -50,19 +50,19 @@ const NAVIGATION_TAXONOMY: NavPillar[] = [
     label: 'Company',
     items: [
       { label: 'Who We Are', href: '/who-are-we', description: 'Executive leadership & board of governance', isRoute: true },
-      { label: 'Customer Case Studies', href: '#case-studies', description: 'Enterprise reference deployments' },
-      { label: 'Compare vs Legacy', href: '#compare', description: 'KaoinAI vs Atlan, Alation, and Collibra' },
-      { label: 'Pricing & Founding Cohort', href: '#pricing', description: 'Transparent tiers & $0 founding cohort' },
+      { label: 'Case Archetypes', href: '#case-studies', description: 'Anonymised NDA deployments across regulated sectors' },
+      { label: 'Compare vs Legacy', href: '#compare', description: 'Key architectural differences & TCO comparison' },
+      { label: 'Contact Advisory', href: '/contact', description: 'Direct consultant advisory & enterprise inquiries', isRoute: true },
     ],
   },
   {
     id: 'resources',
     label: 'Resources',
     items: [
-      { label: 'Engineering & Compliance Blog', href: '/blog', description: 'Technical deep-dives on PDPA & AI data governance', isRoute: true },
-      { label: 'ROI & Cost Calculator', href: '#roi-calculator', description: 'Quantify labor and compliance risk savings' },
-      { label: 'Technical FAQ', href: '#faq', description: 'Architectural, deployment, and security answers' },
-      { label: 'Contact Advisory', href: '/contact', description: 'Direct consultant advisory & enterprise inquiries', isRoute: true },
+      { label: 'Knowledge Center (Library)', href: '/blog', description: 'All 11 whitepapers & technical guides with zero sign-in', isRoute: true },
+      { label: 'ROI & Risk Estimator', href: '#roi-calculator', description: 'Illustrative model with transparent formula' },
+      { label: 'Technical FAQ', href: '#faq', description: '7 plain-English answers on architecture, security & pilot' },
+      { label: 'Start 14-Day Pilot', href: '#pilot', description: 'On-premises / private VPC evaluation with zero egress' },
     ],
   },
 ]
@@ -72,10 +72,10 @@ export default function Navigation() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
   const [openMobileCategory, setOpenMobileCategory] = useState<string | null>('platform')
-  const [hasAnnouncement, setHasAnnouncement] = useState(true)
   const [isNavCalendarOpen, setIsNavCalendarOpen] = useState(false)
   const [activeSection, setActiveSection] = useState<string>('')
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const navContainerRef = useRef<HTMLElement | null>(null)
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -112,18 +112,22 @@ export default function Navigation() {
       const navHeight = header ? header.clientHeight : 80
 
       const sectionIds = [
-        'demo',
+        'proof-band',
+        'problem-solution',
+        'how-it-works',
         'product-tour',
-        'features',
-        'integrations',
+        'sandbox',
+        'buyer-jobs',
         'security',
         'case-studies',
+        'integrations',
         'compare',
-        'how-it-works',
         'roi-calculator',
-        'audit',
+        'maturity-audit',
         'pricing',
+        'knowledge-center',
         'faq',
+        'pilot',
       ]
 
       let current = ''
@@ -152,6 +156,16 @@ export default function Navigation() {
     handleScroll()
     return () => window.removeEventListener('scroll', handleScroll)
   }, [location.pathname])
+
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (navContainerRef.current && !navContainerRef.current.contains(e.target as Node)) {
+        setActiveDropdown(null)
+      }
+    }
+    document.addEventListener('mousedown', handleOutsideClick)
+    return () => document.removeEventListener('mousedown', handleOutsideClick)
+  }, [])
 
   // Close menus on route change
   const [prevPath, setPrevPath] = useState(location.pathname)
@@ -263,14 +277,10 @@ export default function Navigation() {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled || mobileMenuOpen || activeDropdown
-          ? 'bg-white shadow-xs border-b border-purple-100/80'
-          : 'bg-white/95 backdrop-blur-md border-b border-gray-100'
+          ? 'liquid-glass-bar shadow-sm'
+          : 'liquid-glass-bar'
       }`}
-      style={{ backgroundColor: (scrolled || mobileMenuOpen || activeDropdown) ? '#ffffff' : undefined }}
     >
-      {hasAnnouncement && (
-        <AnnouncementBar onDismiss={() => setHasAnnouncement(false)} />
-      )}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5">
         <div className="flex items-center justify-between">
           {/* Logo */}
@@ -294,9 +304,9 @@ export default function Navigation() {
             />
           </Link>
 
-          {/* Desktop 4-Pillar Horizontal Dropdown Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2.5" aria-label="Main Navigation">
-            {NAVIGATION_TAXONOMY.map((pillar) => {
+          {/* Desktop 5-Item Navigation (4 Dropdowns + Top-Level Pricing) */}
+          <nav ref={navContainerRef} className="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="Main Navigation">
+            {NAVIGATION_TAXONOMY.slice(0, 2).map((pillar) => {
               const active = isPillarActive(pillar)
               const isOpen = activeDropdown === pillar.id
 
@@ -310,12 +320,15 @@ export default function Navigation() {
                   <button
                     id={`trigger-${pillar.id}`}
                     type="button"
-                    onClick={() => setActiveDropdown(isOpen ? null : pillar.id)}
+                    onClick={() => {
+                      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
+                      setActiveDropdown(isOpen ? null : pillar.id)
+                    }}
                     onKeyDown={(e) => handleTriggerKeyDown(e, pillar.id)}
-                    className={`flex items-center gap-1 text-sm font-semibold tracking-wide transition-all cursor-pointer px-2.5 xl:px-3.5 py-1.5 rounded-xl ${
+                    className={`flex items-center gap-1 text-sm font-semibold tracking-wide transition-all cursor-pointer px-2.5 xl:px-3 py-1.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
                       active || isOpen
-                        ? 'text-[#5b2d6e] font-bold bg-purple-100/80 border border-purple-200 shadow-2xs'
-                        : 'text-gray-600 hover:text-[#5b2d6e] hover:bg-purple-50/60'
+                        ? 'text-purple-700 dark:text-purple-300 font-bold bg-purple-100/80 dark:bg-purple-900/40 border border-purple-200 dark:border-purple-700 shadow-2xs'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted/70'
                     }`}
                     aria-haspopup="true"
                     aria-expanded={isOpen}
@@ -349,10 +362,7 @@ export default function Navigation() {
                       onMouseEnter={() => handleDropdownEnter(pillar.id)}
                       onMouseLeave={handleDropdownLeave}
                     >
-                      <div 
-                        className="bg-white rounded-2xl shadow-2xl border border-gray-200 p-2.5 space-y-1 ring-1 ring-black/5" 
-                        style={{ backgroundColor: '#ffffff', opacity: 1 }}
-                      >
+                      <div className="liquid-glass text-card-foreground rounded-2xl shadow-2xl p-2.5 space-y-1">
                         {pillar.items.map((item, idx) => {
                           const isItemActive = item.isRoute
                             ? location.pathname === item.href || (item.href === '/who-are-we' && location.pathname === '/about')
@@ -371,12 +381,12 @@ export default function Navigation() {
                               onKeyDown={(e) => handleItemKeyDown(e, pillar, idx)}
                               className={`block p-2.5 rounded-xl transition-colors group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
                                 isItemActive
-                                  ? 'bg-purple-50 border border-purple-100'
-                                  : 'hover:bg-purple-50/70'
+                                  ? 'bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800'
+                                  : 'hover:bg-muted/70'
                               }`}
                             >
                               <div className="flex items-center justify-between">
-                                <div className={`text-xs font-bold ${isItemActive ? 'text-[#5b2d6e]' : 'text-gray-900 group-hover:text-[#5b2d6e]'}`}>
+                                <div className={`text-xs font-bold ${isItemActive ? 'text-purple-700 dark:text-purple-300' : 'text-foreground group-hover:text-purple-700 dark:group-hover:text-purple-300'}`}>
                                   {item.label}
                                 </div>
                                 {item.badge && (
@@ -385,7 +395,122 @@ export default function Navigation() {
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[11px] text-gray-500 line-clamp-1 mt-0.5">
+                              <div className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
+                                {item.description}
+                              </div>
+                            </a>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+
+            {/* Top-Level Pricing Link (Requirement: Pricing reachable as top-level item, <= 6 nav items) */}
+            <a
+              href={!isLandingPage ? '/#pricing' : '#pricing'}
+              onClick={(e) => handleNavClick(e, '#pricing')}
+              className={`text-sm font-semibold tracking-wide transition-all cursor-pointer px-2.5 xl:px-3 py-1.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
+                activeSection === 'pricing'
+                  ? 'text-purple-700 dark:text-purple-300 font-bold bg-purple-100/80 dark:bg-purple-900/40 border border-purple-200 dark:border-purple-700 shadow-2xs'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/70'
+              }`}
+            >
+              Pricing
+            </a>
+
+            {NAVIGATION_TAXONOMY.slice(2).map((pillar) => {
+              const active = isPillarActive(pillar)
+              const isOpen = activeDropdown === pillar.id
+
+              return (
+                <div
+                  key={pillar.id}
+                  className="relative"
+                  onMouseEnter={() => handleDropdownEnter(pillar.id)}
+                  onMouseLeave={handleDropdownLeave}
+                >
+                  <button
+                    id={`trigger-${pillar.id}`}
+                    type="button"
+                    onClick={() => {
+                      if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
+                      setActiveDropdown(isOpen ? null : pillar.id)
+                    }}
+                    onKeyDown={(e) => handleTriggerKeyDown(e, pillar.id)}
+                    className={`flex items-center gap-1 text-sm font-semibold tracking-wide transition-all cursor-pointer px-2.5 xl:px-3 py-1.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
+                      active || isOpen
+                        ? 'text-purple-700 dark:text-purple-300 font-bold bg-purple-100/80 dark:bg-purple-900/40 border border-purple-200 dark:border-purple-700 shadow-2xs'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted/70'
+                    }`}
+                    aria-haspopup="true"
+                    aria-expanded={isOpen}
+                    aria-controls={`flyout-${pillar.id}`}
+                  >
+                    <span>
+                      {pillar.shortLabel ? (
+                        <>
+                          {pillar.shortLabel}
+                          <span className="hidden xl:inline">
+                            {pillar.label.replace(pillar.shortLabel, '')}
+                          </span>
+                        </>
+                      ) : (
+                        pillar.label
+                      )}
+                    </span>
+                    <ChevronDown 
+                      size={14} 
+                      className={`transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} 
+                    />
+                  </button>
+
+                  {/* Dropdown Flyout Panel */}
+                  {isOpen && (
+                    <div
+                      id={`flyout-${pillar.id}`}
+                      role="menu"
+                      aria-labelledby={`trigger-${pillar.id}`}
+                      className={`absolute top-full pt-2 w-80 z-50 animate-in fade-in slide-in-from-top-1 duration-150 ${getDropdownAlignmentClass(pillar.id)}`}
+                      onMouseEnter={() => handleDropdownEnter(pillar.id)}
+                      onMouseLeave={handleDropdownLeave}
+                    >
+                      <div className="liquid-glass text-card-foreground rounded-2xl shadow-2xl p-2.5 space-y-1">
+                        {pillar.items.map((item, idx) => {
+                          const isItemActive = item.isRoute
+                            ? location.pathname === item.href || (item.href === '/who-are-we' && location.pathname === '/about')
+                            : !isContactPage && activeSection === item.href.replace('#', '')
+
+                          return (
+                            <a
+                              key={item.label}
+                              data-index={idx}
+                              role="menuitem"
+                              href={!isLandingPage && item.href.startsWith('#') ? '/' + item.href : item.href}
+                              onClick={(e) => {
+                                setActiveDropdown(null)
+                                handleNavClick(e, item.href)
+                              }}
+                              onKeyDown={(e) => handleItemKeyDown(e, pillar, idx)}
+                              className={`block p-2.5 rounded-xl transition-colors group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600 ${
+                                isItemActive
+                                  ? 'bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800'
+                                  : 'hover:bg-muted/70'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between">
+                                <div className={`text-xs font-bold ${isItemActive ? 'text-purple-700 dark:text-purple-300' : 'text-foreground group-hover:text-purple-700 dark:group-hover:text-purple-300'}`}>
+                                  {item.label}
+                                </div>
+                                {item.badge && (
+                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">
+                                    {item.badge}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
                                 {item.description}
                               </div>
                             </a>
