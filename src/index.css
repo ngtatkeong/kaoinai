@@ -104,8 +104,10 @@
   .glass-dark {
     @apply backdrop-blur-xl bg-slate-950/80 border border-slate-800/80;
   }
-  .liquid-glass {
+  .liquid-glass:not(.fixed) {
     position: relative;
+  }
+  .liquid-glass {
     background: linear-gradient(
       128deg,
       rgba(255, 255, 255, 0.62) 0%,
