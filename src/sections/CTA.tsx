@@ -1,20 +1,26 @@
-import { useState } from 'react'
-import { ArrowRight, CheckCircle2, FileText, Download, Server, Cloud } from 'lucide-react'
+import { useState, useMemo } from 'react'
+import { ArrowRight, CheckCircle2, FileText, Download, Server, Cloud, Calendar, Clock, ExternalLink } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { trackEvent } from '@/lib/analytics'
+import { getUpcomingBusinessDays, TIME_SLOTS, generateGoogleCalendarUrl } from '@/lib/calendar'
 
 export default function CTA() {
+  const businessDays = useMemo(() => getUpcomingBusinessDays(5), [])
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
   const [company, setCompany] = useState('')
   const [primaryDatabase, setPrimaryDatabase] = useState('')
   const [deploymentType, setDeploymentType] = useState<'onprem' | 'cloud'>('onprem')
+  const [scheduleKickoff, setScheduleKickoff] = useState(false)
+  const [selectedDate, setSelectedDate] = useState<string>(businessDays[0]?.dateStr || '')
+  const [selectedTime, setSelectedTime] = useState<string>(TIME_SLOTS[1]?.time || '11:30')
   const [submitted, setSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState(false)
   const [loading, setLoading] = useState(false)
   const [refId, setRefId] = useState('')
+  const [calendarUrl, setCalendarUrl] = useState('')
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -38,6 +44,10 @@ export default function CTA() {
           ? 'On-Premises / Private VPC (14-Day Pilot)'
           : 'Managed Cloud (Paid Plan / Founding Cohort)'
       )
+      if (scheduleKickoff && selectedDate && selectedTime) {
+        formData.append('preferred_kickoff_date', selectedDate)
+        formData.append('preferred_kickoff_time_sgt', selectedTime)
+      }
       formData.append('reference_id', generatedRef)
       formData.append(
         '_subject',
@@ -53,6 +63,28 @@ export default function CTA() {
       if (!res.ok) {
         throw new Error('Submission failed')
       }
+
+      if (scheduleKickoff && selectedDate && selectedTime) {
+        const chosenDay = businessDays.find((d) => d.dateStr === selectedDate)
+        const gcal = generateGoogleCalendarUrl({
+          title: `KaoinAI 14-Day Pilot Kickoff: ${company.trim() || email.trim()}`,
+          details: [
+            `KaoinAI Pilot Arrangement & Setup Kickoff`,
+            `Reference ID: ${generatedRef}`,
+            `Contact: ${name.trim() || email.trim()} (${email.trim()})`,
+            `Deployment: ${deploymentType === 'onprem' ? 'On-Premises / Private VPC' : 'Managed Cloud'}`,
+            `Database: ${primaryDatabase.trim() || 'To be confirmed'}`,
+            `Scheduled: ${chosenDay?.displayDate || selectedDate} at ${selectedTime} SGT`,
+          ].join('\n'),
+          date: selectedDate,
+          time: selectedTime,
+          durationMinutes: 30,
+        })
+        setCalendarUrl(gcal)
+      } else {
+        setCalendarUrl('')
+      }
+
       setSubmitted(true)
       trackEvent('submit_lead', {
         email: email.trim(),
@@ -90,7 +122,7 @@ export default function CTA() {
         </div>
 
         {submitted ? (
-          <div className="bg-card text-card-foreground rounded-2xl p-6 sm:p-8 border border-emerald-500/40 shadow-sm text-left space-y-3 max-w-xl mx-auto">
+          <div className="liquid-glass text-card-foreground rounded-2xl p-6 sm:p-8 text-left space-y-4 max-w-xl mx-auto">
             <div className="flex items-center gap-2.5 text-emerald-600 dark:text-emerald-400 font-bold text-lg">
               <CheckCircle2 className="w-6 h-6 shrink-0" />
               <span>
@@ -103,6 +135,20 @@ export default function CTA() {
               Request recorded for <strong className="text-foreground">{email}</strong>. Reference ID:{' '}
               <code className="font-mono font-bold text-foreground">{refId}</code>
             </p>
+            {calendarUrl && (
+              <div className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/25 space-y-2">
+                <p className="text-xs font-semibold text-foreground">
+                  Requested kickoff slot: {selectedDate} at {selectedTime} SGT
+                </p>
+                <Button asChild size="sm" className="gap-1.5 font-semibold">
+                  <a href={calendarUrl} target="_blank" rel="noopener noreferrer">
+                    <Calendar className="w-3.5 h-3.5" />
+                    <span>Add Kickoff to Google Calendar</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </Button>
+              </div>
+            )}
             <p className="text-xs text-muted-foreground leading-relaxed">
               Next step: our engineering team responds within 2 working days with VPC or on-premises onboarding instructions.
             </p>
@@ -116,6 +162,7 @@ export default function CTA() {
                 setName('')
                 setCompany('')
                 setPrimaryDatabase('')
+                setCalendarUrl('')
               }}
             >
               Submit another request
@@ -199,6 +246,60 @@ export default function CTA() {
               </div>
             </div>
 
+            {/* Optional Kickoff Timeslot Picker */}
+            <div className="pt-2 border-t border-border/60 space-y-3">
+              <label className="flex items-center gap-2.5 text-xs font-semibold text-foreground cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={scheduleKickoff}
+                  onChange={(e) => setScheduleKickoff(e.target.checked)}
+                  className="rounded border-border text-purple-600 focus:ring-purple-600 h-4 w-4"
+                />
+                <Calendar className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
+                <span>Book a 30-min pilot kickoff timeslot (optional, SGT / UTC+8)</span>
+              </label>
+
+              {scheduleKickoff && (
+                <div className="space-y-3 pt-1">
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                    {businessDays.map((day) => (
+                      <button
+                        key={day.dateStr}
+                        type="button"
+                        onClick={() => setSelectedDate(day.dateStr)}
+                        className={`p-2 rounded-lg border text-center text-xs transition-colors cursor-pointer ${
+                          selectedDate === day.dateStr
+                            ? 'border-purple-600 bg-purple-500/15 text-foreground font-semibold ring-1 ring-purple-600'
+                            : 'border-border/70 bg-background/50 hover:bg-muted/60 text-muted-foreground'
+                        }`}
+                      >
+                        {day.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] font-mono text-muted-foreground flex items-center gap-1 mr-1">
+                      <Clock className="w-3 h-3" /> SGT:
+                    </span>
+                    {TIME_SLOTS.map((slot) => (
+                      <button
+                        key={slot.time}
+                        type="button"
+                        onClick={() => setSelectedTime(slot.time)}
+                        className={`px-3 py-1.5 rounded-lg border text-xs transition-colors cursor-pointer ${
+                          selectedTime === slot.time
+                            ? 'border-purple-600 bg-purple-600 text-white font-semibold'
+                            : 'border-border/70 bg-background/50 hover:bg-muted/60 text-foreground'
+                        }`}
+                      >
+                        {slot.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
             {submitError && (
               <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-foreground space-y-1">
                 <p className="font-semibold text-rose-700 dark:text-rose-400">
@@ -225,8 +326,12 @@ export default function CTA() {
                   {loading
                     ? 'Submitting...'
                     : deploymentType === 'onprem'
-                      ? 'Start 14-day pilot'
-                      : 'Inquire Managed Cloud'}
+                      ? scheduleKickoff
+                        ? 'Start 14-day pilot & reserve kickoff slot'
+                        : 'Start 14-day pilot'
+                      : scheduleKickoff
+                        ? 'Inquire Managed Cloud & reserve kickoff slot'
+                        : 'Inquire Managed Cloud'}
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </Button>
