@@ -18,10 +18,10 @@ export function Hero() {
   }
 
   return (
-    <section className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 border-b border-border/60 bg-background text-foreground overflow-hidden">
-      <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none" />
-      <div className="absolute -top-20 right-10 w-[460px] h-[460px] bg-gradient-to-br from-purple-500/30 via-fuchsia-400/20 to-indigo-500/25 dark:from-purple-500/35 dark:to-indigo-500/25 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 left-1/4 w-96 h-96 bg-gradient-to-tr from-emerald-400/20 via-indigo-400/20 to-purple-500/20 rounded-full blur-3xl pointer-events-none" />
+    <section className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 border-b border-border/60 bg-gradient-to-br from-purple-50/90 via-background to-indigo-50/80 dark:from-purple-950/30 dark:via-background dark:to-indigo-950/30 text-foreground overflow-hidden">
+      <div className="absolute inset-0 bg-grid-pattern opacity-15 pointer-events-none" />
+      <div className="absolute top-12 right-8 w-[440px] h-[440px] bg-gradient-to-br from-purple-500/45 via-fuchsia-400/35 to-indigo-500/40 dark:from-purple-500/40 dark:to-indigo-500/35 rounded-full blur-2xl pointer-events-none" />
+      <div className="absolute -bottom-16 right-1/4 w-80 h-80 bg-gradient-to-tr from-emerald-400/35 via-sky-400/30 to-purple-500/35 rounded-full blur-2xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -91,7 +91,7 @@ export function Hero() {
               </div>
 
               <div className="space-y-3">
-                <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 flex items-start gap-3">
+                <div className="p-3.5 rounded-xl bg-white/55 dark:bg-white/5 border border-white/70 dark:border-white/10 backdrop-blur-md flex items-start gap-3">
                   <FileCheck2 className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
                   <div>
                     <div className="text-xs font-bold text-foreground">1. Plain-English Table Definitions</div>
@@ -101,7 +101,7 @@ export function Hero() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 flex items-start gap-3">
+                <div className="p-3.5 rounded-xl bg-white/55 dark:bg-white/5 border border-white/70 dark:border-white/10 backdrop-blur-md flex items-start gap-3">
                   <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <div>
                     <div className="text-xs font-bold text-foreground">2. Automatic NRIC &amp; PII Masking</div>
@@ -111,7 +111,7 @@ export function Hero() {
                   </div>
                 </div>
 
-                <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 flex items-start gap-3">
+                <div className="p-3.5 rounded-xl bg-white/55 dark:bg-white/5 border border-white/70 dark:border-white/10 backdrop-blur-md flex items-start gap-3">
                   <ShieldCheck className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
                   <div>
                     <div className="text-xs font-bold text-foreground">3. Live PDPA &amp; MAS TRM Audit Records</div>
