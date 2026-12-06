@@ -66,9 +66,10 @@ export default function CaseStudies() {
   return (
     <section
       id="case-studies"
-      className="py-16 sm:py-24 bg-background border-b border-border/60 scroll-mt-20"
+      className="relative overflow-hidden py-16 sm:py-24 bg-gradient-to-br from-background via-purple-50/50 to-indigo-50/50 dark:via-purple-950/20 dark:to-indigo-950/20 border-b border-border/60 scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="absolute top-24 right-1/3 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <p className="text-xs font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
             Case Archetypes (Protected Under NDA)
@@ -85,7 +86,7 @@ export default function CaseStudies() {
           {CASE_ARCHETYPES.map((item) => (
             <div
               key={item.id}
-              className="bg-card text-card-foreground rounded-2xl border border-border p-6 flex flex-col justify-between shadow-2xs"
+              className="liquid-glass text-card-foreground rounded-2xl p-6 flex flex-col justify-between"
             >
               <div className="space-y-4">
                 <div className="space-y-1">

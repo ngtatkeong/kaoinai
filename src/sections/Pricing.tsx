@@ -197,8 +197,8 @@ export default function Pricing() {
             {STANDARD_TIERS.map((tier) => (
               <div
                 key={tier.name}
-                className={`rounded-2xl border p-6 flex flex-col justify-between bg-card text-card-foreground ${
-                  tier.highlighted ? 'border-purple-600 ring-1 ring-purple-600/30 shadow-md' : 'border-border'
+                className={`rounded-2xl p-6 flex flex-col justify-between liquid-glass text-card-foreground ${
+                  tier.highlighted ? 'ring-2 ring-purple-600/50' : ''
                 }`}
               >
                 <div className="space-y-4">
@@ -255,7 +255,7 @@ export default function Pricing() {
         </div>
 
         {/* Expandable Full Pricing Footnotes & Grant Note */}
-        <div className="rounded-2xl bg-muted/40 border border-border p-5 space-y-3 text-xs text-muted-foreground">
+        <div className="rounded-2xl liquid-glass p-5 space-y-3 text-xs text-muted-foreground">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span className="font-semibold text-foreground">
               Worked Annual Savings, SLA Commitments &amp; Grant Eligibility

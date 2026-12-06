@@ -40,9 +40,11 @@ export default function SecurityTrust() {
   return (
     <section
       id="security"
-      className="py-16 sm:py-24 bg-muted/30 border-b border-border/60 scroll-mt-20 text-foreground"
+      className="relative overflow-hidden py-16 sm:py-24 bg-gradient-to-br from-purple-50/60 via-muted/30 to-indigo-50/60 dark:from-purple-950/20 dark:via-muted/20 dark:to-indigo-950/20 border-b border-border/60 scroll-mt-20 text-foreground"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="absolute top-16 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-12 right-1/4 w-80 h-80 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <p className="text-xs font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
@@ -63,7 +65,7 @@ export default function SecurityTrust() {
             return (
               <Card
                 key={pillar.title}
-                className="p-6 border-border/70 bg-card text-card-foreground shadow-2xs flex flex-col justify-between"
+                className="p-6 liquid-glass text-card-foreground flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">

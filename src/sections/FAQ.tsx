@@ -69,12 +69,12 @@ export default function FAQ() {
   }
 
   return (
-    <section id="faq" className="py-16 sm:py-24 bg-background border-b border-border/60 scroll-mt-20">
+    <section id="faq" className="relative overflow-hidden py-16 sm:py-24 bg-gradient-to-b from-background via-purple-50/40 to-background dark:via-purple-950/15 border-b border-border/60 scroll-mt-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
       />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-700 dark:text-purple-400 text-xs font-semibold">
             <HelpCircle size={14} />
@@ -98,10 +98,8 @@ export default function FAQ() {
             return (
               <div
                 key={faq.question}
-                className={`rounded-2xl border transition-colors ${
-                  isOpen
-                    ? 'border-purple-500/40 bg-card shadow-2xs'
-                    : 'border-border bg-card hover:border-purple-400/50'
+                className={`rounded-2xl liquid-glass transition-colors ${
+                  isOpen ? 'ring-1 ring-purple-500/40' : ''
                 }`}
               >
                 <button
