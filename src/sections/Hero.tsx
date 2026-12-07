@@ -1,4 +1,4 @@
-import { ArrowRight, PlayCircle, Database, ShieldCheck, Lock, FileCheck2 } from 'lucide-react'
+import { ArrowRight, PlayCircle, AlertTriangle, CheckCircle2, Lock, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { trackEvent } from '@/lib/analytics'
 
@@ -25,18 +25,18 @@ export function Hero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Plain-English Option A Hero */}
+          {/* Left Column: Clear Benefit H1 + Plain-English What It Does (Zero Acronyms) */}
           <div className="lg:col-span-6 space-y-6">
             <p className="text-xs font-mono font-semibold tracking-wider uppercase text-purple-700 dark:text-purple-400">
-              For IT, Data &amp; Security Teams in Singapore &amp; ASEAN
+              For IT, Data &amp; Operations Teams
             </p>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15]">
-              Document, mask, and audit your databases — inside your network.
+              Stop arguing over conflicting numbers from the same database.
             </h1>
 
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              Know what every table means, hide customer NRICs automatically, and keep PDPA &amp; MAS TRM audit records ready without raw data leaving your servers.
+              KaoinAI is an automated data catalog that documents every table in plain English, hides sensitive customer details, and keeps audit records ready inside your own network.
             </p>
 
             {/* Primary & Secondary CTAs with explicit next-step expectations */}
@@ -51,7 +51,7 @@ export function Hero() {
                   <ArrowRight className="w-4 h-4" />
                 </Button>
                 <p className="text-xs text-muted-foreground leading-snug">
-                  Self-hosted in your VPC or on-premises. Setup instructions sent within 2 working days.
+                  Runs inside your own network. Setup instructions sent within 2 working days.
                 </p>
               </div>
 
@@ -66,66 +66,70 @@ export function Hero() {
                   <span>See the product tour</span>
                 </Button>
                 <p className="text-xs text-muted-foreground leading-snug">
-                  The actual dashboards — lineage, DPIA/RoPA, catalog and masking. No sign-up.
+                  Explore the live dashboards yourself — no sign-up required.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Clean, Scannable Liquid Glass Card */}
+          {/* Right Column: Recognizable Problem -> Solution Glass Card */}
           <div className="lg:col-span-6">
             <div className="liquid-glass rounded-3xl text-card-foreground p-6 sm:p-8 space-y-5">
-              <div className="flex items-center justify-between border-b border-border/60 pb-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 flex items-center justify-center">
-                    <Database className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-foreground">Your Database Estate</div>
-                    <div className="text-xs text-muted-foreground">PostgreSQL • Snowflake • MySQL • BigQuery</div>
-                  </div>
+              <div className="border-b border-border/60 pb-4 space-y-1">
+                <div className="text-xs font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
+                  A Problem Most Companies Recognise
                 </div>
-                <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
-                  Read-only
-                </span>
+                <div className="text-base font-bold text-foreground">
+                  Same database. Two different answers.
+                </div>
               </div>
 
               <div className="space-y-3">
-                <div className="p-3.5 rounded-xl bg-white/55 dark:bg-white/5 border border-white/70 dark:border-white/10 backdrop-blur-md flex items-start gap-3">
-                  <FileCheck2 className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/25 backdrop-blur-md flex items-start gap-3">
+                  <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold text-foreground">1. Plain-English Table Definitions</div>
+                    <div className="text-xs font-bold text-foreground">Without KaoinAI</div>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      Every column documented automatically so Marketing and Finance use the same numbers.
+                      Marketing calculates churn at 4%, while Finance says it is 19% — because nobody documented what the raw columns mean.
                     </p>
                   </div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-white/55 dark:bg-white/5 border border-white/70 dark:border-white/10 backdrop-blur-md flex items-start gap-3">
-                  <Lock className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold text-foreground">2. Automatic NRIC &amp; PII Masking</div>
+                    <div className="text-xs font-bold text-foreground">1. One Agreed Definition</div>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      Sensitive columns flagged and masked (e.g. <code className="font-mono">S*****123A</code>) before anyone or any AI sees them.
+                      KaoinAI reads your database structure and keeps plain-English table definitions up to date so every team reports the same number.
                     </p>
                   </div>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-white/55 dark:bg-white/5 border border-white/70 dark:border-white/10 backdrop-blur-md flex items-start gap-3">
-                  <ShieldCheck className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
+                  <Lock className="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold text-foreground">3. Live PDPA &amp; MAS TRM Audit Records</div>
+                    <div className="text-xs font-bold text-foreground">2. Sensitive Details Hidden Automatically</div>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      DPIAs and data inventories stay bound to physical tables and update when schemas change.
+                      Customer IDs, phone numbers, and payment fields are flagged and masked before reports or AI tools see them.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-white/55 dark:bg-white/5 border border-white/70 dark:border-white/10 backdrop-blur-md flex items-start gap-3">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-xs font-bold text-foreground">3. Audit Records Always Current</div>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Compliance inventories stay tied to real tables and alert you when developers change a column.
                     </p>
                   </div>
                 </div>
               </div>
 
               <div className="pt-3 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground">
-                <span>Runs inside your VPC or on-premises</span>
+                <span>Runs inside your own servers</span>
                 <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
-                  0 bytes raw data exported
+                  0 bytes customer data exported
                 </span>
               </div>
             </div>
