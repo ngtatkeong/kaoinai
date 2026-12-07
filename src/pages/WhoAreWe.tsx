@@ -43,18 +43,17 @@ export default function WhoAreWe() {
       <div className="border-b border-purple-100 pb-12 mb-12">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-900 text-xs font-semibold mb-4 shadow-2xs">
           <BadgeCheck size={14} className="text-purple-600" />
-          <span>Executive Leadership &amp; Board of Governance</span>
+          <span>Founder &amp; Advisory Board</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight mb-4 leading-tight">
-          Who We Are: The Minds Behind <span className="bg-gradient-to-r from-purple-700 via-indigo-600 to-purple-800 bg-clip-text text-transparent">Living Data Governance</span>
+          Who We Are: <span className="bg-gradient-to-r from-purple-700 via-indigo-600 to-purple-800 bg-clip-text text-transparent">Founder &amp; Advisory Board</span>
         </h1>
         <p className="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
-          KaoinAI brings together proven enterprise veterans bridging decades of 
-          <strong> Tier-1 Enterprise MDM</strong> (Oracle), 
-          <strong> Multi-National Infrastructure &amp; Fiscal Governance</strong> (Gamuda Berhad / Middle East &amp; Vietnam), 
-          <strong> Large-Scale Systems Integration</strong> (Lead Technologies Group China), 
-          <strong> Regulated Digital Bank Data Governance</strong> (GXS Bank / NUS Computer Science), and 
-          <strong> Cognitive Human Capital</strong> (BioSensory Asia / NUS Ph.D.).
+          <strong>KaoinAI Pte. Ltd.</strong> is founded by Ng Tat Keong (ex-GXS Bank / NUS Computer Science) and guided by an Advisory Board of enterprise veterans who advise the startup on scaling across ASEAN&mdash;bridging{' '}
+          <strong>Enterprise MDM</strong> (Oracle),{' '}
+          <strong>Corporate Finance &amp; Regional Growth</strong> (Gamuda Berhad / Middle East &amp; Vietnam),{' '}
+          <strong>Systems Integration &amp; Commercialization</strong> (Lead Technologies Group), and{' '}
+          <strong>People &amp; Organizational Science</strong> (BioSensory Asia / NUS Ph.D.).
         </p>
 
         {/* Credibility Grid */}
@@ -81,13 +80,13 @@ export default function WhoAreWe() {
       {/* Category Filter */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-4 border-b border-slate-100">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-2">Filter Roles:</span>
+          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-2">Filter:</span>
           {[
-            { id: 'all', label: 'Entire Leadership' },
-            { id: 'executive', label: 'Executive & Strategy' },
+            { id: 'all', label: 'Founder & Advisory Board' },
             { id: 'founder', label: 'Founder & CTO' },
-            { id: 'operations', label: 'COO & Engineering' },
-            { id: 'people', label: 'People & Culture' },
+            { id: 'executive', label: 'Strategy, Finance & Commercial' },
+            { id: 'operations', label: 'MDM & Engineering Advisory' },
+            { id: 'people', label: 'People & Talent Advisory' },
           ].map(tab => (
             <button
               key={tab.id}
@@ -103,7 +102,7 @@ export default function WhoAreWe() {
           ))}
         </div>
         <div className="text-xs text-slate-500 font-medium">
-          Showing {filteredTeam.length} Key Executives
+          Showing {filteredTeam.length} Founder &amp; Advisors
         </div>
       </div>
 
@@ -210,19 +209,21 @@ export default function WhoAreWe() {
                       <div className="relative z-10">
                         <div className="flex items-center gap-2 text-xs font-bold text-purple-900 uppercase tracking-wider mb-1.5">
                           <Sparkles size={14} className="text-purple-600" />
-                          Official Role &amp; Executive Mandate (Cool JD)
+                          {member.category === 'founder'
+                            ? 'Founder Role & Product Mandate'
+                            : 'Advisory Board Focus for KaoinAI Pte. Ltd.'}
                         </div>
                         <h3 className="text-lg font-bold text-slate-950 mb-3">
                           {member.jd.tagline}
                         </h3>
                         <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                          <strong>Strategic Mission:</strong> {member.jd.mission}
+                          <strong>Mission:</strong> {member.jd.mission}
                         </p>
 
-                        {/* Executive Mandates */}
+                        {/* Focus Areas */}
                         <div className="mb-4">
                           <div className="text-xs font-semibold text-purple-950 uppercase tracking-wide mb-2">
-                            Key Strategic Mandates:
+                            {member.category === 'founder' ? 'Key Founding Mandates:' : 'Key Advisory Focus Areas:'}
                           </div>
                           <div className="grid sm:grid-cols-2 gap-2">
                             {member.jd.mandate.map((mItem, idx) => (
@@ -240,14 +241,24 @@ export default function WhoAreWe() {
                             onClick={() => setExpandedMemberId(isExpanded ? null : member.id)}
                             className="text-xs font-bold text-purple-700 hover:text-purple-900 inline-flex items-center gap-1 transition-colors"
                           >
-                            <span>{isExpanded ? 'Collapse Full Leadership Profile' : 'View Full Responsibilities & Focus Areas'}</span>
+                            <span>
+                              {isExpanded
+                                ? 'Collapse Profile Details'
+                                : member.category === 'founder'
+                                  ? 'View Full Responsibilities & Focus Areas'
+                                  : 'View How They Advise KaoinAI Pte. Ltd.'}
+                            </span>
                             <ChevronRight size={14} className={`transform transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
                           </button>
 
                           {isExpanded && (
                             <div className="mt-4 pt-4 border-t border-purple-200/60 space-y-4 text-xs leading-relaxed text-slate-700 animate-in fade-in duration-200">
                               <div>
-                                <h4 className="font-bold text-slate-900 mb-2">Core Daily Responsibilities:</h4>
+                                <h4 className="font-bold text-slate-900 mb-2">
+                                  {member.category === 'founder'
+                                    ? 'Core Responsibilities:'
+                                    : 'How They Advise KaoinAI Pte. Ltd.:'}
+                                </h4>
                                 <ul className="space-y-1.5 list-disc list-inside text-slate-600">
                                   {member.jd.responsibilities.map((resp, i) => (
                                     <li key={i}>{resp}</li>
@@ -331,18 +342,20 @@ export default function WhoAreWe() {
         <div className="relative z-10 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-900/60 border border-purple-500/40 text-purple-200 text-xs font-semibold mb-4">
             <Award size={14} className="text-purple-400" />
-            <span>The KaoinAI Advantage</span>
+            <span>The KaoinAI Pte. Ltd. Advantage</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-black tracking-tight mb-4">
-            Why Our Multi-Disciplinary Leadership Solves Enterprise AI Data Governance
+            Why Our Founder &amp; Advisory Board Guide KaoinAI Pte. Ltd. Forward
           </h2>
           <p className="text-sm sm:text-base text-purple-200/80 leading-relaxed mb-8">
-            Data governance fails when treated purely as an IT infrastructure project or an isolated legal compliance exercise. 
-            By marrying <strong>Oracle-grade Master Data Management rigor (Tony Boyle)</strong> with 
-            <strong> cross-border systems integration agility (Yip Foo Kiong)</strong>, 
-            <strong> multi-billion-dollar infrastructure &amp; fiscal governance (Dennis Ng)</strong>, 
-            <strong> mathematical zero-egress database internals (Ng Tat Keong)</strong>, and 
-            <strong> cognitive organizational science (Dr. Lena Goh)</strong>, KaoinAI delivers the only living knowledgebase that engineering, legal, and executive boards universally trust.
+            Building a deep-tech startup for growing ASEAN businesses requires both hands-on engineering and seasoned commercial judgment. 
+            Founder <strong>Ng Tat Keong</strong> leads product architecture and zero-egress database internals, advised by 
+            <strong> Tony Boyle</strong> (Oracle MDM &amp; product clarity), 
+            <strong> Yip Foo Kiong</strong> (systems integration &amp; go-to-market), 
+            <strong> Dennis Ng</strong> (corporate finance &amp; ASEAN expansion), 
+            <strong> Eric Qian</strong> (commercial partnerships), 
+            <strong> Jonathan Jin</strong> (data infrastructure), and 
+            <strong> Dr. Lena Goh</strong> (people &amp; startup culture).
           </p>
 
           <div className="grid sm:grid-cols-2 gap-4 mb-8">
@@ -365,7 +378,7 @@ export default function WhoAreWe() {
               to="/contact"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-purple-950 font-bold text-sm hover:bg-purple-100 transition-colors shadow-md"
             >
-              Consult with Our Leadership Team
+              Book a Walkthrough with KaoinAI
               <ChevronRight size={16} />
             </Link>
             <Link
