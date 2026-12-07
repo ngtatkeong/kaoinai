@@ -358,20 +358,20 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                   <span>Singapore / Malaysia Time (SGT, UTC+8)</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Video size={14} className="text-[#5b2d6e] shrink-0" />
+                  <Video size={14} className="text-purple-700 dark:text-purple-400 shrink-0" />
                   <span>Google Meet / Calendar 1-Click Sync</span>
                 </div>
               </div>
 
-              <p className="text-xs text-gray-600 mt-4 leading-relaxed bg-purple-50/50 p-3 rounded-xl border border-purple-100/60">
-                "Direct calendar architecture reviews with Tat Keong Ng — zero sales fluff. We'll examine your data sources, assess zero-ingestion architecture, and map out your pilot timeline."
+              <p className="text-xs text-muted-foreground mt-4 leading-relaxed bg-purple-50/50 dark:bg-purple-950/40 p-3 rounded-xl border border-purple-100/60 dark:border-purple-800/60">
+                &ldquo;Direct calendar architecture reviews with Tat Keong Ng &mdash; zero sales fluff. We&apos;ll examine your data sources, assess zero-ingestion architecture, and map out your pilot timeline.&rdquo;
               </p>
 
               <div className="mt-4 pt-3 flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => setActiveTab('calendar')}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5b2d6e] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 dark:text-purple-400 hover:underline cursor-pointer"
                 >
                   <CalendarCheck size={14} />
                   <span>Book Free Session</span>
@@ -380,7 +380,7 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                   href="https://calendar.google.com/calendar/u/0/r?add=tk.ng@kaoinai.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] text-gray-500 hover:text-gray-900 transition-colors"
+                  className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <span>Check Calendar Schedule</span>
                   <ExternalLink size={11} />
@@ -676,21 +676,21 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                 ) : (
                   <form onSubmit={handleBookingSubmit} className="space-y-6">
                     <div>
-                      <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-purple-50 text-[#5b2d6e] text-xs font-bold mb-2">
+                      <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-purple-50 dark:bg-purple-950/60 text-purple-800 dark:text-purple-200 border border-purple-100 dark:border-purple-800/60 text-xs font-bold mb-2">
                         <Sparkles size={13} />
                         <span>Direct Architecture Host: Tat Keong Ng, Principal Solutions Architect &bull; tk.ng@kaoinai.com</span>
                       </div>
-                      <h2 className="text-2xl font-bold text-gray-900">Schedule 1-on-1 Discovery</h2>
-                      <div className="mt-3 p-3.5 rounded-xl bg-purple-50/70 border border-purple-100 text-xs text-gray-700 space-y-1.5">
-                        <div className="flex items-center gap-2 font-semibold text-[#5b2d6e]">
+                      <h2 className="text-2xl font-bold text-foreground">Schedule 1-on-1 Discovery</h2>
+                      <div className="mt-3 p-3.5 rounded-xl bg-purple-50/70 dark:bg-purple-950/40 border border-purple-100 dark:border-purple-800/60 text-xs text-muted-foreground space-y-1.5">
+                        <div className="flex items-center gap-2 font-semibold text-purple-800 dark:text-purple-300">
                           <CalendarCheck size={14} />
                           <span>Priority Consultation Request</span>
                         </div>
-                        <p className="leading-relaxed text-gray-600">
+                        <p className="leading-relaxed text-muted-foreground">
                           Submit your preferred window below. Tat Keong Ng will review your request and email you the formal calendar invitation with the direct Google Meet video conference link.
                         </p>
-                        <div className="flex items-center gap-2 text-[11px] font-medium text-purple-900/80 pt-0.5">
-                          <Clock size={12} className="text-[#5b2d6e]" />
+                        <div className="flex items-center gap-2 text-[11px] font-medium text-purple-900/80 dark:text-purple-300/90 pt-0.5">
+                          <Clock size={12} className="text-purple-700 dark:text-purple-400" />
                           <span>All times shown in Singapore Time (SGT, UTC+8).</span>
                         </div>
                       </div>
