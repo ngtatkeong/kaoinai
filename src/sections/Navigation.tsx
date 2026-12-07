@@ -5,6 +5,7 @@ import { trackEvent } from '@/lib/analytics'
 import { getWhatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '@/lib/whatsapp'
 import ThemeToggle from '@/components/ThemeToggle'
 import CalendarBookingModal from '@/components/CalendarBookingModal'
+import KaoinAILogo from '@/components/KaoinAILogo'
 
 const NAV_LINKS = [
   { label: 'Tour', href: '#product-tour', isRoute: false },
@@ -109,25 +110,7 @@ export default function Navigation() {
             className="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded-lg shrink-0"
             aria-label="KaoinAI Home"
           >
-            <svg
-              className="w-8 h-8 shrink-0"
-              viewBox="0 0 36 36"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <defs>
-                <linearGradient id="kaoinaiNavLogo" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#6d28d9" />
-                  <stop offset="100%" stopColor="#4f46e5" />
-                </linearGradient>
-              </defs>
-              <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#kaoinaiNavLogo)" />
-              <path d="M12 10V26M12 18L22 10M16 15L23 26" stroke="#ffffff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            <span className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-950 dark:text-white">
-              Kaoin<span className="text-purple-700 dark:text-purple-400">AI</span>
-            </span>
+            <KaoinAILogo />
           </Link>
 
           {/* Direct Flat Desktop Links */}

@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { Mail, MapPin, Shield, CheckCircle2, UserCheck, Activity } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 import { getWhatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '@/lib/whatsapp'
+import KaoinAILogo from '@/components/KaoinAILogo'
 
 const footerLinks = {
   Platform: [
@@ -39,26 +40,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-10 mb-12">
           <div className="lg:col-span-2 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <svg
-                className="w-8 h-8 shrink-0"
-                viewBox="0 0 36 36"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="kaoinaiFooterLogo" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#6d28d9" />
-                    <stop offset="100%" stopColor="#4f46e5" />
-                  </linearGradient>
-                </defs>
-                <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#kaoinaiFooterLogo)" />
-                <path d="M12 10V26M12 18L22 10M16 15L23 26" stroke="#ffffff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span className="text-xl font-extrabold tracking-tight text-foreground">
-                Kaoin<span className="text-purple-700 dark:text-purple-400">AI</span>
-              </span>
+            <Link to="/" className="inline-flex items-center gap-2.5" aria-label="KaoinAI Home">
+              <KaoinAILogo />
             </Link>
             <p className="text-xs sm:text-sm leading-relaxed max-w-sm text-muted-foreground">
               Autonomous AI Data Governance, Table-Bound DPIA &amp; RoPA, and Living DB Knowledgebase for enterprise databases under Singapore MAS TRM and PDPA obligations.
