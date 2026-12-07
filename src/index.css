@@ -129,16 +129,18 @@
   .liquid-glass::before {
     content: '';
     position: absolute;
-    inset: -1px;
+    inset: -1.5px;
     border-radius: inherit;
-    padding: 1.5px;
-    z-index: 2;
+    padding: 2px;
+    z-index: 3;
     background: linear-gradient(
       45deg,
       rgba(255, 255, 255, 1) 0%,
-      rgba(196, 181, 253, 0.8) 14%,
-      rgba(255, 255, 255, 0.14) 50%,
-      rgba(196, 181, 253, 0.8) 86%,
+      rgba(56, 189, 248, 0.85) 12%,
+      rgba(192, 132, 252, 0.85) 26%,
+      rgba(255, 255, 255, 0.2) 50%,
+      rgba(129, 140, 248, 0.85) 74%,
+      rgba(56, 189, 248, 0.85) 88%,
       rgba(255, 255, 255, 1) 100%
     );
     -webkit-mask:
@@ -157,18 +159,19 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    z-index: 1;
+    z-index: 3;
     background-image:
-      radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.52) 0%, rgba(196, 181, 253, 0.14) 14%, transparent 32%),
-      radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.52) 0%, rgba(165, 180, 252, 0.14) 14%, transparent 32%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='72' viewBox='0 0 96 72'%3E%3Cdefs%3E%3ClinearGradient id='s1' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.15'/%3E%3Cstop offset='35%25' stop-color='%23ffffff' stop-opacity='0.95'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cpolygon points='94,2 56,32 57,33 95,3' fill='url(%23s1)'/%3E%3Cpolygon points='84,1 44,28 44.8,28.8 84.8,1.8' fill='url(%23s1)'/%3E%3Cpolygon points='95,12 64,36 64.8,36.8 95.8,12.8' fill='url(%23s1)'/%3E%3Cpolygon points='95,22 72,42 72.8,42.8 95.8,22.8' fill='url(%23s1)'/%3E%3C/g%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='72' viewBox='0 0 96 72'%3E%3Cdefs%3E%3ClinearGradient id='b1' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.15'/%3E%3Cstop offset='35%25' stop-color='%23ffffff' stop-opacity='0.95'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cpolygon points='2,70 40,40 39,39 1,69' fill='url(%23b1)'/%3E%3Cpolygon points='12,71 52,44 51.2,43.2 11.2,70.2' fill='url(%23b1)'/%3E%3Cpolygon points='1,60 32,36 31.2,35.2 0.2,59.2' fill='url(%23b1)'/%3E%3Cpolygon points='1,50 24,30 23.2,29.2 0.2,49.2' fill='url(%23b1)'/%3E%3C/g%3E%3C/svg%3E");
+      radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.78) 0%, rgba(165, 180, 252, 0.34) 18%, rgba(56, 189, 248, 0.14) 30%, transparent 46%),
+      radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.78) 0%, rgba(196, 181, 253, 0.34) 18%, rgba(56, 189, 248, 0.14) 30%, transparent 46%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='110' viewBox='0 0 150 110'%3E%3Cdefs%3E%3ClinearGradient id='s1' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.25'/%3E%3Cstop offset='32%25' stop-color='%23ffffff' stop-opacity='1'/%3E%3Cstop offset='68%25' stop-color='%2338bdf8' stop-opacity='0.65'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='s2' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e879f9' stop-opacity='0.2'/%3E%3Cstop offset='40%25' stop-color='%23ffffff' stop-opacity='0.95'/%3E%3Cstop offset='100%25' stop-color='%23818cf8' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cpolygon points='148,3 88,52 89.6,54 149.6,5' fill='url(%23s1)'/%3E%3Cpolygon points='148,5.2 88,54.2 88.8,55.2 148.8,6.2' fill='%234c1d95' fill-opacity='0.28'/%3E%3Cpolygon points='136,1 70,48 71.2,49.5 137.2,2.5' fill='url(%23s2)'/%3E%3Cpolygon points='149,16 102,56 103.4,57.4 150.4,17.4' fill='url(%23s1)'/%3E%3Cpolygon points='149,30 112,66 113.2,67.2 150.2,31.2' fill='url(%23s2)'/%3E%3Cpolygon points='118,1 80,28 81,29 119,2' fill='url(%23s1)'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='110' viewBox='0 0 150 110'%3E%3Cdefs%3E%3ClinearGradient id='b1' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.25'/%3E%3Cstop offset='32%25' stop-color='%23ffffff' stop-opacity='1'/%3E%3Cstop offset='68%25' stop-color='%2338bdf8' stop-opacity='0.65'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b2' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23e879f9' stop-opacity='0.2'/%3E%3Cstop offset='40%25' stop-color='%23ffffff' stop-opacity='0.95'/%3E%3Cstop offset='100%25' stop-color='%23818cf8' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cpolygon points='2,107 62,58 60.4,56 0.4,105' fill='url(%23b1)'/%3E%3Cpolygon points='2,104.8 62,55.8 61.2,54.8 1.2,103.8' fill='%234c1d95' fill-opacity='0.28'/%3E%3Cpolygon points='14,109 80,62 78.8,60.5 12.8,107.5' fill='url(%23b2)'/%3E%3Cpolygon points='1,94 48,54 46.6,52.6 -0.4,92.6' fill='url(%23b1)'/%3E%3Cpolygon points='1,80 38,44 36.8,42.8 -0.2,78.8' fill='url(%23b2)'/%3E%3Cpolygon points='32,109 70,82 69,81 31,108' fill='url(%23b1)'/%3E%3C/g%3E%3C/svg%3E");
     background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
     background-position: 0 0, 0 0, right top, left bottom;
-    background-size: 100% 100%, 100% 100%, 96px 72px, 96px 72px;
+    background-size: 100% 100%, 100% 100%, 150px 110px, 150px 110px;
     box-shadow:
-      inset 3px 0 6px -3px rgba(255, 255, 255, 0.9),
-      inset -3px 0 6px -3px rgba(255, 255, 255, 0.9);
+      inset 4px 0 8px -3px rgba(255, 255, 255, 0.95),
+      inset -4px 0 8px -3px rgba(255, 255, 255, 0.95),
+      inset 0 2px 4px 0 rgba(255, 255, 255, 0.85);
     pointer-events: none;
   }
   .dark .liquid-glass {
@@ -189,13 +192,13 @@
   }
   .dark .liquid-glass::after {
     background-image:
-      radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(167, 139, 250, 0.08) 14%, transparent 32%),
-      radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.14) 0%, rgba(129, 140, 248, 0.08) 14%, transparent 32%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='72' viewBox='0 0 96 72'%3E%3Cdefs%3E%3ClinearGradient id='ds1' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.1'/%3E%3Cstop offset='35%25' stop-color='%23ffffff' stop-opacity='0.38'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cpolygon points='94,2 56,32 57,33 95,3' fill='url(%23ds1)'/%3E%3Cpolygon points='84,1 44,28 44.8,28.8 84.8,1.8' fill='url(%23ds1)'/%3E%3Cpolygon points='95,12 64,36 64.8,36.8 95.8,12.8' fill='url(%23ds1)'/%3E%3Cpolygon points='95,22 72,42 72.8,42.8 95.8,22.8' fill='url(%23ds1)'/%3E%3C/g%3E%3C/svg%3E"),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='72' viewBox='0 0 96 72'%3E%3Cdefs%3E%3ClinearGradient id='db1' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.1'/%3E%3Cstop offset='35%25' stop-color='%23ffffff' stop-opacity='0.38'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cpolygon points='2,70 40,40 39,39 1,69' fill='url(%23db1)'/%3E%3Cpolygon points='12,71 52,44 51.2,43.2 11.2,70.2' fill='url(%23db1)'/%3E%3Cpolygon points='1,60 32,36 31.2,35.2 0.2,59.2' fill='url(%23db1)'/%3E%3Cpolygon points='1,50 24,30 23.2,29.2 0.2,49.2' fill='url(%23db1)'/%3E%3C/g%3E%3C/svg%3E");
+      radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.34) 0%, rgba(167, 139, 250, 0.2) 18%, rgba(56, 189, 248, 0.1) 30%, transparent 46%),
+      radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.34) 0%, rgba(129, 140, 248, 0.2) 18%, rgba(56, 189, 248, 0.1) 30%, transparent 46%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='110' viewBox='0 0 150 110'%3E%3Cdefs%3E%3ClinearGradient id='ds1' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.2'/%3E%3Cstop offset='32%25' stop-color='%23ffffff' stop-opacity='0.82'/%3E%3Cstop offset='68%25' stop-color='%2338bdf8' stop-opacity='0.52'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='ds2' x1='1' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23e879f9' stop-opacity='0.15'/%3E%3Cstop offset='40%25' stop-color='%23ffffff' stop-opacity='0.68'/%3E%3Cstop offset='100%25' stop-color='%23c4b5fd' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cpolygon points='148,3 88,52 89.6,54 149.6,5' fill='url(%23ds1)'/%3E%3Cpolygon points='136,1 70,48 71.2,49.5 137.2,2.5' fill='url(%23ds2)'/%3E%3Cpolygon points='149,16 102,56 103.4,57.4 150.4,17.4' fill='url(%23ds1)'/%3E%3Cpolygon points='149,30 112,66 113.2,67.2 150.2,31.2' fill='url(%23ds2)'/%3E%3Cpolygon points='118,1 80,28 81,29 119,2' fill='url(%23ds1)'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='110' viewBox='0 0 150 110'%3E%3Cdefs%3E%3ClinearGradient id='db1' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.2'/%3E%3Cstop offset='32%25' stop-color='%23ffffff' stop-opacity='0.82'/%3E%3Cstop offset='68%25' stop-color='%2338bdf8' stop-opacity='0.52'/%3E%3Cstop offset='100%25' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='db2' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23e879f9' stop-opacity='0.15'/%3E%3Cstop offset='40%25' stop-color='%23ffffff' stop-opacity='0.68'/%3E%3Cstop offset='100%25' stop-color='%23c4b5fd' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%3E%3Cpolygon points='2,107 62,58 60.4,56 0.4,105' fill='url(%23db1)'/%3E%3Cpolygon points='14,109 80,62 78.8,60.5 12.8,107.5' fill='url(%23db2)'/%3E%3Cpolygon points='1,94 48,54 46.6,52.6 -0.4,92.6' fill='url(%23db1)'/%3E%3Cpolygon points='1,80 38,44 36.8,42.8 -0.2,78.8' fill='url(%23db2)'/%3E%3Cpolygon points='32,109 70,82 69,81 31,108' fill='url(%23db1)'/%3E%3C/g%3E%3C/svg%3E");
     box-shadow:
-      inset 3px 0 6px -3px rgba(255, 255, 255, 0.32),
-      inset -3px 0 6px -3px rgba(255, 255, 255, 0.32);
+      inset 4px 0 8px -3px rgba(255, 255, 255, 0.45),
+      inset -4px 0 8px -3px rgba(255, 255, 255, 0.45);
   }
   .liquid-glass-bar {
     background: rgba(255, 255, 255, 0.58);
