@@ -43,7 +43,7 @@ export default function ProductShowcase() {
       id: 'sql' as ShowcaseTab,
       label: 'Plain-English Dictionary',
       badge: 'Team Knowledgebase',
-      description: 'Search 2,000–3,000+ tables in plain English without interrupting your IT team.',
+      description: 'Search 2,000+ tables in plain English without interrupting your IT team.',
       icon: Terminal,
     },
     {
@@ -100,24 +100,24 @@ export default function ProductShowcase() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`text-left p-4 sm:p-5 rounded-2xl border transition-all ${
+                className={`text-left p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-purple-600 text-white border-purple-600 shadow-xl shadow-purple-200 ring-2 ring-purple-300'
-                    : 'liquid-glass text-slate-900 hover:border-purple-300'
+                    ? 'bg-purple-900 dark:bg-purple-700 text-white border-purple-700 dark:border-purple-500 shadow-xl shadow-purple-900/20 ring-2 ring-purple-400'
+                    : 'liquid-glass text-slate-900 dark:text-slate-100 hover:border-purple-400'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${isActive ? 'bg-white/20 text-white' : 'bg-purple-50 text-purple-700'}`}>
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${isActive ? 'bg-white/20 text-white' : 'bg-purple-100 text-purple-800'}`}>
                     <Icon size={18} />
                   </div>
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider ${isActive ? 'bg-purple-500 text-white' : 'bg-slate-100 text-slate-600'}`}>
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap ${isActive ? 'bg-purple-700 dark:bg-purple-900 text-white' : 'bg-slate-100 text-slate-700'}`}>
                     {tab.badge}
                   </span>
                 </div>
-                <div className="font-bold text-sm sm:text-base mb-1">
+                <div className={`font-bold text-sm sm:text-base mb-1 ${isActive ? 'text-white' : 'text-slate-900'}`}>
                   {tab.label}
                 </div>
-                <p className={`text-xs line-clamp-2 ${isActive ? 'text-purple-200' : 'text-slate-500'}`}>
+                <p className={`text-xs leading-relaxed ${isActive ? 'text-purple-100' : 'text-slate-600'}`}>
                   {tab.description}
                 </p>
               </button>
@@ -237,7 +237,7 @@ export default function ProductShowcase() {
                 </div>
 
                 <div className="bg-white/5 p-4 rounded-xl border border-white/10 text-xs font-mono text-slate-300 flex items-center justify-between">
-                  <span>Impact Analysis: If <code className="text-purple-300">invoices.amount_cents</code> changes type, 3 downstream models and 2 BI boards flag warning in down to &lt; 200ms*.</span>
+                  <span>Impact Analysis: If <code className="text-purple-300">invoices.amount_cents</code> changes type, 3 downstream models and 2 BI boards flag warnings in under 200ms*.</span>
                   <span className="text-emerald-400 font-bold">Safe for Production</span>
                 </div>
               </div>

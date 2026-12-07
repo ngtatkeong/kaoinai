@@ -16,7 +16,7 @@ const footerLinks = {
     { label: 'PDPA Privacy Policy', href: '/privacy' },
   ],
   Company: [
-    { label: 'Who We Are', href: '/who-are-we' },
+    { label: 'Who We Are', href: '/who-we-are' },
     { label: 'Case Archetypes', href: '/#case-studies' },
     { label: 'Pricing & Cohort', href: '/#pricing' },
     { label: 'Contact Advisory', href: '/contact' },
@@ -35,20 +35,30 @@ export default function Footer() {
   const whatsappUrl = getWhatsAppUrl(defaultMessage)
 
   return (
-    <footer className="bg-card text-card-foreground border-t border-border/80 py-16 transition-colors">
+    <footer className="bg-card text-card-foreground border-t border-border/80 pt-16 pb-20 sm:pb-16 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-10 mb-12">
           <div className="lg:col-span-2 space-y-4">
-            <Link to="/" className="flex items-center gap-2">
-              <img
-                loading="lazy"
-                decoding="async"
-                src="/logo.png"
-                alt="KaoinAI Enterprise Data Infrastructure"
-                width="160"
-                height="36"
-                className="h-9 w-auto dark:brightness-110"
-              />
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <svg
+                className="w-8 h-8 shrink-0"
+                viewBox="0 0 36 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="kaoinaiFooterLogo" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#6d28d9" />
+                    <stop offset="100%" stopColor="#4f46e5" />
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#kaoinaiFooterLogo)" />
+                <path d="M12 10V26M12 18L22 10M16 15L23 26" stroke="#ffffff" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span className="text-xl font-extrabold tracking-tight text-foreground">
+                Kaoin<span className="text-purple-700 dark:text-purple-400">AI</span>
+              </span>
             </Link>
             <p className="text-xs sm:text-sm leading-relaxed max-w-sm text-muted-foreground">
               Autonomous AI Data Governance, Table-Bound DPIA &amp; RoPA, and Living DB Knowledgebase for enterprise databases under Singapore MAS TRM and PDPA obligations.
@@ -92,19 +102,19 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-3 text-xs text-muted-foreground">
                 <MapPin className="w-4 h-4 text-purple-500 shrink-0" />
-                <span>Singapore • Kuala Lumpur • Global Enterprise Deployments</span>
+                <span>Singapore (Corporate HQ) • Kuala Lumpur (Engineering &amp; Operations)</span>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 pt-2 text-xs text-muted-foreground">
-              <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                <CheckCircle2 className="w-3.5 h-3.5" /> SOC 2 Aligned
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs text-muted-foreground">
+              <span className="flex items-center gap-1 whitespace-nowrap text-amber-600 dark:text-amber-400">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" /> SOC 2 Type II Audit in Progress
               </span>
-              <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                <Shield className="w-3.5 h-3.5" /> MAS TRM Sec 11/12
+              <span className="flex items-center gap-1 whitespace-nowrap text-emerald-600 dark:text-emerald-400">
+                <Shield className="w-3.5 h-3.5 shrink-0" /> MAS TRM &amp; PDPA Ready
               </span>
-              <span className="flex items-center gap-1 text-purple-600 dark:text-purple-400">
-                <Activity className="w-3.5 h-3.5" /> All Systems Operational
+              <span className="flex items-center gap-1 whitespace-nowrap text-purple-600 dark:text-purple-400">
+                <Activity className="w-3.5 h-3.5 shrink-0" /> All Systems Operational
               </span>
             </div>
           </div>

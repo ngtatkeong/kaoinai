@@ -55,6 +55,9 @@ export default function WhoAreWe() {
           <strong>Systems Integration &amp; Commercialization</strong> (Lead Technologies Group), and{' '}
           <strong>People &amp; Organizational Science</strong> (BioSensory Asia / NUS Ph.D.).
         </p>
+        <p className="text-xs sm:text-sm text-slate-500 mt-3 font-medium">
+          KaoinAI Pte. Ltd. (UEN 202637446N), incorporated in Singapore in 2026, with engineering operations in Kuala Lumpur.
+        </p>
 
         {/* Credibility Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">

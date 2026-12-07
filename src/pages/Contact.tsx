@@ -88,7 +88,7 @@ export default function Contact() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
-    document.title = 'Schedule Consultation with Our Consultant | Contact Us — KaoinAI'
+    document.title = 'Book a 1-on-1 Architecture Review | Contact Us — KaoinAI'
   }, [])
 
   const handleCopyRef = () => {
@@ -144,10 +144,10 @@ export default function Contact() {
     const selectedDayObj = businessDays.find((d) => d.dateStr === selectedDate)
     const formattedDate = selectedDayObj ? selectedDayObj.displayDate : selectedDate
 
-    const meetingTitle = `KaoinAI: ${sessionName} with Senior Consultant & ${bookingName.trim()}`
-    const meetingDetails = `1-on-1 Consultation with KaoinAI Senior Data Governance Consultant
+    const meetingTitle = `KaoinAI: ${sessionName} with Tat Keong Ng & ${bookingName.trim()}`
+    const meetingDetails = `1-on-1 Architecture Review with Tat Keong Ng (Principal Solutions Architect)
 
-Host: KaoinAI Senior Consultant (consultant@kaoinai.com)
+Host: Tat Keong Ng, Principal Solutions Architect (tk.ng@kaoinai.com)
 Attendee: ${bookingName.trim()} (${bookingEmail.trim()})
 Company: ${bookingCompany.trim() || 'Not Specified'}
 Session: ${sessionName}
@@ -155,7 +155,7 @@ Date & Time: ${formattedDate} at ${slotLabel}
 Topic / Focus: ${bookingTopic}
 Agenda / Questions: ${bookingNotes.trim() || 'None provided'}
 Booking Ref: ${refId}
-Consultant Direct Email: consultant@kaoinai.com`
+Consultant Direct Email: tk.ng@kaoinai.com`
 
     const gcalUrl = generateGoogleCalendarUrl({
       title: meetingTitle,
@@ -169,7 +169,7 @@ Consultant Direct Email: consultant@kaoinai.com`
     try {
       const formData = new FormData()
       formData.append('booking_type', 'Google Calendar 1-on-1 Consultation')
-      formData.append('host', 'KaoinAI Senior Consultant (consultant@kaoinai.com)')
+      formData.append('host', 'Tat Keong Ng, Principal Solutions Architect (tk.ng@kaoinai.com)')
       formData.append('name', bookingName.trim())
       formData.append('email', bookingEmail.trim())
       formData.append('_replyto', bookingEmail.trim())
@@ -297,7 +297,7 @@ Consultant Direct Email: consultant@kaoinai.com`
   }
 
   return (
-    <div className="pt-20 sm:pt-28 pb-16 sm:pb-24 bg-transparent min-h-screen">
+    <div className="pt-20 sm:pt-28 pb-24 sm:pb-28 bg-transparent min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Navigation Breadcrumb */}
         <div className="mb-6 sm:mb-8">
@@ -328,7 +328,7 @@ Consultant Direct Email: consultant@kaoinai.com`
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Direct Channels (Host Card, WhatsApp & Contact Cards) */}
           <div className="lg:col-span-5 space-y-5 sm:space-y-6">
-            {/* Senior Consultants Profile Card */}
+            {/* Principal Solutions Architect Profile Card */}
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-purple-200/80 shadow-md relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-32 h-32 bg-purple-100/50 rounded-full blur-2xl -mr-8 -mt-8 pointer-events-none" />
               
@@ -339,9 +339,9 @@ Consultant Direct Email: consultant@kaoinai.com`
                 <div className="min-w-0">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-50 text-[#5b2d6e] text-[11px] font-bold mb-1 border border-purple-100">
                     <UserCheck size={12} />
-                    <span>Senior Enterprise Consultant</span>
+                    <span>Principal Solutions Architect</span>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 tracking-tight">Our Consultant</h3>
+                  <h3 className="text-xl font-bold text-gray-900 tracking-tight">Tat Keong Ng</h3>
                   <p className="text-xs font-semibold text-gray-600">Enterprise AI &amp; Data Governance Practice</p>
                 </div>
               </div>
@@ -349,8 +349,8 @@ Consultant Direct Email: consultant@kaoinai.com`
               <div className="mt-4 pt-3.5 border-t border-gray-100 space-y-2.5 text-xs text-gray-600">
                 <div className="flex items-center gap-2">
                   <Mail size={14} className="text-[#5b2d6e] shrink-0" />
-                  <a href="mailto:consultant@kaoinai.com" className="font-semibold text-gray-900 hover:text-[#5b2d6e] transition-colors underline decoration-purple-200">
-                    consultant@kaoinai.com
+                  <a href="mailto:tk.ng@kaoinai.com" className="font-semibold text-gray-900 hover:text-[#5b2d6e] transition-colors underline decoration-purple-200">
+                    tk.ng@kaoinai.com
                   </a>
                 </div>
                 <div className="flex items-center gap-2">
@@ -364,7 +364,7 @@ Consultant Direct Email: consultant@kaoinai.com`
               </div>
 
               <p className="text-xs text-gray-600 mt-4 leading-relaxed bg-purple-50/50 p-3 rounded-xl border border-purple-100/60">
-                "Direct calendar consultations with our senior consultant — zero sales fluff. We'll examine your data sources, assess zero-ingestion architecture, and map out your PDPA/RoPA timeline."
+                "Direct calendar architecture reviews with Tat Keong Ng — zero sales fluff. We'll examine your data sources, assess zero-ingestion architecture, and map out your pilot timeline."
               </p>
 
               <div className="mt-4 pt-3 flex items-center justify-between">
@@ -377,7 +377,7 @@ Consultant Direct Email: consultant@kaoinai.com`
                   <span>Book Free Session</span>
                 </button>
                 <a
-                  href="https://calendar.google.com/calendar/u/0/r?add=consultant@kaoinai.com"
+                  href="https://calendar.google.com/calendar/u/0/r?add=tk.ng@kaoinai.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-[11px] text-gray-500 hover:text-gray-900 transition-colors"
@@ -483,9 +483,9 @@ Consultant Direct Email: consultant@kaoinai.com`
                     <MapPin size={16} />
                   </div>
                   <div>
-                    <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider block">Headquarters &amp; Cloud Infrastructure</span>
+                    <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider block">Corporate HQ &amp; Engineering Ops</span>
                     <span className="text-xs font-medium text-gray-900">
-                      Kuala Lumpur, Malaysia &bull; Global SaaS
+                      Corporate HQ: Singapore (KaoinAI Pte. Ltd.) &bull; Engineering &amp; Cloud Ops: Kuala Lumpur, Malaysia
                     </span>
                   </div>
                 </div>
@@ -505,15 +505,15 @@ Consultant Direct Email: consultant@kaoinai.com`
               <button
                 type="button"
                 onClick={() => setActiveTab('calendar')}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                className={`flex-1 flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
                   activeTab === 'calendar'
                     ? 'bg-white text-[#5b2d6e] shadow-sm ring-1 ring-black/5'
                     : 'text-gray-600 hover:text-gray-900'
                 }`}
               >
-                <Calendar size={16} className={activeTab === 'calendar' ? 'text-[#5b2d6e]' : 'text-gray-500'} />
-                <span>Book 1-on-1 with Our Consultant</span>
-                <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] bg-purple-100 text-[#5b2d6e] font-semibold">
+                <Calendar size={15} className={`shrink-0 ${activeTab === 'calendar' ? 'text-[#5b2d6e]' : 'text-gray-500'}`} />
+                <span>Book a 1-on-1 Architecture Review</span>
+                <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] bg-purple-100 text-[#5b2d6e] font-semibold whitespace-nowrap shrink-0">
                   Google Calendar
                 </span>
               </button>
@@ -548,7 +548,7 @@ Consultant Direct Email: consultant@kaoinai.com`
                           Priority Consultation Request Logged
                         </div>
                         <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 mt-0.5">
-                          1-on-1 Session with Our Consultant
+                          1-on-1 Architecture Review with Tat Keong Ng
                         </h2>
                       </div>
                     </div>
@@ -559,7 +559,7 @@ Consultant Direct Email: consultant@kaoinai.com`
                         <div>
                           <strong>Notification blocked by browser/adblocker:</strong>
                           <p className="mt-0.5 text-amber-800 leading-relaxed">
-                            Formspree was unable to deliver your booking automatically. Please click <strong>Send 1-Click WhatsApp Confirmation</strong> below or email <strong>consultant@kaoinai.com</strong> with Reference ID <code className="font-mono font-bold text-[#5b2d6e]">{bookingRefId}</code> to ensure your slot is reserved.
+                            Formspree was unable to deliver your booking automatically. Please click <strong>Send 1-Click WhatsApp Confirmation</strong> below or email <strong>tk.ng@kaoinai.com</strong> with Reference ID <code className="font-mono font-bold text-[#5b2d6e]">{bookingRefId}</code> to ensure your slot is reserved.
                           </p>
                         </div>
                       </div>
@@ -599,7 +599,7 @@ Consultant Direct Email: consultant@kaoinai.com`
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
                         <div>
                           <span className="text-gray-400 block font-medium">Host</span>
-                          <span className="font-semibold text-gray-900">KaoinAI Senior Consultant &bull; consultant@kaoinai.com</span>
+                          <span className="font-semibold text-gray-900">Tat Keong Ng, Principal Solutions Architect &bull; tk.ng@kaoinai.com</span>
                         </div>
                         <div>
                           <span className="text-gray-400 block font-medium">Session Duration</span>
@@ -678,7 +678,7 @@ Consultant Direct Email: consultant@kaoinai.com`
                     <div>
                       <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-purple-50 text-[#5b2d6e] text-xs font-bold mb-2">
                         <Sparkles size={13} />
-                        <span>Direct Architecture Host: KaoinAI Senior Consultant &bull; consultant@kaoinai.com</span>
+                        <span>Direct Architecture Host: Tat Keong Ng, Principal Solutions Architect &bull; tk.ng@kaoinai.com</span>
                       </div>
                       <h2 className="text-2xl font-bold text-gray-900">Schedule 1-on-1 Discovery</h2>
                       <div className="mt-3 p-3.5 rounded-xl bg-purple-50/70 border border-purple-100 text-xs text-gray-700 space-y-1.5">
@@ -687,7 +687,7 @@ Consultant Direct Email: consultant@kaoinai.com`
                           <span>Priority Consultation Request</span>
                         </div>
                         <p className="leading-relaxed text-gray-600">
-                          Submit your preferred window below. Our consultant will review your consultation request and email you the formal calendar invitation with the direct Google Meet video conference link.
+                          Submit your preferred window below. Tat Keong Ng will review your request and email you the formal calendar invitation with the direct Google Meet video conference link.
                         </p>
                         <div className="flex items-center gap-2 text-[11px] font-medium text-purple-900/80 pt-0.5">
                           <Clock size={12} className="text-[#5b2d6e]" />
@@ -771,7 +771,7 @@ Consultant Direct Email: consultant@kaoinai.com`
                           3. Select Time Slot (Singapore Time &bull; SGT UTC+8)
                         </label>
                         <a
-                          href="https://calendar.google.com/calendar/u/0/r?add=consultant@kaoinai.com"
+                          href="https://calendar.google.com/calendar/u/0/r?add=tk.ng@kaoinai.com"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-[11px] text-[#5b2d6e] font-semibold hover:underline"
@@ -1012,7 +1012,7 @@ Consultant Direct Email: consultant@kaoinai.com`
                     <div className="flex items-center gap-2.5 px-4 py-3 bg-purple-50/80 border border-purple-100 rounded-xl text-xs text-purple-900">
                       <ShieldCheck size={18} className="text-[#5b2d6e] shrink-0" />
                       <span>
-                        A notification copy has been transmitted directly to our consultant (<strong>consultant@kaoinai.com</strong>). We will review your data requirements and respond directly to <strong>{email}</strong>.
+                        A notification copy has been transmitted directly to Tat Keong Ng (<strong>tk.ng@kaoinai.com</strong>). We will review your data requirements and respond directly to <strong>{email}</strong>.
                       </span>
                     </div>
 

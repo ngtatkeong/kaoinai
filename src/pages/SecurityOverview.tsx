@@ -24,8 +24,8 @@ const TRUST_STATUS_LINES = [
   },
   {
     framework: 'SOC 2 Type II & ISO 27001',
-    status: 'In progress — built according to SOC 2 Type II and ISO 27001 security standards; formal certification is not claimed.',
-    lastUpdated: 'last updated 5 December 2026',
+    status: 'Controls are engineered to align with SOC 2 Type II, ISO/IEC 27001, and MAS TRM guidelines. Independent third-party audit and penetration-test reports are currently underway and will be shared under NDA upon completion.',
+    lastUpdated: 'last updated 7 December 2026',
   },
   {
     framework: 'Malaysia PDPA, Indonesia UU PDP & GDPR',
@@ -170,7 +170,7 @@ export default function SecurityOverview() {
           )
         </p>
         <p className="text-xs text-muted-foreground">
-          Architecture &amp; Procurement: <a href="mailto:hello@kaoinai.com" className="underline">hello@kaoinai.com</a> • WhatsApp: +65 9389 3043 • Singapore • Kuala Lumpur • Global Enterprise Deployments
+          Architecture &amp; Procurement: <a href="mailto:hello@kaoinai.com" className="underline">hello@kaoinai.com</a> • WhatsApp: +65 9389 3043 • Singapore (Corporate HQ) • Kuala Lumpur (Engineering &amp; Operations)
         </p>
       </section>
 

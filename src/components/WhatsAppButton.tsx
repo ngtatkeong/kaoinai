@@ -4,7 +4,7 @@ import { trackEvent } from '@/lib/analytics'
 import { getWhatsAppUrl, WHATSAPP_NUMBER } from '@/lib/whatsapp'
 
 export default function WhatsAppButton() {
-  const [showTooltip, setShowTooltip] = useState(true)
+  const [showTooltip, setShowTooltip] = useState(false)
   const defaultMessage = 'Hi KaoinAI, I have an enquiry about your AI Data Governance & Quality platform.'
   const whatsappUrl = getWhatsAppUrl(defaultMessage)
 
@@ -18,13 +18,17 @@ export default function WhatsAppButton() {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 flex items-end gap-2 pointer-events-auto">
+    <div
+      className="fixed bottom-4 right-4 z-30 flex items-end gap-2 pointer-events-none"
+      onMouseEnter={() => setShowTooltip(true)}
+      onMouseLeave={() => setShowTooltip(false)}
+    >
       {showTooltip && (
-        <div className="hidden md:flex items-center gap-2 bg-white/95 backdrop-blur-sm border border-gray-200 shadow-xl text-gray-800 text-xs px-3.5 py-2.5 rounded-2xl animate-fade-in">
-          <span>Need help? Chat with us on <strong>WhatsApp</strong></span>
-          <button 
+        <div className="hidden md:flex items-center gap-2 bg-card/95 backdrop-blur-sm border border-border shadow-xl text-foreground text-xs px-3.5 py-2 rounded-2xl pointer-events-auto">
+          <span>Chat on <strong>WhatsApp</strong></span>
+          <button
             onClick={() => setShowTooltip(false)}
-            className="text-gray-400 hover:text-gray-600 p-0.5 rounded-full focus:outline-none"
+            className="text-muted-foreground hover:text-foreground p-0.5 rounded-full focus:outline-none"
             aria-label="Close tooltip"
           >
             <X size={12} />
@@ -37,7 +41,7 @@ export default function WhatsAppButton() {
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleClick}
-        className="group relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 bg-[#25D366] text-white rounded-full shadow-lg hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-green-300/60"
+        className="pointer-events-auto group relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 bg-[#25D366] text-white rounded-full shadow-lg hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-green-300/60"
         aria-label={`Chat on WhatsApp with KaoinAI at ${WHATSAPP_NUMBER}`}
       >
         {/* Pulsing ring animation */}

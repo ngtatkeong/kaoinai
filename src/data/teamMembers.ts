@@ -59,7 +59,7 @@ export const leadershipTeam: TeamMember[] = [
           'Spearheaded enterprise-grade low-current systems integration, IT infrastructure architectures, and multi-region commercial deployments serving Fortune 500 multinationals.',
       },
       {
-        period: '2024 — Present',
+        period: '2026 — Present (Platform R&D initiated 2024)',
         role: 'Advisory Board Member — Corporate Strategy & Go-To-Market',
         company: 'KaoinAI Pte. Ltd.',
         location: 'Singapore & ASEAN',
@@ -139,7 +139,7 @@ export const leadershipTeam: TeamMember[] = [
           'Architected mission-critical relational database kernels, high-concurrency transactional architectures, and multi-tier data integration engines.',
       },
       {
-        period: '2024 — Present',
+        period: '2026 — Present (Platform R&D initiated 2024)',
         role: 'Founder & Chief Technology Officer',
         company: 'KaoinAI Pte. Ltd.',
         location: 'Singapore',
@@ -223,7 +223,7 @@ export const leadershipTeam: TeamMember[] = [
           'Authored and presented landmark industry frameworks: "Next Generation MDM" and "Achieving a Single View of Customer with Siebel Universal Customer Master".',
       },
       {
-        period: '2024 — Present',
+        period: '2026 — Present (Platform R&D initiated 2024)',
         role: 'Advisory Board Member — Master Data & Product Positioning',
         company: 'KaoinAI Pte. Ltd.',
         location: 'Singapore & APAC',
@@ -312,7 +312,7 @@ export const leadershipTeam: TeamMember[] = [
           'Directed enterprise-wide financial restructuring, institutional investor relations, and capital reallocation for Vietnam’s flagship listed developer.',
       },
       {
-        period: '2024 — Present',
+        period: '2026 — Present (Platform R&D initiated 2024)',
         role: 'Advisory Board Member — Corporate Finance & Regional Growth',
         company: 'KaoinAI Pte. Ltd.',
         location: 'Singapore & ASEAN',
@@ -385,7 +385,7 @@ export const leadershipTeam: TeamMember[] = [
           'Led commercial business development, Tier-1 enterprise account acquisitions, and regional low-current systems integration contracts across Greater China.',
       },
       {
-        period: '2024 — Present',
+        period: '2026 — Present (Platform R&D initiated 2024)',
         role: 'Advisory Board Member — Commercial & Partnerships',
         company: 'KaoinAI Pte. Ltd.',
         location: 'Singapore & APAC',
@@ -458,7 +458,7 @@ export const leadershipTeam: TeamMember[] = [
           'Architected enterprise-grade data networks, server infrastructure, and automated system monitoring topologies for high-security commercial facilities.',
       },
       {
-        period: '2024 — Present',
+        period: '2026 — Present (Platform R&D initiated 2024)',
         role: 'Advisory Board Member — Data Infrastructure & Engineering',
         company: 'KaoinAI Pte. Ltd.',
         location: 'Singapore & Remote',
@@ -539,7 +539,7 @@ export const leadershipTeam: TeamMember[] = [
           'Conducted pioneering doctoral research intersecting sensory science, qualitative consumer verbatim cognition, and statistical psychometric modeling.',
       },
       {
-        period: '2024 — Present',
+        period: '2026 — Present (Platform R&D initiated 2024)',
         role: 'Advisory Board Member — People, Culture & Talent',
         company: 'KaoinAI Pte. Ltd.',
         location: 'Singapore & Malaysia',

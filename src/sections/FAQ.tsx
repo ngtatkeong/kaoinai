@@ -12,7 +12,7 @@ const faqs = [
   {
     question: 'What is KaoinAI and how is it different from expensive enterprise tools?',
     answer:
-      'KaoinAI is an automated plain-English data dictionary and privacy shield built for medium-sized ASEAN businesses with 2,000–3,000+ tables. Unlike legacy enterprise tools ($30,000–$100,000+/yr and 3–9 months of consulting), KaoinAI deploys in under 48 hours and keeps your definitions and audit records updated automatically.',
+      'KaoinAI is an automated plain-English data dictionary and privacy shield built for medium-sized ASEAN businesses with 2,000+ tables. Unlike legacy enterprise tools ($30,000–$100,000+/yr and 3–9 months of consulting), KaoinAI deploys in under 48 hours and keeps your definitions and audit records updated automatically.',
   },
   {
     question: 'How does KaoinAI connect to our databases, and does our customer data stay safe?',
@@ -118,7 +118,17 @@ export default function FAQ() {
                 </button>
                 {isOpen && (
                   <div className="px-5 pb-4 text-xs sm:text-sm text-muted-foreground leading-relaxed border-t border-border/50 pt-3">
-                    {faq.answer}
+                    {index === 0 ? (
+                      <>
+                        Book a 15-minute walkthrough with us or forward our{' '}
+                        <Link to="/security" className="underline text-purple-700 dark:text-purple-400 font-medium">
+                          Security &amp; Architecture page
+                        </Link>{' '}
+                        to your IT lead. Setup uses read-only access inside your own servers and takes under 48 hours, with no ERP or POS migration needed.
+                      </>
+                    ) : (
+                      faq.answer
+                    )}
                   </div>
                 )}
               </div>

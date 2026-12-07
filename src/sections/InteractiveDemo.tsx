@@ -142,7 +142,7 @@ ORDER BY dpia.risk_tier DESC, drift.detected_at DESC;`,
   {
     id: 'golden-record-mdm',
     title: 'SQL Golden Record MDM Deduplication',
-    category: 'Master Data Management',
+    category: 'Master Data',
     icon: GitFork,
     badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
     prompt: 'Deduplicate and merge customer profiles across Shopify, Salesforce CRM, and Zendesk into unified Golden Records with survivorship rules.',
@@ -288,6 +288,7 @@ export default function InteractiveDemo() {
   const [customSubmitted, setCustomSubmitted] = useState(false)
   const [isSimulating, setIsSimulating] = useState(false)
   const [simulationNotice, setSimulationNotice] = useState<string | null>(null)
+  const [simulationRuns, setSimulationRuns] = useState(0)
 
   const handleRunSimulation = () => {
     setIsSimulating(true)
@@ -296,11 +297,9 @@ export default function InteractiveDemo() {
 
     setTimeout(() => {
       setIsSimulating(false)
+      setSimulationRuns((prev) => prev + 1)
       setSimulationNotice(`Executed successfully in ${activeScenario.executionTime}. Plan verified with 0 data egress.`)
-      setTimeout(() => {
-        setSimulationNotice(null)
-      }, 4000)
-    }, 650)
+    }, 550)
   }
 
   const handleCopy = () => {
@@ -386,16 +385,16 @@ export default function InteractiveDemo() {
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between w-full mb-3">
-                    <div className={`p-2.5 rounded-xl ${isSelected ? 'bg-purple-600 text-white' : 'bg-purple-100 text-purple-600'}`}>
+                  <div className="flex items-center justify-between w-full mb-3 gap-2">
+                    <div className={`p-2.5 rounded-xl shrink-0 ${isSelected ? 'bg-purple-600 text-white' : 'bg-purple-100 text-purple-600'}`}>
                       <IconComponent size={18} />
                     </div>
-                    <span className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ${scenario.badgeColor}`}>
+                    <span className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full border whitespace-nowrap shrink-0 ${scenario.badgeColor}`}>
                       {scenario.category}
                     </span>
                   </div>
                   <h3 className="font-bold text-sm sm:text-base text-purple-950 mb-1.5 leading-snug">{scenario.title}</h3>
-                  <p className="text-xs text-purple-900/60 line-clamp-2 leading-relaxed">{scenario.prompt}</p>
+                  <p className="text-xs text-purple-900/75 leading-relaxed">{scenario.prompt}</p>
                 </div>
               </button>
             )
@@ -481,41 +480,59 @@ export default function InteractiveDemo() {
           )}
 
           {/* View Mode Tabs */}
-          <div className="bg-white/[0.02] border-b border-white/10 px-4 sm:px-6 flex gap-2">
+          <div className="bg-white/[0.02] border-b border-white/10 px-4 sm:px-6 flex flex-wrap gap-2">
             <button
+              type="button"
               onClick={() => setActiveTab('insights')}
-              className={`py-3 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 ${
+              className={`relative py-3 px-3 text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'insights'
-                  ? 'border-purple-400 text-white'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'text-white'
+                  : 'text-slate-400 hover:text-slate-200'
               }`}
             >
-              <Sparkles size={15} /> Business Insights & Action Plan
+              <Sparkles size={15} /> Business Insights &amp; Action Plan
+              {activeTab === 'insights' && (
+                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-purple-400 rounded-full" />
+              )}
             </button>
             <button
+              type="button"
               onClick={() => setActiveTab('sql')}
-              className={`py-3 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 ${
+              className={`relative py-3 px-3 text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'sql'
-                  ? 'border-purple-400 text-white'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'text-white'
+                  : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               <Terminal size={15} /> Catalog &amp; Schema Verification
+              {activeTab === 'sql' && (
+                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-purple-400 rounded-full" />
+              )}
             </button>
             <button
+              type="button"
               onClick={() => setActiveTab('lineage')}
-              className={`py-3 px-3 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 ${
+              className={`relative py-3 px-3 text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'lineage'
-                  ? 'border-purple-400 text-white'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'text-white'
+                  : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               <GitFork size={15} /> Data Lineage Graph
+              {activeTab === 'lineage' && (
+                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-purple-400 rounded-full" />
+              )}
             </button>
           </div>
 
           {/* Tab Content Display */}
           <div className="p-4 sm:p-6 min-h-[260px] flex flex-col justify-center">
+            {simulationRuns > 0 && (
+              <div className="mb-3 flex items-center justify-between text-[11px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-1.5">
+                <span>Simulation run #{simulationRuns} verified • {activeScenario.title}</span>
+                <span>{activeScenario.executionTime}</span>
+              </div>
+            )}
             {activeTab === 'insights' && (
               <div className="space-y-4 animate-in fade-in duration-300">
                 <div className="p-4 rounded-xl bg-purple-950/30 border border-purple-800/40 flex items-start gap-3">
@@ -547,10 +564,11 @@ export default function InteractiveDemo() {
             {activeTab === 'sql' && (
               <div className="relative animate-in fade-in duration-300">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono text-slate-300">PostgreSQL / Snowflake Compliant Dialect</span>
+                  <span className="text-xs font-mono text-slate-200">PostgreSQL / Snowflake Compliant Dialect</span>
                   <button
+                    type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1 text-xs text-slate-200 hover:text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg border border-white/10 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-purple-600/40 hover:bg-purple-600/60 px-3 py-1.5 rounded-lg border border-purple-400/50 transition-colors cursor-pointer"
                   >
                     {copied ? (
                       <>
@@ -563,8 +581,8 @@ export default function InteractiveDemo() {
                     )}
                   </button>
                 </div>
-                <pre className="p-4 rounded-xl bg-slate-950/70 text-purple-200 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed border border-purple-500/20 shadow-inner">
-                  <code>{activeScenario.sql}</code>
+                <pre className="p-4 rounded-xl bg-[#090d16] text-purple-100 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed border border-purple-500/35 shadow-inner">
+                  <code className="text-purple-100">{activeScenario.sql}</code>
                 </pre>
               </div>
             )}

@@ -19,46 +19,46 @@ const CASE_ARCHETYPES: CaseArchetype[] = [
     id: 'omnichannel-retail',
     sector: 'Multi-Outlet Retail & Distribution (MY / ID)',
     stack: 'ERP • POS & WMS • Shopee / Lazada • CRM',
-    role: 'Managing Director (Protected under NDA)',
-    headlineOutcome: 'Up to 18 hrs/week saved on management reporting',
+    role: 'Pilot Benchmark • Omnichannel Retail',
+    headlineOutcome: 'Eliminate 15–20 hrs/week of manual reporting',
     challenge:
-      'Sales, Finance, and Warehouse reported conflicting margin and stock numbers across 2,400+ undocumented tables—forcing IT to spend days pulling manual spreadsheets.',
+      'Sales, Finance, and Warehouse report conflicting margin and stock numbers across 2,000+ undocumented tables—forcing IT to spend days pulling manual spreadsheets.',
     outcomes: [
-      'Up to 18 hours/week saved across finance and operations (baseline: 20+ hours/week spent reconciling spreadsheets).',
-      'Reconciliation discrepancies reduced by up to 87% within 30 days.',
+      'Designed to eliminate 15–20 hours/week of manual spreadsheet reconciliation via a plain-English DB dictionary.',
+      'Replaces conflicting department formulas with one agreed definition tied directly to live tables.',
     ],
     quote:
-      'Monday morning numbers finally match across Sales and Finance—and our managers look up definitions without waiting days on IT.',
+      'Monday morning numbers match across Sales and Finance—and managers look up definitions without waiting days on IT.',
   },
   {
     id: 'healthcare-telemedicine',
     sector: 'Regional Healthcare & Clinics (TH / ID / MY)',
     stack: 'MySQL (12 branch clusters) • Patient Billing • PDPA / UU PDP',
-    role: 'Chief Medical & Operations Officer (Protected under NDA)',
-    headlineOutcome: 'Over 45,000 patient records protected in up to 48 hours',
+    role: 'Pilot Benchmark • Healthcare & Clinics',
+    headlineOutcome: '45,000+ record schemas audited within 48 hours',
     challenge:
-      'Growing clinic branches created risk of patient phone numbers and health records slipping into test databases and staff spreadsheets.',
+      'Growing clinic branches create risk of patient phone numbers and health records slipping into test databases and staff spreadsheets.',
     outcomes: [
-      'Over 45,000 patient records audited in up to 48 hours (baseline: manual sample checks covering <15% of tables).',
-      'Zero unmasked customer leaks across 12 branch databases; zero sensitive data sent outside company servers.',
+      'Benchmarked to audit 45,000+ record schemas within 48 hours with zero raw PII egress.',
+      'Zero unmasked customer leaks across branch databases; zero sensitive data sent outside company servers.',
     ],
     quote:
-      'The deciding factor was that zero patient data leaves our servers. We get clear visibility without exposing a single record.',
+      'Zero patient data leaves company servers—teams get clear visibility without exposing a single record.',
   },
   {
     id: 'payments-fintech',
     sector: 'Digital Financial Services & Lending (PH / VN / ID)',
     stack: 'PostgreSQL • Payment Gateways • KYC / ID Masking',
-    role: 'Head of Operations & Risk (Protected under NDA)',
-    headlineOutcome: 'Up to 92% faster regional privacy & audit prep',
+    role: 'Pilot Benchmark • Financial Services',
+    headlineOutcome: 'Compress 15-day audit prep into under 4 hours',
     challenge:
-      'Quarterly compliance reviews required 3 engineers spending 3 weeks manually tracing customer and transaction fields across payment and loan databases.',
+      'Quarterly compliance reviews force engineers to spend weeks manually tracing customer and transaction fields across payment and loan databases.',
     outcomes: [
-      'Audit report preparation compressed up to 96% (from 15 business days down to 4 hours).',
-      'Identified and masked up to 14 legacy endpoints exposing customer national IDs and bank details.',
+      'Audit & RoPA preparation: Engineered to compress 15-day manual reporting cycles into under 4 hours.',
+      'PII & NRIC discovery: Automated schema scanning to surface and mask exposed customer IDs across legacy endpoints.',
     ],
     quote:
-      'KaoinAI turned our quarterly compliance review into an automated report—saving hundreds of engineering hours.',
+      'Quarterly compliance reviews become an automated report—saving hundreds of engineering hours.',
   },
 ]
 
@@ -72,13 +72,13 @@ export default function CaseStudies() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <p className="text-xs font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
-            Case Archetypes (Protected Under NDA)
+            Case Archetypes &amp; Benchmarks
           </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-            Measured Outcomes Across ASEAN SMEs
+            Target Outcomes &amp; Pilot Benchmarks
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed">
-            Client names are withheld under mutual NDA. Outcomes are reported with their pre-implementation baselines.
+            Representative workflows and benchmark targets from internal testing and early pilot architectures.
           </p>
         </div>
 

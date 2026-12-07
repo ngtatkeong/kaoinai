@@ -43,7 +43,7 @@ const STANDARD_TIERS: StandardTier[] = [
     onboardingFee: 'USD $1,990',
     summary: 'Full company-wide data dictionary, metric alignment, privacy records & unified customer view.',
     features: [
-      'Up to 10 connected systems (2,000–3,000+ tables)',
+      'Up to 10 connected systems (2,000+ tables)',
       'Always-ready privacy & audit inventory',
       'End-to-end tracking of where every report number comes from',
       'Unified customer records across outlets & channels',
@@ -109,7 +109,7 @@ export default function Pricing() {
                 Founding ASEAN Partner Cohort (Onboarding Waived)
               </h3>
               <p className="text-sm text-muted-foreground">
-                For our first 3 medium-sized ASEAN businesses with 2,000&ndash;3,000+ tables.
+                For our first 3 medium-sized ASEAN businesses with 2,000+ tables.
               </p>
             </div>
 

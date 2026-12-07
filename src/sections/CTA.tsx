@@ -241,7 +241,7 @@ export default function CTA() {
                   type="text"
                   value={primaryDatabase}
                   onChange={(e) => setPrimaryDatabase(e.target.value)}
-                  placeholder='e.g. Odoo, SAP, SQL Server, or "Ask my IT lead"'
+                  placeholder="e.g. Odoo, SAP, SQL Server"
                 />
               </div>
             </div>
