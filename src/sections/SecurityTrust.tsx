@@ -58,6 +58,19 @@ export default function SecurityTrust() {
           </p>
         </div>
 
+        {/* Security Architecture Visual */}
+        <div className="max-w-3xl mx-auto liquid-glass rounded-3xl p-2 sm:p-3 overflow-hidden">
+          <div className="rounded-2xl overflow-hidden">
+            <img
+              src="/security-architecture.jpg"
+              alt="KaoinAI zero-egress security perimeter diagram"
+              className="w-full max-h-[300px] object-cover object-center"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
         {/* 4 Security Tiles (Exact Site Headings & Order) */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {securityPillars.map((pillar) => {

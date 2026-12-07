@@ -2,7 +2,6 @@ import { Link } from 'react-router'
 import { Mail, MapPin, Shield, CheckCircle2, UserCheck, Activity } from 'lucide-react'
 import { trackEvent } from '@/lib/analytics'
 import { getWhatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '@/lib/whatsapp'
-import KaoinAILogo from '@/components/KaoinAILogo'
 
 const footerLinks = {
   Platform: [
@@ -41,7 +40,13 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-10 mb-12">
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="inline-flex items-center gap-2.5" aria-label="KaoinAI Home">
-              <KaoinAILogo />
+              <img
+                loading="lazy"
+                decoding="async"
+                src="/kaoinai-logo.jpg"
+                alt="KaoinAI"
+                className="h-9 w-auto rounded-lg bg-white px-2.5 py-0.5 object-contain shadow-2xs"
+              />
             </Link>
             <p className="text-xs sm:text-sm leading-relaxed max-w-sm text-muted-foreground">
               Autonomous AI Data Governance, Table-Bound DPIA &amp; RoPA, and Living DB Knowledgebase for enterprise databases under Singapore MAS TRM and PDPA obligations.

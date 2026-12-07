@@ -5,7 +5,6 @@ import { trackEvent } from '@/lib/analytics'
 import { getWhatsAppUrl, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '@/lib/whatsapp'
 import ThemeToggle from '@/components/ThemeToggle'
 import CalendarBookingModal from '@/components/CalendarBookingModal'
-import KaoinAILogo from '@/components/KaoinAILogo'
 
 const NAV_LINKS = [
   { label: 'Tour', href: '#product-tour', isRoute: false },
@@ -110,7 +109,13 @@ export default function Navigation() {
             className="flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded-lg shrink-0"
             aria-label="KaoinAI Home"
           >
-            <KaoinAILogo />
+            <img
+              fetchPriority="high"
+              decoding="async"
+              src="/kaoinai-logo.jpg"
+              alt="KaoinAI"
+              className="h-8 sm:h-9 w-auto rounded-lg bg-white px-2 py-0.5 object-contain shadow-2xs"
+            />
           </Link>
 
           {/* Direct Flat Desktop Links */}

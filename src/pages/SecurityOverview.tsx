@@ -95,6 +95,15 @@ export default function SecurityOverview() {
       {/* Four Security Tiles in Full */}
       <section className="space-y-4">
         <h2 className="text-xl font-bold">1. Core Security Architecture</h2>
+        <div className="rounded-2xl overflow-hidden border border-border bg-card shadow-sm">
+          <img
+            src="/security-architecture.jpg"
+            alt="KaoinAI zero-egress security architecture inside private server perimeter"
+            className="w-full max-h-[340px] object-cover object-center"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
         <div className="grid sm:grid-cols-2 gap-4">
           <div className="p-5 rounded-2xl bg-card border border-border space-y-2">
             <div className="flex items-center gap-2 font-bold text-base">
