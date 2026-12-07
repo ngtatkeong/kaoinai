@@ -19,38 +19,38 @@ export default function ProductShowcase() {
   const [activeTab, setActiveTab] = useState<ShowcaseTab>('lineage')
 
   const roleEntries = [
-    { role: 'Principal Data Architect', tab: 'lineage' as ShowcaseTab, label: 'Lineage & Impact Analysis' },
-    { role: 'Enterprise CISO', tab: 'sql' as ShowcaseTab, label: 'AI Catalog & Masking' },
-    { role: 'Compliance / DPO', tab: 'dpia' as ShowcaseTab, label: 'Table-Bound DPIA & RoPA' },
+    { role: 'CEO / Managing Director', tab: 'lineage' as ShowcaseTab, label: 'One Agreed Number Across Teams' },
+    { role: 'Finance & Operations', tab: 'sql' as ShowcaseTab, label: 'Plain-English Data Dictionary' },
+    { role: 'IT & Compliance Lead', tab: 'dpia' as ShowcaseTab, label: 'Auto-Masking & Audit Readiness' },
   ]
 
   const tabs = [
     {
       id: 'lineage' as ShowcaseTab,
-      label: 'Column-Level Lineage',
-      badge: 'Visual DAG',
-      description: 'Trace data flows from raw PostgreSQL tables to Snowflake and BI dashboards.',
+      label: 'Where Numbers Come From',
+      badge: 'End-to-End Flow',
+      description: 'See how numbers flow from your ERP, POS, and CRM into management reports.',
       icon: GitFork,
     },
     {
       id: 'dpia' as ShowcaseTab,
-      label: 'Table-Bound DPIA & RoPA',
-      badge: 'Statutory Shield',
-      description: 'Inspect live PII classification and Singapore PDPA / MAS TRM schema bindings.',
+      label: 'Privacy & Audit Shield',
+      badge: 'Always Ready',
+      description: 'Automatically spot sensitive customer data and keep ASEAN privacy records up to date.',
       icon: ShieldCheck,
     },
     {
       id: 'sql' as ShowcaseTab,
-      label: 'AI-Enhanced Data Catalog',
-      badge: 'DB Knowledgebase',
-      description: 'Explore AI-curated database documentation, business glossaries, and semantic table relationships.',
+      label: 'Plain-English Dictionary',
+      badge: 'Team Knowledgebase',
+      description: 'Search 2,000–3,000+ tables in plain English without interrupting your IT team.',
       icon: Terminal,
     },
     {
       id: 'mdm' as ShowcaseTab,
-      label: 'MDM Golden Records',
+      label: 'Unified Customer Records',
       badge: 'Entity Resolution',
-      description: 'Resolve customer identities across Salesforce, HubSpot, and billing ERPs.',
+      description: 'Match duplicate customer records across POS, Shopee/Lazada, CRM, and billing.',
       icon: Layers,
     },
   ]
@@ -65,10 +65,10 @@ export default function ProductShowcase() {
             <span>Interactive Product Tour • Live UI Walkthrough</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight mb-4">
-            See the Autonomous Governance Platform in Action
+            See How Your Team Gets Clear Answers Without Waiting on IT
           </h2>
           <p className="text-base sm:text-lg text-slate-600">
-            No mockups or vague promises. Explore the actual dashboards and intelligence workflows that keep data stacks clean, compliant, and AI-ready.
+            Works alongside your existing ERP, POS, and BI tools&mdash;no migration required. Explore the actual screens below.
           </p>
         </div>
 

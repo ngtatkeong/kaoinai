@@ -58,8 +58,8 @@ function RouteSeo() {
 
     const staticMeta: Record<string, { title: string; desc: string; url: string }> = {
       '/': {
-        title: 'KaoinAI — Audit-ready data governance for Singapore enterprises',
-        desc: 'Audit-ready data governance without your data leaving your VPC. Catalog schemas, mask PII, and bind DPIAs to physical tables — live in up to 48 hours.',
+        title: 'KaoinAI — Plain-English Data Clarity & Privacy for ASEAN SMEs',
+        desc: 'Stop waiting days for IT and stop arguing over conflicting company numbers. KaoinAI translates 2,000+ ERP, POS & CRM tables into plain English, hides sensitive customer details, and keeps audit records ready inside your own servers.',
         url: 'https://kaoinai.com/',
       },
       '/sandbox': {
@@ -73,8 +73,8 @@ function RouteSeo() {
         url: 'https://kaoinai.com/audit',
       },
       '/contact': {
-        title: 'Schedule Consultation with Our Consultant | Contact Us — KaoinAI',
-        desc: 'Book a 1-on-1 Google Calendar session with our consultant. Discuss autonomous data governance, table-bound DPIA, PDPA & MAS TRM compliance for your databases.',
+        title: 'Book a 15-Min CEO Walkthrough | Contact Us — KaoinAI',
+        desc: 'Book a 1-on-1 Google Calendar walkthrough with our team. Unify conflicting reports across ERP, POS & CRM, protect customer data, and launch a 14-day private pilot.',
         url: 'https://kaoinai.com/contact',
       },
       '/privacy': {

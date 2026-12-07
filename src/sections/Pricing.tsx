@@ -20,17 +20,17 @@ interface StandardTier {
 const STANDARD_TIERS: StandardTier[] = [
   {
     name: 'Starter',
-    badge: 'Essential Governance',
+    badge: 'Essential Clarity',
     monthlyPrice: 'USD $590',
     annualPrice: 'USD $490',
     annualEquivalent: 'USD $5,880/year',
     onboardingFee: 'USD $990',
-    summary: 'Managed AWS Singapore cluster or single-node Docker in your VPC.',
+    summary: 'Managed ASEAN cloud or single-node setup inside your own company servers.',
     features: [
-      'Up to 3 connected data sources',
-      'Automated PII scanning & dynamic SHA-256 masking',
-      'Continuous schema drift & anomaly alerts',
-      'AI-enhanced data catalog & DB knowledgebase',
+      'Up to 3 connected systems (ERP, POS, or CRM)',
+      'Automatic masking of customer IDs, phones & payments',
+      'Alerts when IT changes a table or breaks a report',
+      'Plain-English business dictionary for your team',
       'Standard technical support',
     ],
   },
@@ -41,30 +41,30 @@ const STANDARD_TIERS: StandardTier[] = [
     annualPrice: 'USD $990',
     annualEquivalent: 'USD $11,880/year',
     onboardingFee: 'USD $1,990',
-    summary: 'Complete autonomous catalog, column lineage, table-bound DPIA/RoPA, and MDM.',
+    summary: 'Full company-wide data dictionary, metric alignment, privacy records & unified customer view.',
     features: [
-      'Up to 10 connected data sources (DBs, CRMs, ERPs)',
-      'Table-bound DPIA & living Data Inventory (RoPA)',
-      'Real-time column-level lineage DAG',
-      'Golden Record MDM engine',
-      'Singapore PDPA, MAS TRM & GDPR statutory reports',
+      'Up to 10 connected systems (2,000–3,000+ tables)',
+      'Always-ready privacy & audit inventory',
+      'End-to-end tracking of where every report number comes from',
+      'Unified customer records across outlets & channels',
+      'ASEAN PDPA / UU PDP / DPA & GDPR audit exports',
     ],
     highlighted: true,
   },
   {
     name: 'Enterprise',
-    badge: 'Sovereign & Multi-Cluster',
+    badge: 'Multi-Country & Custom SLA',
     monthlyPrice: 'USD $3,490',
     annualPrice: 'USD $2,790',
     annualEquivalent: 'USD $33,480/year',
     onboardingFee: 'USD $3,990',
-    summary: 'Air-gapped Kubernetes / VPC cluster with custom SLAs and dedicated architect.',
+    summary: 'Isolated private-network deployment with custom SLAs and a dedicated data architect.',
     features: [
-      'Unlimited connected data sources & clusters',
-      'Air-gapped sovereign VPC / on-premises deployment',
-      'Dedicated Senior AI Data Architect onboarding',
-      'Contractual SLA up to 99.9% / 99.99% (1-hr Sev-1 response)',
-      'Custom JDBC/ODBC connectors & dual-custodian KMS',
+      'Unlimited connected databases & regional branches',
+      'Air-gapped private server or cloud deployment',
+      'Dedicated Senior Data Architect onboarding',
+      'Contractual uptime SLA up to 99.9% / 99.99%',
+      'Custom legacy ERP connectors & strict key isolation',
     ],
   },
 ]
@@ -90,7 +90,7 @@ export default function Pricing() {
             Transparent Tiers &amp; Founding Cohort
           </h2>
           <p className="text-sm sm:text-base text-foreground font-medium bg-muted/60 border border-border rounded-xl p-3.5 leading-relaxed">
-            14-day pilot: on-premises / private VPC only, no credit card, zero data egress. Managed Cloud: a paid plan, or USD $0 as a founding customer.
+            14-day private pilot inside your own servers: no credit card, zero data leaves your network. Less than the cost of one junior data analyst&mdash;without 6 months of consulting.
           </p>
           <p className="text-xs text-muted-foreground">
             All prices and onboarding fees below are in USD.
@@ -103,22 +103,22 @@ export default function Pricing() {
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Founding Cohort • $0 for First 3 Customers Only</span>
+                <span>Founding Partner Program • First 3 ASEAN Companies</span>
               </div>
               <h3 className="text-2xl font-extrabold text-foreground">
-                $0 Founding Enterprise Cohort
+                Founding ASEAN Partner Cohort (Onboarding Waived)
               </h3>
               <p className="text-sm text-muted-foreground">
-                For our initial cohort of 3 regulated enterprise teams in Singapore &amp; ASEAN.
+                For our first 3 medium-sized ASEAN businesses with 2,000&ndash;3,000+ tables.
               </p>
             </div>
 
             <div className="flex flex-col sm:items-end gap-1.5 shrink-0">
               <Badge variant="outline" className="font-mono text-xs border-purple-500/40 text-purple-700 dark:text-purple-300">
-                Cohort Quota: 1 Claimed (Fintech, SG) • 2 Slots Remaining at USD $0
+                Cohort Quota: 1 Claimed • 2 Founding Partner Slots Remaining
               </Badge>
               <span className="text-xs text-muted-foreground">
-                Closes when 3 customers are signed (waitlist at standard USD pricing thereafter).
+                Closes when 3 partners are signed (standard USD pricing thereafter).
               </span>
             </div>
           </div>
@@ -246,7 +246,7 @@ export default function Pricing() {
                     Start 14-day pilot
                   </Button>
                   <p className="text-[11px] text-muted-foreground text-center">
-                    On-premises / private VPC only. No credit card required.
+                    Runs inside your own servers. No credit card required.
                   </p>
                 </div>
               </div>
@@ -254,11 +254,11 @@ export default function Pricing() {
           </div>
         </div>
 
-        {/* Expandable Full Pricing Footnotes & Grant Note */}
+        {/* Expandable Full Pricing Footnotes */}
         <div className="rounded-2xl liquid-glass p-5 space-y-3 text-xs text-muted-foreground">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span className="font-semibold text-foreground">
-              Worked Annual Savings, SLA Commitments &amp; Grant Eligibility
+              Worked Annual Savings &amp; SLA Commitments
             </span>
             <button
               type="button"
@@ -274,10 +274,7 @@ export default function Pricing() {
                 <strong>Annual Savings Worked Examples:</strong> Growth Managed Cloud is USD $990/mo billed annually vs USD $1,290/mo month-to-month (23.2% savings) + USD $1,990 onboarding waived. Enterprise Managed Cloud annual savings are 20.1% (USD $2,790/mo vs USD $3,490/mo) + USD $3,990 onboarding waived.
               </p>
               <p>
-                <strong>Enterprise SLA:</strong> Up to 99.9% / 99.99% uptime SLA and 1-hour Severity-1 response are contractual commitments under Enterprise agreements backed by multi-AZ AWS Singapore clusters.
-              </p>
-              <p>
-                <strong>Grants (Singapore SMEs):</strong> Enterprise Singapore consolidated EDG and PSG into the EDGE Grant on 30 September 2026. Qualifying Singapore SMEs (registered and operating in Singapore, ≥30% local shareholding, annual turnover ≤S$100M or ≤200 employees) may apply via the Business Grants Portal for up to 50% support on standard digital/capability projects (subject to EnterpriseSG approval before any contract or payment).
+                <strong>Enterprise SLA:</strong> Up to 99.9% / 99.99% uptime SLA and 1-hour Severity-1 response are contractual commitments under Enterprise agreements backed by multi-AZ ASEAN cloud clusters.
               </p>
             </div>
           )}

@@ -8,31 +8,31 @@ import { trackEvent } from '@/lib/analytics'
 const securityPillars = [
   {
     icon: EyeOff,
-    title: 'Zero Raw Data Stored',
-    badge: 'Metadata Only',
+    title: 'Zero Raw Data Copied',
+    badge: 'Structure Only',
     description:
-      'Operates exclusively on schema metadata, column definitions, and AST syntax trees. Customer records and financial ledgers never leave your private database perimeter.',
+      'KaoinAI reads only your table structure and column names. Customer phone numbers, invoices, and financial ledgers never leave your company servers.',
   },
   {
     icon: Cpu,
-    title: 'Zero AI Model Training',
+    title: 'Never Used to Train AI',
     badge: 'Zero-Retention SLA',
     description:
-      'Strict contractual zero-retention SLAs. Proprietary queries, table structures, and corporate vocabulary are never stored or used to fine-tune public LLMs.',
+      'Strict contractual zero-retention guarantee. Your proprietary queries, table structures, and business definitions are never stored or used to train public AI models.',
   },
   {
     icon: Lock,
-    title: 'Cryptographic Isolation',
-    badge: 'TLS 1.3 & AES-256-GCM',
+    title: 'Bank-Grade Encryption',
+    badge: 'TLS 1.3 & AES-256',
     description:
-      'TLS 1.3 with forward secrecy in transit; in-memory configuration caching secured with AES-256-GCM envelope encryption and dual-custodian key management.',
+      'All connections use modern TLS 1.3 in transit and AES-256 encryption at rest with strict key isolation, protecting your system configuration at every step.',
   },
   {
     icon: Server,
-    title: 'Air-Gapped Sovereign VPC',
+    title: 'Runs Inside Your Network',
     badge: 'Zero Outbound Egress',
     description:
-      'Deployable as an isolated sovereign container in AWS (ap-southeast-1), Azure, or Google Cloud VPC, or on-premises without external network dependencies.',
+      'Deploy inside your own company servers or private cloud (AWS, Azure, or Google Cloud) with zero external data dependencies.',
   },
 ]
 
@@ -48,13 +48,13 @@ export default function SecurityTrust() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <p className="text-xs font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
-            Security &amp; Compliance Summary
+            Data Protection &amp; Trust
           </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Your Customer Data Never Leaves Your VPC
+            Your Customer &amp; Financial Data Never Leaves Your Servers
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed">
-            DPIAs and your data inventory, bound to the physical tables they describe, updated when the schema drifts.
+            Privacy and audit records stay tied to your real database tables and update automatically whenever IT changes a system.
           </p>
         </div>
 
@@ -89,18 +89,18 @@ export default function SecurityTrust() {
           })}
         </div>
 
-        {/* Plain-English Statute Summary + Link to Trust Layer (/security) */}
+        {/* Plain-English Regional Privacy Summary + Link to Trust Layer (/security) */}
         <Card className="p-6 sm:p-8 liquid-glass text-card-foreground flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
             <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
               <ShieldCheck className="w-4 h-4" />
-              <span>Regulatory Alignment &amp; Trust Layer</span>
+              <span>ASEAN Privacy Alignment &amp; IT Security Proof</span>
             </div>
             <p className="text-sm font-medium text-foreground leading-relaxed">
-              Blueprints map directly to Singapore MAS TRM Sections 11 &amp; 12 and Singapore PDPA Sections 4(2) &amp; 24, with table-bound DPIA ledgering following ISO/IEC 27701:2019 and SOC 2 Type II alignment.
+              Built to align with Malaysia PDPA, Indonesia UU PDP, Thailand PDPA, Philippines DPA, and Vietnam PDPD, alongside ISO/IEC 27701 and SOC 2 Type II controls.
             </p>
             <p className="text-xs text-muted-foreground">
-              How metadata-only cataloging, retention and encryption work — and what to request under NDA.
+              Forward the full technical architecture, encryption specs, and NDA security pack directly to your IT lead.
             </p>
           </div>
 

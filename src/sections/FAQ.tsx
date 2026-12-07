@@ -5,39 +5,39 @@ import { trackEvent } from '@/lib/analytics'
 
 const faqs = [
   {
-    question: 'What is KaoinAI and how is it different from legacy tools?',
+    question: "I'm a CEO / Managing Director, not an IT person—how do I get my team started?",
     answer:
-      'KaoinAI is an AI-enhanced data catalog, living knowledgebase, and governance platform for enterprise and growing-business databases. Unlike legacy tools ($30,000–$100,000+/yr licensing and 3–9 months onboarding), KaoinAI deploys in your VPC in up to 48 hours and binds DPIAs directly to physical tables.',
+      'Book a 15-minute walkthrough with us or forward our Security & Architecture page (/security) to your IT lead. Setup uses read-only access inside your own servers and takes under 48 hours, with no ERP or POS migration needed.',
   },
   {
-    question: 'How does KaoinAI connect to our databases, and is our data secure?',
+    question: 'What is KaoinAI and how is it different from expensive enterprise tools?',
     answer:
-      'KaoinAI connects via read-only credentials and operates exclusively on schema metadata and AST syntax trees—raw customer rows never leave your VPC. Connections use TLS 1.3 and AES-256-GCM, built according to SOC 2 Type II and ISO 27001 security standards.',
+      'KaoinAI is an automated plain-English data dictionary and privacy shield built for medium-sized ASEAN businesses with 2,000–3,000+ tables. Unlike legacy enterprise tools ($30,000–$100,000+/yr and 3–9 months of consulting), KaoinAI deploys in under 48 hours and keeps your definitions and audit records updated automatically.',
   },
   {
-    question: 'Which databases, data warehouses, and ERPs are supported?',
+    question: 'How does KaoinAI connect to our databases, and does our customer data stay safe?',
     answer:
-      'KaoinAI provides connectors for PostgreSQL, MySQL, Microsoft SQL Server, Supabase, MongoDB, Snowflake, Google BigQuery, Amazon Redshift, Databricks, Oracle NetSuite, SAP S/4HANA, and Salesforce CRM, plus custom JDBC/ODBC connectors.',
+      'KaoinAI connects via read-only credentials and reads only your table structure and column names—raw customer rows, phone numbers, and financial ledgers never leave your company servers. Connections use TLS 1.3 and AES-256 encryption.',
   },
   {
-    question: 'How does the PII Detection and compliance workflow work?',
+    question: 'Which ERPs, POS systems, and databases are supported?',
     answer:
-      'KaoinAI scans column names and metadata patterns to detect sensitive identifiers such as Singapore NRIC/FIN, payment data, and health records, then applies dynamic SHA-256 masking. Workflows map to Singapore PDPA, MAS TRM, Malaysia PDPA, Indonesia UU PDP, and GDPR.',
+      'KaoinAI works alongside PostgreSQL, MySQL, Microsoft SQL Server, Supabase, MongoDB, Snowflake, Google BigQuery, Amazon Redshift, Oracle NetSuite, SAP, Odoo-backed databases, and Salesforce, plus custom JDBC/ODBC connectors.',
   },
   {
-    question: 'How does KaoinAI tie DPIA and Data Inventory (RoPA) directly to database tables?',
+    question: 'How does customer data hiding and regional privacy compliance work?',
     answer:
-      'Instead of static spreadsheets, KaoinAI binds Data Protection Impact Assessments (DPIA) and living Records of Processing Activities (RoPA) to physical tables and columns. When a migration adds or changes a sensitive column, KaoinAI flags DPIA drift automatically.',
+      'KaoinAI automatically scans column names to detect sensitive customer IDs, phone numbers, and payment fields, then masks them before reports or AI tools see them. Audit records align with Malaysia PDPA, Indonesia UU PDP, Thailand PDPA, Philippines DPA, Vietnam PDPD, and GDPR.',
   },
   {
-    question: 'Do we need data engineers or SQL experts to use KaoinAI?',
+    question: 'Do our finance or operations managers need SQL skills to use KaoinAI?',
     answer:
-      'No. KaoinAI provides an AI-enhanced data catalog, plain-English business glossaries, and automated lineage graphs so compliance officers, DPOs, and analysts can govern schemas without writing SQL.',
+      'No. KaoinAI translates technical table and column names into a plain-English business dictionary so finance, sales, and operations teams can check agreed definitions without waiting on IT.',
   },
   {
-    question: 'Is there a Free Trial, and does it apply to both Cloud and On-Premises?',
+    question: 'Is there a Free Pilot, and how does pricing work?',
     answer:
-      '14-day pilot: on-premises / private VPC only, no credit card, zero data egress. Managed Cloud: a paid plan, or $0 as a founding customer. You can also explore the ungated product tour and synthetic simulation on this page before deploying.',
+      'Yes—we offer a 14-day private pilot inside your own servers with no credit card required and zero data leaving your network. Paid plans start at USD $490/mo (billed annually), or you can apply for one of 3 Founding ASEAN Partner slots with onboarding fees waived.',
   },
 ]
 

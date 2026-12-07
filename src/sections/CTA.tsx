@@ -110,12 +110,12 @@ export default function CTA() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 relative z-10">
         <div className="space-y-3">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-            Audit-ready data governance, without your data leaving your VPC.
+            One agreed source of truth, without your customer data leaving your servers.
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            14-day pilot: on-premises / private VPC only, no credit card, zero data egress. Managed Cloud: a paid plan, or $0 as a{' '}
+            14-day private pilot inside your own servers: no credit card, zero data leaves your network. Or apply for a{' '}
             <a href="#pricing" className="underline text-purple-700 dark:text-purple-400">
-              founding customer
+              Founding ASEAN Partner slot
             </a>
             .
           </p>
@@ -185,7 +185,7 @@ export default function CTA() {
                 }`}
               >
                 <Server className="w-4 h-4 shrink-0" />
-                <span>On-Premises / Private VPC (14-Day Pilot)</span>
+                <span>Inside Your Own Servers (14-Day Pilot)</span>
               </button>
               <button
                 type="button"
@@ -197,7 +197,7 @@ export default function CTA() {
                 }`}
               >
                 <Cloud className="w-4 h-4 shrink-0" />
-                <span>Managed Cloud (Paid / Cohort)</span>
+                <span>KaoinAI Managed Cloud</span>
               </button>
             </div>
 
@@ -235,13 +235,13 @@ export default function CTA() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="pilot-db">Primary database</Label>
+                <Label htmlFor="pilot-db">Main system or database (optional)</Label>
                 <Input
                   id="pilot-db"
                   type="text"
                   value={primaryDatabase}
                   onChange={(e) => setPrimaryDatabase(e.target.value)}
-                  placeholder="e.g. PostgreSQL, Snowflake"
+                  placeholder='e.g. Odoo, SAP, SQL Server, or "Ask my IT lead"'
                 />
               </div>
             </div>
@@ -256,7 +256,7 @@ export default function CTA() {
                   className="rounded border-border text-purple-600 focus:ring-purple-600 h-4 w-4"
                 />
                 <Calendar className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
-                <span>Book a 30-min pilot kickoff timeslot (optional, SGT / UTC+8)</span>
+                <span>Book a 30-min pilot kickoff timeslot (optional, UTC+8 / ASEAN Time)</span>
               </label>
 
               {scheduleKickoff && (
@@ -279,7 +279,7 @@ export default function CTA() {
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[11px] font-mono text-muted-foreground flex items-center gap-1 mr-1">
-                      <Clock className="w-3 h-3" /> SGT:
+                      <Clock className="w-3 h-3" /> UTC+8:
                     </span>
                     {TIME_SLOTS.map((slot) => (
                       <button
@@ -336,7 +336,7 @@ export default function CTA() {
                 <ArrowRight className="w-4 h-4" />
               </Button>
               <p className="text-xs text-muted-foreground text-center">
-                Setup instructions sent by our engineering team within 2 working days. In your own VPC or on-premises — no credit card required.
+                Setup instructions sent within 2 working days. Runs inside your own servers &mdash; no credit card required.
               </p>
             </div>
           </form>
@@ -356,7 +356,7 @@ export default function CTA() {
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-purple-700 dark:text-purple-400 hover:underline"
           >
             <FileText className="w-4 h-4 shrink-0" />
-            <span>Not ready for a pilot? Download the 2026 Singapore SME Data Governance &amp; PDPA Checklist — no sign-in</span>
+            <span>Not ready for a pilot? Download the 2026 ASEAN SME Data Governance &amp; Privacy Checklist &mdash; no sign-in</span>
             <Download className="w-3.5 h-3.5 shrink-0" />
           </a>
         </div>

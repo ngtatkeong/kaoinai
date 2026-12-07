@@ -1,4 +1,5 @@
-import { ArrowRight, PlayCircle, AlertTriangle, CheckCircle2, Lock, ShieldCheck } from 'lucide-react'
+import { Link } from 'react-router'
+import { ArrowRight, Calendar, AlertTriangle, CheckCircle2, Lock, ShieldCheck } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { trackEvent } from '@/lib/analytics'
 
@@ -25,33 +26,43 @@ export function Hero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Clear Benefit H1 + Plain-English What It Does (Zero Acronyms) */}
+          {/* Left Column: ASEAN SME CEO Positioning (Plain English, Zero Jargon) */}
           <div className="lg:col-span-6 space-y-6">
             <p className="text-xs font-mono font-semibold tracking-wider uppercase text-purple-700 dark:text-purple-400">
-              For IT, Data &amp; Operations Teams
+              For ASEAN Business Leaders &amp; Managing Directors
             </p>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15]">
-              Stop arguing over conflicting numbers from the same database.
+              Stop waiting days for IT&mdash;and stop arguing over conflicting company numbers.
             </h1>
 
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-              KaoinAI is an automated data catalog that documents every table in plain English, hides sensitive customer details, and keeps audit records ready inside your own network.
+              KaoinAI connects to your existing ERP, POS, and CRM databases inside your own servers, translates 2,000+ tables into plain English, hides sensitive customer details, and keeps audit records ready.
             </p>
 
             {/* Primary & Secondary CTAs with explicit next-step expectations */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="space-y-1.5">
                 <Button
+                  asChild
                   size="lg"
-                  onClick={() => scrollToSection('pilot', 'hero_start_14_day_pilot')}
                   className="w-full gap-2 text-sm font-semibold h-11 px-5 shadow-sm"
                 >
-                  <span>Start 14-day pilot</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <Link
+                    to="/contact?topic=CEO%2015-Min%20Walkthrough"
+                    onClick={() =>
+                      trackEvent('click_cta', {
+                        location: 'hero',
+                        label: 'hero_book_ceo_walkthrough',
+                      })
+                    }
+                  >
+                    <Calendar className="w-4 h-4" />
+                    <span>Book 15-min CEO walkthrough</span>
+                  </Link>
                 </Button>
                 <p className="text-xs text-muted-foreground leading-snug">
-                  Runs inside your own network. Setup instructions sent within 2 working days.
+                  Talk through your numbers &amp; systems. No technical prep needed.
                 </p>
               </div>
 
@@ -59,16 +70,35 @@ export function Hero() {
                 <Button
                   size="lg"
                   variant="outline"
-                  onClick={() => scrollToSection('product-tour', 'hero_see_product_tour')}
+                  onClick={() => scrollToSection('pilot', 'hero_start_14_day_pilot')}
                   className="w-full gap-2 text-sm font-semibold h-11 px-5 border-border/80 hover:bg-muted/60"
                 >
-                  <PlayCircle className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-                  <span>See the product tour</span>
+                  <span>Start 14-day private pilot</span>
+                  <ArrowRight className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                 </Button>
                 <p className="text-xs text-muted-foreground leading-snug">
-                  Explore the live dashboards yourself — no sign-up required.
+                  Runs inside your own servers. Setup takes under 48 hours.
                 </p>
               </div>
+            </div>
+
+            <div className="pt-1">
+              <Link
+                to="/security"
+                onClick={() =>
+                  trackEvent('click_cta', {
+                    location: 'hero',
+                    label: 'hero_it_security_handoff',
+                  })
+                }
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-purple-700 dark:hover:text-purple-400 transition-colors"
+              >
+                <span>Evaluating for IT or Compliance?</span>
+                <span className="underline underline-offset-4 font-semibold">
+                  See Security &amp; Architecture
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
 
@@ -129,7 +159,7 @@ export function Hero() {
               <div className="pt-3 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground">
                 <span>Runs inside your own servers</span>
                 <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
-                  0 bytes customer data exported
+                  Customer data never leaves your servers
                 </span>
               </div>
             </div>

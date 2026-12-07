@@ -6,30 +6,30 @@ import { trackEvent } from '@/lib/analytics'
 const GHOST_REVENUE = {
   before: {
     label: 'Without KaoinAI (Undocumented Columns)',
-    codeSnippet: `SELECT COUNT(*) FROM usr_v2\nWHERE stat_flg_3 = 1\n  AND is_churn != 'Y'; -- Undocumented flag`,
-    issueTitle: 'Fragmented Formulas & Undocumented Flags',
+    codeSnippet: `Sales report:  4% customer drop-off (uses flag_3)\nFinance report: 19% customer drop-off (uses paid_at)\n2,400+ tables across ERP, POS & CRM — nobody knows which is right.`,
+    issueTitle: 'Different Departments, Different Numbers',
     issueDescription:
-      'Marketing filters by is_churn while Finance filters by paid_at dates. Neither team knows which column is authoritative.',
-    impactBadge: 'Illustrative variance: 4% Marketing vs 19% Finance',
+      'Sales, Finance, and Warehouse pull from different columns across your ERP, POS, and CRM. Nobody documented what each field means.',
+    impactBadge: 'Example gap: 4% Sales vs 19% Finance',
     details: [
-      { label: 'Table Documentation', value: 'Stale wiki or none' },
+      { label: 'Table Documentation', value: 'Stale spreadsheet or none' },
       { label: 'Churn Reported', value: '4% vs 19% (same DB)' },
       { label: 'Single Source of Truth', value: 'Missing' },
-      { label: 'Engineering Verification', value: 'Manual SQL checks' },
+      { label: 'IT / Analyst Bottleneck', value: 'Wait 3–5 days for SQL checks' },
     ],
   },
   after: {
-    label: 'With KaoinAI (Living DB Knowledgebase)',
-    codeSnippet: `SELECT * FROM prod_marts.verified_mrr_cohorts\n-- Certified: Net MRR = Gross - Refunds - Taxes\n-- Verified Join Key: customer_id <-> stripe_id`,
-    solutionTitle: 'Living Semantic Glossary & Verified Joins',
+    label: 'With KaoinAI (Plain-English Dictionary)',
+    codeSnippet: `Agreed Definition: Verified Net Customer Drop-Off\nSource: ERP + POS + Payment Ledger (matched automatically)\nSensitive customer fields masked before anyone exports.`,
+    solutionTitle: 'One Agreed Business Dictionary',
     solutionDescription:
-      'KaoinAI indexes schemas, flags ambiguous status flags, and maintains a certified business glossary bound to tables.',
-    impactBadge: 'Single agreed metric definition bound to schema',
+      'KaoinAI maps your 2,000+ tables into plain English, aligns department definitions, and flags when IT changes a field.',
+    impactBadge: 'Single agreed number across every department',
     details: [
-      { label: 'Table Documentation', value: 'Self-updating catalog' },
-      { label: 'Churn Reported', value: 'One certified definition' },
-      { label: 'Single Source of Truth', value: 'Bound to physical tables' },
-      { label: 'SQL Expertise Required', value: 'No (plain-English glossary)' },
+      { label: 'Table Documentation', value: 'Always-current dictionary' },
+      { label: 'Churn Reported', value: 'One agreed number' },
+      { label: 'Single Source of Truth', value: 'Tied to live tables' },
+      { label: 'SQL Expertise Required', value: 'No (plain English)' },
     ],
   },
 }
@@ -74,13 +74,13 @@ export default function HorrorStoryBeforeAfter() {
       {/* Header */}
       <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10 space-y-3">
         <p className="text-xs font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
-          Illustrative Scenario • Same PostgreSQL Database
+          Why Growing SMEs Lose Confidence in Their Numbers
         </p>
         <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
           Two teams. One database. Two different answers.
         </h2>
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-          When Marketing calculates churn at 4%, but Finance reveals it is actually 19% — because nobody documented what the raw columns mean.
+          When Sales reports 4% customer drop-off but Finance reports 19%&mdash;and IT needs days to trace 2,400+ undocumented tables across ERP, POS, and e-commerce.
         </p>
       </div>
 

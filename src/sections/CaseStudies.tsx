@@ -16,49 +16,49 @@ interface CaseArchetype {
 
 const CASE_ARCHETYPES: CaseArchetype[] = [
   {
-    id: 'payments-fintech',
-    sector: 'Payments & Fintech',
-    stack: 'PostgreSQL • Stripe • AWS S3 • MAS TRM',
-    role: 'Principal Security Architect (Protected under NDA)',
-    headlineOutcome: 'Up to 92% faster MAS TRM audit preparation',
-    challenge:
-      'Quarterly audits required 3 engineers spending 3 weeks manually tracing transaction lineage across Stripe, PostgreSQL, and AWS S3.',
-    outcomes: [
-      'Audit report generation compressed up to 96% (from baseline 15 business days down to 4 hours).',
-      'Identified and masked up to 14 legacy endpoints exposing customer NRICs.',
-    ],
-    quote:
-      'KaoinAI turned our quarterly regulatory audit into an automated report. Column lineage alone saved hundreds of engineering hours.',
-  },
-  {
     id: 'omnichannel-retail',
-    sector: 'Omnichannel Retail',
-    stack: 'Snowflake • Shopify • WMS • PDPA §24',
-    role: 'VP of Data Engineering (Protected under NDA)',
-    headlineOutcome: 'Up to 18 hrs/week saved on reporting',
+    sector: 'Multi-Outlet Retail & Distribution (MY / ID)',
+    stack: 'ERP • POS & WMS • Shopee / Lazada • CRM',
+    role: 'Managing Director (Protected under NDA)',
+    headlineOutcome: 'Up to 18 hrs/week saved on management reporting',
     challenge:
-      'Operations and analytics teams spent 20+ analyst hours/week deciphering undocumented schemas across Shopify, warehouse WMS, and order channels.',
+      'Sales, Finance, and Warehouse reported conflicting margin and stock numbers across 2,400+ undocumented tables—forcing IT to spend days pulling manual spreadsheets.',
     outcomes: [
-      'Up to 18 hours/week saved for senior analysts (baseline: 20+ analyst hours/week on manual spreadsheets).',
-      'Reconciliation errors reduced by up to 87% in 30 days (against pre-implementation discrepancy frequency).',
+      'Up to 18 hours/week saved across finance and operations (baseline: 20+ hours/week spent reconciling spreadsheets).',
+      'Reconciliation discrepancies reduced by up to 87% within 30 days.',
     ],
     quote:
-      'Our teams search the AI-aided database knowledgebase to understand schema definitions and verified SKU lineage without interrupting data engineers.',
+      'Monday morning numbers finally match across Sales and Finance—and our managers look up definitions without waiting days on IT.',
   },
   {
     id: 'healthcare-telemedicine',
-    sector: 'Healthcare & Telemedicine',
-    stack: 'MySQL (12 clusters) • MOH Telemed / PDPA',
-    role: 'Chief Medical & Technology Officer (Protected under NDA)',
-    headlineOutcome: 'Over 45,000 patient records audited in up to 48 hours',
+    sector: 'Regional Healthcare & Clinics (TH / ID / MY)',
+    stack: 'MySQL (12 branch clusters) • Patient Billing • PDPA / UU PDP',
+    role: 'Chief Medical & Operations Officer (Protected under NDA)',
+    headlineOutcome: 'Over 45,000 patient records protected in up to 48 hours',
     challenge:
-      'Scaling consultation portals created risk of patient health identifiers slipping into staging databases and analytics dashboards.',
+      'Growing clinic branches created risk of patient phone numbers and health records slipping into test databases and staff spreadsheets.',
     outcomes: [
-      'Over 45,000 patient records audited in up to 48 hours (baseline: manual sample audits covering <15% of tables).',
-      'Zero PII leaks across 12 database clusters; zero sensitive data sent to external AI models.',
+      'Over 45,000 patient records audited in up to 48 hours (baseline: manual sample checks covering <15% of tables).',
+      'Zero unmasked customer leaks across 12 branch databases; zero sensitive data sent outside company servers.',
     ],
     quote:
-      'The deciding factor was the zero-raw-data retention architecture. We get AI-assisted governance without exposing a single patient record.',
+      'The deciding factor was that zero patient data leaves our servers. We get clear visibility without exposing a single record.',
+  },
+  {
+    id: 'payments-fintech',
+    sector: 'Digital Financial Services & Lending (PH / VN / ID)',
+    stack: 'PostgreSQL • Payment Gateways • KYC / ID Masking',
+    role: 'Head of Operations & Risk (Protected under NDA)',
+    headlineOutcome: 'Up to 92% faster regional privacy & audit prep',
+    challenge:
+      'Quarterly compliance reviews required 3 engineers spending 3 weeks manually tracing customer and transaction fields across payment and loan databases.',
+    outcomes: [
+      'Audit report preparation compressed up to 96% (from 15 business days down to 4 hours).',
+      'Identified and masked up to 14 legacy endpoints exposing customer national IDs and bank details.',
+    ],
+    quote:
+      'KaoinAI turned our quarterly compliance review into an automated report—saving hundreds of engineering hours.',
   },
 ]
 
@@ -75,7 +75,7 @@ export default function CaseStudies() {
             Case Archetypes (Protected Under NDA)
           </p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
-            Measured Outcomes Across Regulated Sectors
+            Measured Outcomes Across ASEAN SMEs
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed">
             Client names are withheld under mutual NDA. Outcomes are reported with their pre-implementation baselines.

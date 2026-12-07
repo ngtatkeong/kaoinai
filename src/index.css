@@ -132,6 +132,7 @@
     inset: -1px;
     border-radius: inherit;
     padding: 1.5px;
+    z-index: 2;
     background: linear-gradient(
       90deg,
       rgba(255, 255, 255, 1) 0%,
@@ -152,35 +153,36 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
+    z-index: 2;
     background-image:
       linear-gradient(
         90deg,
-        rgba(196, 181, 253, 0.38) 0%,
-        rgba(255, 255, 255, 0.28) 9%,
-        transparent 20%,
-        transparent 80%,
-        rgba(255, 255, 255, 0.28) 91%,
-        rgba(196, 181, 253, 0.38) 100%
+        rgba(167, 139, 250, 0.42) 0%,
+        rgba(255, 255, 255, 0.34) 10%,
+        transparent 24%,
+        transparent 76%,
+        rgba(255, 255, 255, 0.34) 90%,
+        rgba(167, 139, 250, 0.42) 100%
       ),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 18 L18 8 L34 2 M0 46 L22 36 L40 24 M0 78 L16 70 L32 54 L44 48 M0 112 L24 96 L42 88 M0 134 L20 124 L36 112' stroke='%234c1d95' stroke-opacity='0.34' stroke-width='1.35'/%3E%3Cpath d='M0 17 L18 7 L34 1 M0 45 L22 35 L40 23 M0 77 L16 69 L32 53 L44 47 M0 111 L24 95 L42 87 M0 133 L20 123 L36 111' stroke='%23ffffff' stroke-opacity='0.92' stroke-width='1.1'/%3E%3Cpath d='M18 8 L24 22 M22 36 L14 52 M16 70 L28 82 M24 96 L18 110' stroke='%235b21b6' stroke-opacity='0.28' stroke-width='1'/%3E%3Cpath d='M140 14 L118 26 L102 20 M140 48 L116 38 L98 46 M140 82 L120 70 L104 60 L96 64 M140 110 L114 98 L98 106 M140 132 L122 122 L106 128' stroke='%234c1d95' stroke-opacity='0.34' stroke-width='1.35'/%3E%3Cpath d='M140 13 L118 25 L102 19 M140 47 L116 37 L98 45 M140 81 L120 69 L104 59 L96 63 M140 109 L114 97 L98 105 M140 131 L122 121 L106 127' stroke='%23ffffff' stroke-opacity='0.92' stroke-width='1.1'/%3E%3Cpath d='M118 26 L124 38 M116 38 L126 52 M120 70 L112 84 M114 98 L122 112' stroke='%235b21b6' stroke-opacity='0.28' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='140' viewBox='0 0 160 140'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 16 L22 6 L40 2 M0 44 L26 32 L46 18 M0 76 L20 66 L38 48 L52 40 M0 110 L28 92 L48 82 M0 134 L24 122 L42 108' stroke='%233b0764' stroke-opacity='0.64' stroke-width='1.85'/%3E%3Cpath d='M0 15 L22 5 L40 1 M0 43 L26 31 L46 17 M0 75 L20 65 L38 47 L52 39 M0 109 L28 91 L48 81 M0 133 L24 121 L42 107' stroke='%23ffffff' stroke-opacity='0.98' stroke-width='1.4'/%3E%3Cpath d='M22 6 L30 22 L20 30 M26 32 L16 52 L28 60 M20 66 L34 82 L24 94 M28 92 L20 112 L32 120' stroke='%234c1d95' stroke-opacity='0.52' stroke-width='1.25'/%3E%3Cpath d='M160 14 L134 26 L116 18 M160 48 L132 36 L112 46 M160 82 L136 68 L118 56 L106 62 M160 112 L130 96 L112 106 M160 134 L138 120 L118 128' stroke='%233b0764' stroke-opacity='0.64' stroke-width='1.85'/%3E%3Cpath d='M160 13 L134 25 L116 17 M160 47 L132 35 L112 45 M160 81 L136 67 L118 55 L106 61 M160 111 L130 95 L112 105 M160 133 L138 119 L118 127' stroke='%23ffffff' stroke-opacity='0.98' stroke-width='1.4'/%3E%3Cpath d='M134 26 L142 40 L130 48 M132 36 L144 54 L132 62 M136 68 L126 84 L138 92 M130 96 L140 114 L126 122' stroke='%234c1d95' stroke-opacity='0.52' stroke-width='1.25'/%3E%3C/g%3E%3C/svg%3E");
     background-repeat: no-repeat, repeat-y;
     background-size: 100% 100%, 100% 140px;
     -webkit-mask-image: linear-gradient(
       90deg,
       rgba(0, 0, 0, 1) 0%,
-      rgba(0, 0, 0, 0.72) 10%,
-      rgba(0, 0, 0, 0) 24%,
-      rgba(0, 0, 0, 0) 76%,
-      rgba(0, 0, 0, 0.72) 90%,
+      rgba(0, 0, 0, 0.88) 14%,
+      rgba(0, 0, 0, 0) 30%,
+      rgba(0, 0, 0, 0) 70%,
+      rgba(0, 0, 0, 0.88) 86%,
       rgba(0, 0, 0, 1) 100%
     );
     mask-image: linear-gradient(
       90deg,
       rgba(0, 0, 0, 1) 0%,
-      rgba(0, 0, 0, 0.72) 10%,
-      rgba(0, 0, 0, 0) 24%,
-      rgba(0, 0, 0, 0) 76%,
-      rgba(0, 0, 0, 0.72) 90%,
+      rgba(0, 0, 0, 0.88) 14%,
+      rgba(0, 0, 0, 0) 30%,
+      rgba(0, 0, 0, 0) 70%,
+      rgba(0, 0, 0, 0.88) 86%,
       rgba(0, 0, 0, 1) 100%
     );
     pointer-events: none;
@@ -202,15 +204,17 @@
       0 20px 44px -14px rgba(0, 0, 0, 0.7);
   }
   .dark .liquid-glass::after {
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0.03) 7%,
-      transparent 16%,
-      transparent 84%,
-      rgba(167, 139, 250, 0.08) 93%,
-      rgba(255, 255, 255, 0.14) 100%
-    );
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(167, 139, 250, 0.1) 10%,
+        transparent 24%,
+        transparent 76%,
+        rgba(167, 139, 250, 0.1) 90%,
+        rgba(255, 255, 255, 0.18) 100%
+      ),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='140' viewBox='0 0 160 140'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 16 L22 6 L40 2 M0 44 L26 32 L46 18 M0 76 L20 66 L38 48 L52 40 M0 110 L28 92 L48 82 M0 134 L24 122 L42 108' stroke='%23090d16' stroke-opacity='0.75' stroke-width='1.85'/%3E%3Cpath d='M0 15 L22 5 L40 1 M0 43 L26 31 L46 17 M0 75 L20 65 L38 47 L52 39 M0 109 L28 91 L48 81 M0 133 L24 121 L42 107' stroke='%23e9d5ff' stroke-opacity='0.78' stroke-width='1.35'/%3E%3Cpath d='M22 6 L30 22 L20 30 M26 32 L16 52 L28 60 M20 66 L34 82 L24 94 M28 92 L20 112 L32 120' stroke='%23c4b5fd' stroke-opacity='0.48' stroke-width='1.2'/%3E%3Cpath d='M160 14 L134 26 L116 18 M160 48 L132 36 L112 46 M160 82 L136 68 L118 56 L106 62 M160 112 L130 96 L112 106 M160 134 L138 120 L118 128' stroke='%23090d16' stroke-opacity='0.75' stroke-width='1.85'/%3E%3Cpath d='M160 13 L134 25 L116 17 M160 47 L132 35 L112 45 M160 81 L136 67 L118 55 L106 61 M160 111 L130 95 L112 105 M160 133 L138 119 L118 127' stroke='%23e9d5ff' stroke-opacity='0.78' stroke-width='1.35'/%3E%3Cpath d='M134 26 L142 40 L130 48 M132 36 L144 54 L132 62 M136 68 L126 84 L138 92 M130 96 L140 114 L126 122' stroke='%23c4b5fd' stroke-opacity='0.48' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
   }
   .liquid-glass-bar {
     background: rgba(255, 255, 255, 0.58);
