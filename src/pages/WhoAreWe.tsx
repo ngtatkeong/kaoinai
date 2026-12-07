@@ -78,6 +78,23 @@ export default function WhoAreWe() {
             <div className="text-xs text-slate-500 font-medium mt-0.5">Statutory Regulatory Rigor</div>
           </div>
         </div>
+
+        {/* Team & Architecture Session Visual */}
+        <div className="mt-8 liquid-glass rounded-3xl p-2 sm:p-3 overflow-hidden">
+          <div className="rounded-2xl overflow-hidden aspect-[16/9] max-h-[420px] w-full relative">
+            <img
+              src="/team/advisory-session.jpg"
+              alt="KaoinAI Pte. Ltd. architecture and business review session"
+              className="w-full h-full object-cover object-center"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <div className="px-3 pt-2.5 pb-1 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+            <span className="font-medium">Architecture &amp; product strategy review — Singapore HQ &amp; Kuala Lumpur engineering</span>
+            <span className="font-mono text-[11px] text-purple-700 dark:text-purple-300">KaoinAI Pte. Ltd. • UEN 202637446N</span>
+          </div>
+        </div>
       </div>
 
       {/* Category Filter */}
