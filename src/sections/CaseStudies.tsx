@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { ArrowRight, Quote, CheckCircle2 } from 'lucide-react'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { trackEvent } from '@/lib/analytics'
 
@@ -112,15 +112,12 @@ export default function CaseStudies() {
                   ))}
                 </ul>
 
-                <blockquote className="p-3.5 rounded-xl bg-muted/40 border border-border/60 text-xs text-muted-foreground italic space-y-1.5">
-                  <div className="flex items-start gap-2">
-                    <Quote className="w-3.5 h-3.5 text-purple-600 shrink-0 mt-0.5" />
-                    <span>&ldquo;{item.quote}&rdquo;</span>
+                <div className="p-3.5 rounded-xl bg-muted/40 border border-border/60 text-xs text-muted-foreground space-y-1.5">
+                  <div className="font-mono text-[11px] font-semibold text-purple-700 dark:text-purple-400">
+                    {item.role}
                   </div>
-                  <footer className="not-italic font-mono text-[11px] text-foreground pt-1">
-                    — {item.role}
-                  </footer>
-                </blockquote>
+                  <p className="text-foreground/90 leading-relaxed">{item.quote}</p>
+                </div>
               </div>
 
               <div className="pt-5 mt-5 border-t border-border/60">

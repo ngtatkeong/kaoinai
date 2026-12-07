@@ -17,6 +17,7 @@ import {
   RefreshCw,
   ExternalLink
 } from 'lucide-react'
+import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { trackEvent } from '@/lib/analytics'
 import { getWhatsAppUrl } from '@/lib/whatsapp'
@@ -331,7 +332,7 @@ export default function InteractiveDemo() {
   }
 
   return (
-    <section id="sandbox" className="py-20 sm:py-28 bg-gradient-to-b from-purple-50 via-white to-purple-100 text-purple-950 relative overflow-hidden scroll-mt-20">
+    <section id="sandbox" className="py-20 sm:py-28 bg-gradient-to-b from-purple-50 via-white to-purple-100 dark:from-background dark:via-purple-950/15 dark:to-background text-purple-950 dark:text-foreground relative overflow-hidden scroll-mt-20">
       <span id="demo" className="sr-only" aria-hidden="true" />
       {/* Background ambient lighting */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -342,26 +343,26 @@ export default function InteractiveDemo() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold uppercase tracking-wider mb-4 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200 text-xs font-bold uppercase tracking-wider mb-4 shadow-xs">
             <Sparkles size={14} />
             <span>Simulation • Synthetic Data Only</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-purple-950 tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-purple-950 dark:text-foreground tracking-tight mb-4">
             See KaoinAI in Action (Simulation) — Before Touching Your Database
           </h2>
-          <p className="text-base sm:text-lg text-purple-950 font-semibold leading-relaxed mb-2">
+          <p className="text-base sm:text-lg text-purple-950 dark:text-foreground font-semibold leading-relaxed mb-2">
             Simulation — synthetic data only; no connection to your database.
           </p>
-          <p className="text-sm sm:text-base text-purple-900/75 leading-relaxed mb-4">
+          <p className="text-sm sm:text-base text-purple-900/75 dark:text-muted-foreground leading-relaxed mb-4">
             Five pre-written scenario cards and a mock console demonstrating how KaoinAI indexes schemas, detects PII, and traces lineage without connecting to your production infrastructure.
           </p>
-          <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-purple-50 border border-purple-200/80 text-sm text-purple-950 shadow-xs">
-            <span className="text-purple-700 font-medium">Looking for the real production app?</span>
+          <div className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-purple-50 dark:bg-card border border-purple-200/80 dark:border-border text-sm text-purple-950 dark:text-foreground shadow-xs">
+            <span className="text-purple-700 dark:text-purple-300 font-medium">Looking for the real production app?</span>
             <a
               href="https://app.kaoinai.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-bold text-purple-700 hover:text-purple-900 underline underline-offset-4"
+              className="inline-flex items-center gap-1.5 font-bold text-purple-700 dark:text-purple-300 hover:text-purple-900 dark:hover:text-white underline underline-offset-4"
             >
               app.kaoinai.com
               <ExternalLink size={13} className="shrink-0" />
@@ -380,21 +381,21 @@ export default function InteractiveDemo() {
                 onClick={() => handleScenarioChange(scenario)}
                 className={`flex flex-col justify-between text-left p-4 sm:p-5 rounded-2xl transition-all border cursor-pointer ${
                   isSelected
-                    ? 'bg-purple-50 border-purple-400 ring-2 ring-purple-300 shadow-xl shadow-purple-200/60'
-                    : 'liquid-glass hover:border-purple-300'
+                    ? 'bg-purple-50 dark:bg-purple-950/70 border-purple-400 dark:border-purple-500 ring-2 ring-purple-300 dark:ring-purple-500/40 shadow-xl shadow-purple-200/60 dark:shadow-none'
+                    : 'bg-white/90 dark:bg-card/90 border-border hover:border-purple-400 shadow-sm'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between w-full mb-3 gap-2">
-                    <div className={`p-2.5 rounded-xl shrink-0 ${isSelected ? 'bg-purple-600 text-white' : 'bg-purple-100 text-purple-600'}`}>
+                    <div className={`p-2.5 rounded-xl shrink-0 ${isSelected ? 'bg-purple-600 text-white' : 'bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300'}`}>
                       <IconComponent size={18} />
                     </div>
                     <span className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full border whitespace-nowrap shrink-0 ${scenario.badgeColor}`}>
                       {scenario.category}
                     </span>
                   </div>
-                  <h3 className="font-bold text-sm sm:text-base text-purple-950 mb-1.5 leading-snug">{scenario.title}</h3>
-                  <p className="text-xs text-purple-900/75 leading-relaxed">{scenario.prompt}</p>
+                  <h3 className="font-bold text-sm sm:text-base text-purple-950 dark:text-foreground mb-1.5 leading-snug">{scenario.title}</h3>
+                  <p className="text-xs text-purple-900/75 dark:text-slate-300 leading-relaxed">{scenario.prompt}</p>
                 </div>
               </button>
             )
@@ -535,6 +536,9 @@ export default function InteractiveDemo() {
             )}
             {activeTab === 'insights' && (
               <div className="space-y-4 w-full">
+                <div className="px-3.5 py-2 rounded-lg bg-emerald-500/10 border border-emerald-400/25 text-xs text-emerald-200">
+                  <strong>Plain-English Takeaway:</strong> See the exact business impact and recommended fix before your IT team touches any code.
+                </div>
                 <div className="p-4 rounded-xl bg-purple-950/30 border border-purple-800/40 flex items-start gap-3">
                   <CheckCircle2 size={20} className="text-purple-400 shrink-0 mt-0.5" />
                   <div>
@@ -563,6 +567,9 @@ export default function InteractiveDemo() {
 
             {activeTab === 'sql' && (
               <div className="relative w-full">
+                <div className="mb-3 px-3.5 py-2 rounded-lg bg-purple-500/15 border border-purple-400/30 text-xs text-purple-200">
+                  <strong>Plain-English Takeaway:</strong> Your IT lead runs read-only checks inside your own servers—zero customer rows leave your network.
+                </div>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-mono text-slate-200">PostgreSQL / Snowflake Compliant Dialect</span>
                   <button
@@ -589,6 +596,9 @@ export default function InteractiveDemo() {
 
             {activeTab === 'lineage' && (
               <div className="space-y-6 py-2 w-full">
+                <div className="px-3.5 py-2 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-xs text-indigo-200">
+                  <strong>Plain-English Takeaway:</strong> Trace exactly how numbers move from your ERP, POS, or CRM into management reports.
+                </div>
                 <div className="text-xs font-mono text-slate-300">
                   Automated End-to-End Lineage Path (Zero manual YAML configuration required):
                 </div>
@@ -648,17 +658,42 @@ export default function InteractiveDemo() {
           </div>
         </div>
 
+        {/* Prominent Conversion Bar Below Simulation Console */}
+        <div className="-mt-8 mb-10 p-5 sm:p-6 rounded-2xl bg-card text-card-foreground border border-border shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h3 className="text-base sm:text-lg font-bold text-foreground">
+              Ready to run this on your own 2,000+ tables?
+            </h3>
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              Deploys inside your own servers in under 48 hours with zero customer data leaving your network.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Button asChild className="font-semibold gap-1.5">
+              <Link to="/#pilot">
+                <span>Start 14-Day Pilot</span>
+                <ArrowRight size={15} />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" className="font-semibold">
+              <Link to="/contact?topic=CEO%2015-Min%20Walkthrough">
+                Book 15-Min Walkthrough
+              </Link>
+            </Button>
+          </div>
+        </div>
+
         {/* Methodology Note (visible, readable size) */}
-        <p className="text-xs text-slate-700 text-center -mt-4 mb-10 max-w-4xl mx-auto leading-relaxed bg-white/80 p-4 rounded-xl border border-purple-200/70">
+        <p className="text-xs text-slate-700 dark:text-slate-300 text-center mb-10 max-w-4xl mx-auto leading-relaxed bg-white/80 dark:bg-card/80 p-4 rounded-xl border border-purple-200/70 dark:border-border">
           <strong>Simulation Methodology:</strong> Specific scenario outputs (e.g. $284,500 ARR risk across 42 accounts, 1,420 NRIC identifiers, $5,700 currency discrepancy across 43 checkouts, 1,680 golden records, and 14 tables) are demonstrated using standardized multi-source benchmark sandbox datasets (incorporating synthetic Stripe billing logs, Shopify order events, and PostgreSQL CRM schemas). Query execution latencies (&lt; 120ms to 210ms) and confidence scores are evaluated against baseline manual querying workflows (e.g. manual ad-hoc SQL formulation averaging 3–5 days, unindexed staging tables, and disconnected spreadsheets). Live query response times and match precision vary based on underlying database engine, hardware sizing, and network topography.
         </p>
 
         {/* Try Your Own Prompt Interactive Box */}
-        <div className="bg-gradient-to-r from-purple-100 via-white to-purple-50 rounded-2xl p-6 sm:p-8 border border-purple-200 text-center max-w-4xl mx-auto shadow-lg shadow-purple-100/60">
-          <h3 className="text-xl sm:text-2xl font-bold text-purple-950 mb-2">
+        <div className="bg-gradient-to-r from-purple-100 via-white to-purple-50 dark:from-purple-950/40 dark:via-card dark:to-background rounded-2xl p-6 sm:p-8 border border-purple-200 dark:border-border text-center max-w-4xl mx-auto shadow-lg shadow-purple-100/60 dark:shadow-none">
+          <h3 className="text-xl sm:text-2xl font-bold text-purple-950 dark:text-foreground mb-2">
             Want to test your own business question?
           </h3>
-          <p className="text-sm text-purple-900/70 max-w-xl mx-auto mb-6">
+          <p className="text-sm text-purple-900/70 dark:text-muted-foreground max-w-xl mx-auto mb-6">
             Type an operational inquiry below or test it on your actual database schema during our complimentary 14-day on-premises pilot (exclusive to On-Prem / VPC).
           </p>
 

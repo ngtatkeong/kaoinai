@@ -329,32 +329,32 @@ Consultant Direct Email: tk.ng@kaoinai.com`
           {/* Left Column: Direct Channels (Host Card, WhatsApp & Contact Cards) */}
           <div className="lg:col-span-5 space-y-5 sm:space-y-6">
             {/* Principal Solutions Architect Profile Card */}
-            <div className="bg-white rounded-3xl p-5 sm:p-7 border border-purple-200/80 shadow-md relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-purple-100/50 rounded-full blur-2xl -mr-8 -mt-8 pointer-events-none" />
+            <div className="bg-card text-card-foreground rounded-3xl p-5 sm:p-7 border border-border shadow-md relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl -mr-8 -mt-8 pointer-events-none" />
               
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#5b2d6e] to-[#8d448b] text-white flex items-center justify-center font-extrabold text-xl shadow-md shrink-0 ring-4 ring-purple-50">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#5b2d6e] to-[#8d448b] text-white flex items-center justify-center font-extrabold text-xl shadow-md shrink-0 ring-4 ring-purple-500/20">
                   <UserCheck size={28} className="text-white" />
                 </div>
                 <div className="min-w-0">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-50 text-[#5b2d6e] text-[11px] font-bold mb-1 border border-purple-100">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-50 dark:bg-purple-950/60 text-[#5b2d6e] dark:text-purple-200 text-[11px] font-bold mb-1 border border-purple-200 dark:border-purple-800">
                     <UserCheck size={12} />
                     <span>Principal Solutions Architect</span>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 tracking-tight">Tat Keong Ng</h3>
-                  <p className="text-xs font-semibold text-gray-600">Enterprise AI &amp; Data Governance Practice</p>
+                  <h3 className="text-xl font-bold text-foreground tracking-tight">Tat Keong Ng</h3>
+                  <p className="text-xs font-semibold text-muted-foreground">Enterprise AI &amp; Data Governance Practice</p>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3.5 border-t border-gray-100 space-y-2.5 text-xs text-gray-600">
+              <div className="mt-4 pt-3.5 border-t border-border space-y-2.5 text-xs text-muted-foreground">
                 <div className="flex items-center gap-2">
-                  <Mail size={14} className="text-[#5b2d6e] shrink-0" />
-                  <a href="mailto:tk.ng@kaoinai.com" className="font-semibold text-gray-900 hover:text-[#5b2d6e] transition-colors underline decoration-purple-200">
+                  <Mail size={14} className="text-purple-700 dark:text-purple-400 shrink-0" />
+                  <a href="mailto:tk.ng@kaoinai.com" className="font-semibold text-foreground hover:text-purple-700 dark:hover:text-purple-400 transition-colors underline decoration-purple-400/50">
                     tk.ng@kaoinai.com
                   </a>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock size={14} className="text-[#5b2d6e] shrink-0" />
+                  <Clock size={14} className="text-purple-700 dark:text-purple-400 shrink-0" />
                   <span>Singapore / Malaysia Time (SGT, UTC+8)</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -433,65 +433,65 @@ Consultant Direct Email: tk.ng@kaoinai.com`
             </div>
 
             {/* General Email & Operational Details */}
-            <div className="bg-white rounded-3xl p-5 sm:p-7 border border-gray-200 shadow-sm space-y-4">
-              <h3 className="text-base font-bold text-gray-900 border-b border-gray-100 pb-2.5">
+            <div className="bg-card text-card-foreground rounded-3xl p-5 sm:p-7 border border-border shadow-sm space-y-4">
+              <h3 className="text-base font-bold text-foreground border-b border-border pb-2.5">
                 Other Ways to Connect
               </h3>
 
               <div className="space-y-3.5">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-purple-50 text-[#5b2d6e] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 flex items-center justify-center shrink-0 mt-0.5">
                     <Mail size={16} />
                   </div>
                   <div>
-                    <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider block">General &amp; Technical Support</span>
-                    <a href="mailto:hello@kaoinai.com" className="text-xs font-medium text-gray-900 hover:text-[#5b2d6e] transition-colors">
+                    <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">General &amp; Technical Support</span>
+                    <a href="mailto:hello@kaoinai.com" className="text-xs font-medium text-foreground hover:text-purple-700 dark:hover:text-purple-400 transition-colors">
                       hello@kaoinai.com
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-purple-50 text-[#5b2d6e] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 flex items-center justify-center shrink-0 mt-0.5">
                     <UserCheck size={16} />
                   </div>
                   <div>
-                    <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider block">Data Protection Officer (DPO)</span>
-                    <a href="mailto:tk.ng@kaoinai.com" className="text-xs font-semibold text-purple-950 hover:text-[#5b2d6e] transition-colors block">
+                    <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">Data Protection Officer (DPO)</span>
+                    <a href="mailto:tk.ng@kaoinai.com" className="text-xs font-semibold text-foreground hover:text-purple-700 dark:hover:text-purple-400 transition-colors block">
                       Ng Tat Keong &bull; tk.ng@kaoinai.com
                     </a>
-                    <span className="text-[10px] text-gray-500 block">
-                      Statutory PDPA Notices, DSAR &amp; <Link to="/dpa" className="text-purple-600 underline font-medium">PDPA Agreement</Link>
+                    <span className="text-[10px] text-muted-foreground block">
+                      Statutory PDPA Notices, DSAR &amp; <Link to="/dpa" className="text-purple-600 dark:text-purple-400 underline font-medium">PDPA Agreement</Link>
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-purple-50 text-[#5b2d6e] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 flex items-center justify-center shrink-0 mt-0.5">
                     <Building2 size={16} />
                   </div>
                   <div>
-                    <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider block">ERP &amp; Channel Partnerships</span>
-                    <a href="mailto:partners@kaoinai.com" className="text-xs font-medium text-gray-900 hover:text-[#5b2d6e] transition-colors">
+                    <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">ERP &amp; Channel Partnerships</span>
+                    <a href="mailto:partners@kaoinai.com" className="text-xs font-medium text-foreground hover:text-purple-700 dark:hover:text-purple-400 transition-colors">
                       partners@kaoinai.com
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-purple-50 text-[#5b2d6e] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 flex items-center justify-center shrink-0 mt-0.5">
                     <MapPin size={16} />
                   </div>
                   <div>
-                    <span className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider block">Corporate HQ &amp; Engineering Ops</span>
-                    <span className="text-xs font-medium text-gray-900">
+                    <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider block">Corporate HQ &amp; Engineering Ops</span>
+                    <span className="text-xs font-medium text-foreground">
                       Corporate HQ: Singapore (KaoinAI Pte. Ltd.) &bull; Engineering &amp; Cloud Ops: Kuala Lumpur, Malaysia
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-gray-100 flex items-center gap-2.5 text-[11px] text-emerald-700 bg-emerald-50/60 p-2.5 rounded-xl">
+              <div className="pt-3 border-t border-border flex items-center gap-2.5 text-[11px] text-emerald-700 dark:text-emerald-300 bg-emerald-50/60 dark:bg-emerald-950/40 p-2.5 rounded-xl">
                 <ShieldCheck size={16} className="shrink-0" />
                 <span>Zero-data-ingestion architecture. Customer metadata encrypted via TLS 1.3 &amp; AES-256.</span>
               </div>
@@ -499,21 +499,21 @@ Consultant Direct Email: tk.ng@kaoinai.com`
           </div>
 
           {/* Right Column: Dynamic Tab (1-on-1 Calendar Booking or Inquiry Form) */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-8 lg:p-10 border border-gray-200 shadow-xl">
+          <div className="lg:col-span-7 bg-card text-card-foreground rounded-3xl p-5 sm:p-8 lg:p-10 border border-border shadow-xl">
             {/* Top Navigation Tabs */}
-            <div className="flex p-1.5 bg-slate-100 rounded-2xl mb-8 border border-slate-200/80">
+            <div className="flex p-1.5 bg-muted rounded-2xl mb-8 border border-border">
               <button
                 type="button"
                 onClick={() => setActiveTab('calendar')}
-                className={`flex-1 flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
+                className={`flex-1 flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer ${
                   activeTab === 'calendar'
-                    ? 'bg-white text-[#5b2d6e] shadow-sm ring-1 ring-black/5'
-                    : 'text-gray-600 hover:text-gray-900'
+                    ? 'bg-background text-purple-700 dark:text-purple-300 shadow-sm ring-1 ring-border'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <Calendar size={15} className={`shrink-0 ${activeTab === 'calendar' ? 'text-[#5b2d6e]' : 'text-gray-500'}`} />
+                <Calendar size={15} className={`shrink-0 ${activeTab === 'calendar' ? 'text-purple-700 dark:text-purple-300' : 'text-muted-foreground'}`} />
                 <span>Book a 1-on-1 Architecture Review</span>
-                <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] bg-purple-100 text-[#5b2d6e] font-semibold whitespace-nowrap shrink-0">
+                <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-200 font-semibold whitespace-nowrap shrink-0">
                   Google Calendar
                 </span>
               </button>
@@ -521,13 +521,13 @@ Consultant Direct Email: tk.ng@kaoinai.com`
               <button
                 type="button"
                 onClick={() => setActiveTab('inquiry')}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                className={`flex-1 flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === 'inquiry'
-                    ? 'bg-white text-[#5b2d6e] shadow-sm ring-1 ring-black/5'
-                    : 'text-gray-600 hover:text-gray-900'
+                    ? 'bg-background text-purple-700 dark:text-purple-300 shadow-sm ring-1 ring-border'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <Mail size={16} className={activeTab === 'inquiry' ? 'text-[#5b2d6e]' : 'text-gray-500'} />
+                <Mail size={16} className={activeTab === 'inquiry' ? 'text-purple-700 dark:text-purple-300' : 'text-muted-foreground'} />
                 <span>Send General Inquiry</span>
               </button>
             </div>
@@ -698,7 +698,7 @@ Consultant Direct Email: tk.ng@kaoinai.com`
 
                     {/* Step 1: Session Duration */}
                     <div className="space-y-2">
-                      <label className="text-xs font-bold text-gray-800 uppercase tracking-wider block">
+                      <label className="text-xs font-bold text-foreground uppercase tracking-wider block">
                         1. Select Session Type &amp; Duration
                       </label>
                       <div className="grid sm:grid-cols-3 gap-2.5">
@@ -707,19 +707,19 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                             key={dur.minutes}
                             type="button"
                             onClick={() => setSelectedDuration(dur.minutes)}
-                            className={`p-3 rounded-xl border text-left transition-all relative ${
+                            className={`p-3 rounded-xl border text-left transition-all relative cursor-pointer ${
                               selectedDuration === dur.minutes
-                                ? 'border-[#5b2d6e] bg-purple-50/70 shadow-xs ring-2 ring-[#5b2d6e]/20'
-                                : 'border-gray-200 bg-white hover:border-gray-300'
+                                ? 'border-purple-600 bg-purple-50/70 dark:bg-purple-950/50 shadow-xs ring-2 ring-purple-500/30'
+                                : 'border-border bg-background hover:border-purple-400'
                             }`}
                           >
                             {dur.recommended && (
-                              <span className="absolute -top-2 right-2 px-1.5 py-0.5 rounded-full bg-[#5b2d6e] text-white text-[9px] font-bold">
+                              <span className="absolute -top-2 right-2 px-1.5 py-0.5 rounded-full bg-purple-700 text-white text-[9px] font-bold">
                                 Recommended
                               </span>
                             )}
-                            <div className="font-bold text-xs text-gray-900">{dur.title}</div>
-                            <div className="text-[11px] text-gray-500 mt-1 leading-snug">{dur.description}</div>
+                            <div className="font-bold text-xs text-foreground">{dur.title}</div>
+                            <div className="text-[11px] text-muted-foreground mt-1 leading-snug">{dur.description}</div>
                           </button>
                         ))}
                       </div>
@@ -728,10 +728,10 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                     {/* Step 2: Select Date */}
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold text-gray-800 uppercase tracking-wider block">
+                        <label className="text-xs font-bold text-foreground uppercase tracking-wider block">
                           2. Select Meeting Date
                         </label>
-                        <span className="text-[11px] text-gray-500">Upcoming Business Days</span>
+                        <span className="text-[11px] text-muted-foreground">Upcoming Business Days</span>
                       </div>
 
                       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -740,10 +740,10 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                             key={day.dateStr}
                             type="button"
                             onClick={() => setSelectedDate(day.dateStr)}
-                            className={`py-2.5 px-2 rounded-xl border text-center transition-all ${
+                            className={`py-2.5 px-2 rounded-xl border text-center transition-all cursor-pointer ${
                               selectedDate === day.dateStr
-                                ? 'border-[#5b2d6e] bg-[#5b2d6e] text-white font-bold shadow-xs'
-                                : 'border-gray-200 bg-white text-gray-700 hover:border-purple-200 hover:bg-purple-50/30 text-xs font-medium'
+                                ? 'border-purple-700 bg-purple-700 text-white font-bold shadow-xs'
+                                : 'border-border bg-background text-foreground hover:border-purple-400 text-xs font-medium'
                             }`}
                           >
                             <span className="block text-[11px] leading-tight">{day.label}</span>
@@ -753,13 +753,13 @@ Consultant Direct Email: tk.ng@kaoinai.com`
 
                       {/* Custom Date Picker */}
                       <div className="pt-1 flex items-center gap-2">
-                        <span className="text-xs text-gray-500">Or pick specific date:</span>
+                        <span className="text-xs text-muted-foreground">Or pick specific date:</span>
                         <Input
                           type="date"
                           value={selectedDate}
                           min={new Date().toISOString().split('T')[0]}
                           onChange={(e) => setSelectedDate(e.target.value)}
-                          className="w-auto h-9 text-xs rounded-xl"
+                          className="w-auto h-9 text-xs rounded-xl bg-background text-foreground border-input"
                         />
                       </div>
                     </div>
@@ -767,16 +767,16 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                     {/* Step 3: Select SGT Time Slot */}
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold text-gray-800 uppercase tracking-wider block">
+                        <label className="text-xs font-bold text-foreground uppercase tracking-wider block">
                           3. Select Time Slot (Singapore Time &bull; SGT UTC+8)
                         </label>
                         <a
                           href="https://calendar.google.com/calendar/u/0/r?add=tk.ng@kaoinai.com"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] text-[#5b2d6e] font-semibold hover:underline"
+                          className="inline-flex items-center gap-1 text-[11px] text-purple-700 dark:text-purple-400 font-semibold hover:underline"
                         >
-                          <span>Check Consultant's Schedule</span>
+                          <span>Check Architect&apos;s Schedule</span>
                           <ExternalLink size={10} />
                         </a>
                       </div>
@@ -787,10 +787,10 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                             key={slot.time}
                             type="button"
                             onClick={() => setSelectedTime(slot.time)}
-                            className={`py-2 px-1 rounded-xl border text-center transition-all ${
+                            className={`py-2 px-1 rounded-xl border text-center transition-all cursor-pointer ${
                               selectedTime === slot.time
-                                ? 'border-[#5b2d6e] bg-[#5b2d6e] text-white font-bold shadow-xs'
-                                : 'border-gray-200 bg-white text-gray-700 hover:border-purple-200 hover:bg-purple-50/30 text-xs font-medium'
+                                ? 'border-purple-700 bg-purple-700 text-white font-bold shadow-xs'
+                                : 'border-border bg-background text-foreground hover:border-purple-400 text-xs font-medium'
                             }`}
                           >
                             <span className="block text-xs">{slot.label}</span>
@@ -800,65 +800,65 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                     </div>
 
                     {/* Step 4: Attendee Details */}
-                    <div className="space-y-4 pt-2 border-t border-gray-100">
-                      <label className="text-xs font-bold text-gray-800 uppercase tracking-wider block">
+                    <div className="space-y-4 pt-2 border-t border-border">
+                      <label className="text-xs font-bold text-foreground uppercase tracking-wider block">
                         4. Your Contact &amp; Business Information
                       </label>
 
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="space-y-1.5">
-                          <label className="text-xs font-semibold text-gray-700">Full Name *</label>
+                          <label className="text-xs font-semibold text-foreground">Full Name *</label>
                           <Input
                             type="text"
                             required
                             placeholder="e.g. Alex Tan"
                             value={bookingName}
                             onChange={(e) => setBookingName(e.target.value)}
-                            className="rounded-xl text-base sm:text-sm"
+                            className="rounded-xl text-base sm:text-sm bg-background text-foreground placeholder:text-muted-foreground border-input"
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-xs font-semibold text-gray-700">Work Email *</label>
+                          <label className="text-xs font-semibold text-foreground">Work Email *</label>
                           <Input
                             type="email"
                             required
                             placeholder="alex@company.com"
                             value={bookingEmail}
                             onChange={(e) => setBookingEmail(e.target.value)}
-                            className="rounded-xl text-base sm:text-sm"
+                            className="rounded-xl text-base sm:text-sm bg-background text-foreground placeholder:text-muted-foreground border-input"
                           />
                         </div>
                       </div>
 
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="space-y-1.5">
-                          <label className="text-xs font-semibold text-gray-700">Company Name</label>
+                          <label className="text-xs font-semibold text-foreground">Company Name</label>
                           <Input
                             type="text"
                             placeholder="e.g. Acme Enterprise"
                             value={bookingCompany}
                             onChange={(e) => setBookingCompany(e.target.value)}
-                            className="rounded-xl text-base sm:text-sm"
+                            className="rounded-xl text-base sm:text-sm bg-background text-foreground placeholder:text-muted-foreground border-input"
                           />
                         </div>
                         <div className="space-y-1.5">
-                          <label className="text-xs font-semibold text-gray-700">Phone / WhatsApp</label>
+                          <label className="text-xs font-semibold text-foreground">Phone / WhatsApp</label>
                           <Input
                             type="tel"
                             placeholder="+65 9123 4567"
                             value={bookingPhone}
                             onChange={(e) => setBookingPhone(e.target.value)}
-                            className="rounded-xl text-base sm:text-sm"
+                            className="rounded-xl text-base sm:text-sm bg-background text-foreground placeholder:text-muted-foreground border-input"
                           />
                         </div>
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-gray-700">Primary Discussion Topic</label>
+                        <label className="text-xs font-semibold text-foreground">Primary Discussion Topic</label>
                         <select
                           value={bookingTopic}
                           onChange={(e) => setBookingTopic(e.target.value)}
-                          className="w-full h-11 sm:h-10 px-3 py-2 text-base sm:text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 text-gray-800"
+                          className="w-full h-11 sm:h-10 px-3 py-2 text-base sm:text-sm bg-background border border-input rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 text-foreground"
                         >
                           {!['Data Governance & RoPA / Data Inventory Pilot', 'Automated PII Scanning & Masking Demo', '$0 Founding Customer Cohort (First 3 Only)', 'ERP & Enterprise Connectors (SAP / NetSuite / Postgres)', 'Custom Architecture & Compliance Strategy'].includes(bookingTopic) && (
                             <option value={bookingTopic}>Topic: {bookingTopic}</option>
@@ -882,13 +882,13 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                       </div>
 
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-gray-700">Agenda / Current Data Stack Notes</label>
+                        <label className="text-xs font-semibold text-foreground">Agenda / Current Data Stack Notes</label>
                         <Textarea
                           rows={3}
                           placeholder="Briefly share your current databases or specific PDPA compliance deadlines..."
                           value={bookingNotes}
                           onChange={(e) => setBookingNotes(e.target.value)}
-                          className="rounded-xl resize-none text-base sm:text-sm"
+                          className="rounded-xl resize-none text-base sm:text-sm bg-background text-foreground placeholder:text-muted-foreground border-input"
                         />
                       </div>
                     </div>
@@ -897,15 +897,15 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                       type="submit"
                       disabled={bookingLoading}
                       size="lg"
-                      className="w-full bg-gradient-brand text-white hover:opacity-90 transition-opacity py-6 text-sm font-semibold rounded-xl shadow-lg group"
+                      className="w-full bg-gradient-brand text-white hover:opacity-90 transition-opacity py-6 text-sm font-semibold rounded-xl shadow-lg group cursor-pointer"
                     >
                       <CalendarCheck size={18} className="mr-2" />
-                      {bookingLoading ? 'Generating Calendar Invite...' : 'Confirm Slot & Open in Google Calendar'}
+                      {bookingLoading ? 'Sending Request...' : 'Request Slot & Calendar Invite'}
                     </Button>
 
-                    <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-1 text-[11px] text-gray-500 text-center sm:text-left">
-                      <span>✓ Dispatches invite to our consultant</span>
-                      <span>✓ Auto-attaches Google Meet video link</span>
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-1 text-[11px] text-muted-foreground text-center sm:text-left">
+                      <span>✓ Dispatches invite to Tat Keong Ng</span>
+                      <span>✓ Calendar invite sent upon confirmation</span>
                     </div>
                   </form>
                 )}

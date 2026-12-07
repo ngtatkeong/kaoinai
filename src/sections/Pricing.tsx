@@ -148,7 +148,7 @@ export default function Pricing() {
                   to="/contact?topic=%240%20Founding%20Customer%20Cohort%20(First%203%20Only)"
                   onClick={() => trackEvent('click_cta', { location: 'pricing', label: 'Reserve a $0 founding slot' })}
                 >
-                  <span>Reserve a $0 founding slot</span>
+                  <span>Claim $0 Setup (Waived Onboarding)</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </Button>
@@ -162,7 +162,7 @@ export default function Pricing() {
             <div>
               <h3 className="text-xl font-bold text-foreground">Standard Tiers</h3>
               <p className="text-xs text-muted-foreground">
-                Founding cohort: $0 — see Block A above. Standard onboarding fees apply after the first 3 customers.
+                Founding cohort: Onboarding fee waived ($0 setup) — see Block A above. Standard onboarding fees apply after the first 3 partners.
               </p>
             </div>
 

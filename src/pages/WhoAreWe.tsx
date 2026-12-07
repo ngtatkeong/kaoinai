@@ -61,21 +61,21 @@ export default function WhoAreWe() {
 
         {/* Credibility Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
-          <div className="p-4 rounded-xl bg-white border border-purple-100 shadow-2xs">
-            <div className="text-2xl font-black text-purple-700">25+ Yrs</div>
-            <div className="text-xs text-slate-500 font-medium mt-0.5">Enterprise Architecture Heritage</div>
+          <div className="p-4 rounded-xl bg-white dark:bg-card border border-purple-100 dark:border-border shadow-2xs">
+            <div className="text-2xl font-black text-purple-700 dark:text-purple-400">25+ Yrs</div>
+            <div className="text-xs text-slate-500 dark:text-muted-foreground font-medium mt-0.5">Enterprise Architecture Heritage</div>
           </div>
-          <div className="p-4 rounded-xl bg-white border border-purple-100 shadow-2xs">
-            <div className="text-2xl font-black text-emerald-600">Zero-Egress</div>
-            <div className="text-xs text-slate-500 font-medium mt-0.5">Math-First Security by Design</div>
+          <div className="p-4 rounded-xl bg-white dark:bg-card border border-purple-100 dark:border-border shadow-2xs">
+            <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400">Zero-Egress</div>
+            <div className="text-xs text-slate-500 dark:text-muted-foreground font-medium mt-0.5">Math-First Security by Design</div>
           </div>
-          <div className="p-4 rounded-xl bg-white border border-purple-100 shadow-2xs">
-            <div className="text-2xl font-black text-indigo-600">Tier-1 Proven</div>
-            <div className="text-xs text-slate-500 font-medium mt-0.5">Oracle MDM &amp; GXS Bank DNA</div>
+          <div className="p-4 rounded-xl bg-white dark:bg-card border border-purple-100 dark:border-border shadow-2xs">
+            <div className="text-2xl font-black text-indigo-600 dark:text-indigo-400">Tier-1 Proven</div>
+            <div className="text-xs text-slate-500 dark:text-muted-foreground font-medium mt-0.5">Oracle MDM &amp; GXS Bank DNA</div>
           </div>
-          <div className="p-4 rounded-xl bg-white border border-purple-100 shadow-2xs">
-            <div className="text-2xl font-black text-pink-600">MAS TRM &amp; PDPA</div>
-            <div className="text-xs text-slate-500 font-medium mt-0.5">Statutory Regulatory Rigor</div>
+          <div className="p-4 rounded-xl bg-white dark:bg-card border border-purple-100 dark:border-border shadow-2xs">
+            <div className="text-2xl font-black text-pink-600 dark:text-pink-400">MAS TRM &amp; PDPA</div>
+            <div className="text-xs text-slate-500 dark:text-muted-foreground font-medium mt-0.5">Statutory Regulatory Rigor</div>
           </div>
         </div>
 
@@ -98,9 +98,9 @@ export default function WhoAreWe() {
       </div>
 
       {/* Category Filter */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-4 border-b border-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-4 border-b border-slate-100 dark:border-border">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider mr-2">Filter:</span>
+          <span className="text-xs font-semibold text-slate-400 dark:text-muted-foreground uppercase tracking-wider mr-2">Filter:</span>
           {[
             { id: 'all', label: 'Founder & Advisory Board' },
             { id: 'founder', label: 'Founder & CTO' },
@@ -111,17 +111,17 @@ export default function WhoAreWe() {
             <button
               key={tab.id}
               onClick={() => setSelectedCategory(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 selectedCategory === tab.id
-                  ? 'bg-purple-900 text-white shadow-xs'
-                  : 'bg-white border border-slate-200 text-slate-600 hover:border-purple-300 hover:text-purple-900'
+                  ? 'bg-purple-900 dark:bg-purple-600 text-white shadow-xs'
+                  : 'bg-white dark:bg-card border border-slate-200 dark:border-border text-slate-600 dark:text-muted-foreground hover:border-purple-300 hover:text-purple-900 dark:hover:text-foreground'
               }`}
             >
               {tab.label}
             </button>
           ))}
         </div>
-        <div className="text-xs text-slate-500 font-medium">
+        <div className="text-xs text-slate-500 dark:text-muted-foreground font-medium">
           Showing {filteredTeam.length} Founder &amp; Advisors
         </div>
       </div>
@@ -135,7 +135,7 @@ export default function WhoAreWe() {
             <article 
               key={member.id} 
               id={member.id}
-              className="rounded-3xl bg-white border border-purple-100 shadow-sm hover:shadow-md transition-shadow overflow-hidden"
+              className="rounded-3xl bg-white dark:bg-card border border-purple-100 dark:border-border shadow-sm hover:shadow-md transition-shadow overflow-hidden"
             >
               <div className="p-6 sm:p-8 lg:p-10">
                 <div className="grid lg:grid-cols-12 gap-8 items-start">
@@ -165,21 +165,21 @@ export default function WhoAreWe() {
 
                     <div className="mt-2 w-full">
                       <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-                        <h2 className="text-2xl font-black text-slate-950 tracking-tight">
+                        <h2 className="text-2xl font-black text-slate-950 dark:text-foreground tracking-tight">
                           {member.name}
                         </h2>
                         {member.chineseName && (
-                          <span className="text-sm font-semibold text-slate-500">
+                          <span className="text-sm font-semibold text-slate-500 dark:text-muted-foreground">
                             ({member.chineseName})
                           </span>
                         )}
                       </div>
-                      <div className="text-sm font-bold text-purple-700 mt-1">
+                      <div className="text-sm font-bold text-purple-700 dark:text-purple-400 mt-1">
                         {member.role}
                       </div>
 
                       {/* Prior Experience Pill */}
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 mt-3 rounded-lg bg-purple-50 text-purple-900 border border-purple-200/80 text-xs font-semibold">
+                      <div className="inline-flex items-center gap-1.5 px-3 py-1 mt-3 rounded-lg bg-purple-50 dark:bg-purple-950/60 text-purple-900 dark:text-purple-200 border border-purple-200/80 dark:border-purple-800 text-xs font-semibold">
                         <Building2 size={13} className="text-purple-600 shrink-0" />
                         <span>{member.priorExperienceBadge}</span>
                       </div>
@@ -210,44 +210,44 @@ export default function WhoAreWe() {
                   <div className="lg:col-span-8 space-y-6">
                     
                     {/* Previous Career History Snippet */}
-                    <div className="bg-slate-50/80 rounded-2xl p-5 border border-slate-200/70">
-                      <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
-                        <Briefcase size={14} className="text-purple-600" />
+                    <div className="bg-slate-50/80 dark:bg-muted/40 rounded-2xl p-5 border border-slate-200/70 dark:border-border">
+                      <div className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-muted-foreground uppercase tracking-wider mb-2">
+                        <Briefcase size={14} className="text-purple-600 dark:text-purple-400" />
                         Previous Industry Track Record &amp; Heritage
                       </div>
-                      <p className="text-sm leading-relaxed text-slate-700">
+                      <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                         {member.previousHistorySnippet}
                       </p>
                     </div>
 
-                    {/* Cool Job Description / Leadership Profile */}
-                    <div className="bg-gradient-to-br from-purple-50/60 via-white to-purple-50/30 rounded-2xl p-6 border border-purple-200/80 relative overflow-hidden">
-                      <div className="absolute top-0 right-0 transform translate-x-4 -translate-y-4 text-purple-200/30 pointer-events-none">
+                    {/* Advisory / Founder Profile */}
+                    <div className="bg-gradient-to-br from-purple-50/60 via-white to-purple-50/30 dark:from-purple-950/30 dark:via-card dark:to-background rounded-2xl p-6 border border-purple-200/80 dark:border-border relative overflow-hidden">
+                      <div className="absolute top-0 right-0 transform translate-x-4 -translate-y-4 text-purple-200/30 dark:text-purple-500/10 pointer-events-none">
                         <Cpu size={140} />
                       </div>
 
                       <div className="relative z-10">
-                        <div className="flex items-center gap-2 text-xs font-bold text-purple-900 uppercase tracking-wider mb-1.5">
-                          <Sparkles size={14} className="text-purple-600" />
+                        <div className="flex items-center gap-2 text-xs font-bold text-purple-900 dark:text-purple-300 uppercase tracking-wider mb-1.5">
+                          <Sparkles size={14} className="text-purple-600 dark:text-purple-400" />
                           {member.category === 'founder'
                             ? 'Founder Role & Product Mandate'
                             : 'Advisory Board Focus for KaoinAI Pte. Ltd.'}
                         </div>
-                        <h3 className="text-lg font-bold text-slate-950 mb-3">
+                        <h3 className="text-lg font-bold text-slate-950 dark:text-foreground mb-3">
                           {member.jd.tagline}
                         </h3>
-                        <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                        <p className="text-sm text-slate-600 dark:text-muted-foreground leading-relaxed mb-4">
                           <strong>Mission:</strong> {member.jd.mission}
                         </p>
 
                         {/* Focus Areas */}
                         <div className="mb-4">
-                          <div className="text-xs font-semibold text-purple-950 uppercase tracking-wide mb-2">
+                          <div className="text-xs font-semibold text-purple-950 dark:text-purple-200 uppercase tracking-wide mb-2">
                             {member.category === 'founder' ? 'Key Founding Mandates:' : 'Key Advisory Focus Areas:'}
                           </div>
                           <div className="grid sm:grid-cols-2 gap-2">
                             {member.jd.mandate.map((mItem, idx) => (
-                              <div key={idx} className="flex items-start gap-2 bg-white/90 p-2.5 rounded-xl border border-purple-100 text-xs text-slate-700 font-medium">
+                              <div key={idx} className="flex items-start gap-2 bg-white/90 dark:bg-background/70 p-2.5 rounded-xl border border-purple-100 dark:border-border text-xs text-slate-700 dark:text-slate-200 font-medium">
                                 <CheckCircle2 size={14} className="text-purple-600 shrink-0 mt-0.5" />
                                 <span>{mItem}</span>
                               </div>

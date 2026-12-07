@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ShieldCheck, Lock, Server, EyeOff, Cpu, ArrowLeft, CheckCircle2, FileText } from 'lucide-react'
+import { ShieldCheck, Lock, Server, EyeOff, Cpu, ArrowLeft, ArrowRight, CheckCircle2, FileText } from 'lucide-react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -254,12 +254,34 @@ export default function SecurityOverview() {
               />
             </div>
             <div className="sm:col-span-3">
-              <Button type="submit" className="font-semibold">
-                Request NDA Document Access
+              <Button type="submit" className="font-semibold gap-2">
+                <span>Request Security Pack &amp; NDA</span>
+                <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </form>
         )}
+      </section>
+
+      {/* Bottom Primary Security Pack & NDA CTA */}
+      <section className="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-purple-900 to-indigo-950 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
+        <div className="space-y-1">
+          <h3 className="text-lg font-bold">Evaluating for Regulated Financial Services or Healthcare?</h3>
+          <p className="text-xs sm:text-sm text-purple-100/85">
+            Request our architecture pack, encryption whitepaper, and mutual NDA directly.
+          </p>
+        </div>
+        <Button
+          type="button"
+          onClick={() => {
+            document.getElementById('request-documents')?.scrollIntoView({ behavior: 'smooth' })
+            setTimeout(() => document.getElementById('trust-email')?.focus(), 400)
+          }}
+          className="bg-white text-purple-950 hover:bg-purple-100 font-bold shrink-0 gap-2 cursor-pointer"
+        >
+          <span>Request Security Pack &amp; NDA</span>
+          <ArrowRight className="w-4 h-4" />
+        </Button>
       </section>
     </div>
   )

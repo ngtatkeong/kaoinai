@@ -149,8 +149,16 @@ export default function CTA() {
                 </Button>
               </div>
             )}
+            <div className="p-4 rounded-xl bg-muted/50 border border-border space-y-2 text-xs">
+              <div className="font-bold text-foreground">Instant Setup Checklist (Read-Only Inside Your Network)</div>
+              <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
+                <li>Create a read-only database user (<code className="font-mono text-foreground">SELECT ON information_schema</code> only).</li>
+                <li>Pull the single-container Docker image inside your server or private VPC.</li>
+                <li>Run the 5-minute schema scan — zero customer rows leave your network.</li>
+              </ol>
+            </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Next step: our engineering team responds within 2 working days with VPC or on-premises onboarding instructions.
+              Setup instructions sent immediately. Check your inbox (and spam folder) for your container token and quickstart guide.
             </p>
             <Button
               type="button"
@@ -336,7 +344,7 @@ export default function CTA() {
                 <ArrowRight className="w-4 h-4" />
               </Button>
               <p className="text-xs text-muted-foreground text-center">
-                Setup instructions sent within 2 working days. Runs inside your own servers &mdash; no credit card required.
+                Setup instructions sent immediately. Runs inside your own servers &mdash; no credit card required.
               </p>
             </div>
           </form>

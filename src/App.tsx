@@ -22,7 +22,6 @@ import BlogIndex from './pages/BlogIndex'
 import BlogPost from './pages/BlogPost'
 import NotFound from './pages/NotFound'
 import { blogPosts } from './data/blogPosts'
-import WhatsAppButton from './components/WhatsAppButton'
 import { ThemeProvider } from 'next-themes'
 
 function ScrollToHash() {
@@ -248,7 +247,6 @@ export default function App() {
       <div className="relative z-10">
         <Footer />
       </div>
-      <WhatsAppButton />
       </div>
     </ThemeProvider>
   )
