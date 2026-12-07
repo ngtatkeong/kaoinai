@@ -534,7 +534,7 @@ export default function InteractiveDemo() {
               </div>
             )}
             {activeTab === 'insights' && (
-              <div className="space-y-4 animate-in fade-in duration-300">
+              <div className="space-y-4 w-full">
                 <div className="p-4 rounded-xl bg-purple-950/30 border border-purple-800/40 flex items-start gap-3">
                   <CheckCircle2 size={20} className="text-purple-400 shrink-0 mt-0.5" />
                   <div>
@@ -562,7 +562,7 @@ export default function InteractiveDemo() {
             )}
 
             {activeTab === 'sql' && (
-              <div className="relative animate-in fade-in duration-300">
+              <div className="relative w-full">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-mono text-slate-200">PostgreSQL / Snowflake Compliant Dialect</span>
                   <button
@@ -588,7 +588,7 @@ export default function InteractiveDemo() {
             )}
 
             {activeTab === 'lineage' && (
-              <div className="space-y-6 py-2 animate-in fade-in duration-300">
+              <div className="space-y-6 py-2 w-full">
                 <div className="text-xs font-mono text-slate-300">
                   Automated End-to-End Lineage Path (Zero manual YAML configuration required):
                 </div>

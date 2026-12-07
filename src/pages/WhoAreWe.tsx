@@ -27,12 +27,12 @@ export default function WhoAreWe() {
     : leadershipTeam.filter(m => m.category === selectedCategory)
 
   return (
-    <div className="pt-24 pb-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-slate-800">
+    <div className="pt-24 pb-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-slate-800 dark:text-foreground">
       {/* Breadcrumb */}
       <div className="mb-8">
         <Link 
           to="/" 
-          className="inline-flex items-center gap-2 text-sm font-medium text-purple-700 hover:text-purple-900 transition-colors group"
+          className="inline-flex items-center gap-2 text-sm font-medium text-purple-700 dark:text-purple-400 hover:text-purple-900 dark:hover:text-purple-300 transition-colors group"
         >
           <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
           Back to Overview
@@ -40,22 +40,22 @@ export default function WhoAreWe() {
       </div>
 
       {/* Header Banner */}
-      <div className="border-b border-purple-100 pb-12 mb-12">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 border border-purple-200 text-purple-900 text-xs font-semibold mb-4 shadow-2xs">
-          <BadgeCheck size={14} className="text-purple-600" />
+      <div className="border-b border-purple-100 dark:border-border pb-12 mb-12">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-purple-900 dark:text-purple-200 text-xs font-semibold mb-4 shadow-2xs">
+          <BadgeCheck size={14} className="text-purple-600 dark:text-purple-400" />
           <span>Founder &amp; Advisory Board</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight mb-4 leading-tight">
-          Who We Are: <span className="bg-gradient-to-r from-purple-700 via-indigo-600 to-purple-800 bg-clip-text text-transparent">Founder &amp; Advisory Board</span>
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-950 dark:text-foreground tracking-tight mb-4 leading-tight">
+          Who We Are: <span className="bg-gradient-to-r from-purple-700 via-indigo-600 to-purple-800 dark:from-purple-400 dark:via-indigo-300 dark:to-purple-400 bg-clip-text text-transparent">Founder &amp; Advisory Board</span>
         </h1>
-        <p className="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
+        <p className="text-base sm:text-lg text-slate-600 dark:text-muted-foreground max-w-3xl leading-relaxed">
           <strong>KaoinAI Pte. Ltd.</strong> is founded by Ng Tat Keong (ex-GXS Bank / NUS Computer Science) and guided by an Advisory Board of enterprise veterans who advise the startup on scaling across ASEAN&mdash;bridging{' '}
           <strong>Enterprise MDM</strong> (Oracle),{' '}
           <strong>Corporate Finance &amp; Regional Growth</strong> (Gamuda Berhad / Middle East &amp; Vietnam),{' '}
           <strong>Systems Integration &amp; Commercialization</strong> (Lead Technologies Group), and{' '}
           <strong>People &amp; Organizational Science</strong> (BioSensory Asia / NUS Ph.D.).
         </p>
-        <p className="text-xs sm:text-sm text-slate-500 mt-3 font-medium">
+        <p className="text-xs sm:text-sm text-slate-500 dark:text-muted-foreground mt-3 font-medium">
           KaoinAI Pte. Ltd. (UEN 202637446N), incorporated in Singapore in 2026, with engineering operations in Kuala Lumpur.
         </p>
 

@@ -303,7 +303,7 @@ Consultant Direct Email: tk.ng@kaoinai.com`
         <div className="mb-6 sm:mb-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-[#5b2d6e] transition-colors group"
+            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-purple-700 dark:hover:text-purple-400 transition-colors group"
           >
             <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
             Back to Home
@@ -312,14 +312,14 @@ Consultant Direct Email: tk.ng@kaoinai.com`
 
         {/* Page Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-purple-50 border border-purple-100 text-[#5b2d6e] text-xs sm:text-sm font-medium mb-3 sm:mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-purple-50 dark:bg-purple-950/60 border border-purple-100 dark:border-purple-800 text-[#5b2d6e] dark:text-purple-200 text-xs sm:text-sm font-medium mb-3 sm:mb-4">
             <Headphones size={16} />
             <span>Get in Touch with Our Team</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-foreground tracking-tight">
             Contact <span className="text-gradient">KaoinAI</span>
           </h1>
-          <p className="text-sm sm:text-lg text-gray-600 mt-3 sm:mt-4 leading-relaxed">
+          <p className="text-sm sm:text-lg text-muted-foreground mt-3 sm:mt-4 leading-relaxed">
             Have questions about Data Governance, automated PII scanning, or ERP integrations? 
             Reach out directly via WhatsApp for instant support, or send us a message below.
           </p>
@@ -389,12 +389,12 @@ Consultant Direct Email: tk.ng@kaoinai.com`
             </div>
 
             {/* Highlighted WhatsApp Card */}
-            <div className="bg-gradient-to-br from-[#128C7E]/10 via-[#25D366]/15 to-emerald-50 rounded-3xl p-5 sm:p-7 border-2 border-[#25D366]/40 shadow-xl relative overflow-hidden">
+            <div className="bg-gradient-to-br from-[#128C7E]/10 via-[#25D366]/15 to-emerald-50 dark:from-[#128C7E]/25 dark:via-[#25D366]/15 dark:to-emerald-950/60 rounded-3xl p-5 sm:p-7 border-2 border-[#25D366]/40 shadow-xl relative overflow-hidden">
               <div className="flex items-center justify-between mb-4">
                 <div className="inline-flex items-center gap-2 bg-[#25D366] text-white px-3 py-1 rounded-full text-xs font-bold shadow-sm">
                   <span>Fastest Response</span>
                 </div>
-                <span className="text-xs text-emerald-700 font-semibold flex items-center gap-1">
+                <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-1">
                   <Clock size={13} /> Avg &lt; 15 mins
                 </span>
               </div>
@@ -410,13 +410,13 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-gray-900">WhatsApp Instant Chat</h3>
-                  <p className="text-xs text-gray-600 mt-0.5">Direct line to our solution engineers</p>
-                  <p className="text-lg font-extrabold text-[#128C7E] mt-1 tracking-wide">{WHATSAPP_DISPLAY}</p>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-foreground">WhatsApp Instant Chat</h3>
+                  <p className="text-xs text-gray-600 dark:text-muted-foreground mt-0.5">Direct line to our solution engineers</p>
+                  <p className="text-lg font-extrabold text-[#128C7E] dark:text-emerald-400 mt-1 tracking-wide">{WHATSAPP_DISPLAY}</p>
                 </div>
               </div>
 
-              <p className="text-xs text-gray-700 leading-relaxed mb-5">
+              <p className="text-xs text-gray-700 dark:text-slate-300 leading-relaxed mb-5">
                 Click below to launch WhatsApp immediately for live technical questions, pilot setup, or enterprise pricing consultation.
               </p>
 

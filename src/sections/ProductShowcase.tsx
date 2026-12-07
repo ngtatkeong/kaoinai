@@ -56,25 +56,25 @@ export default function ProductShowcase() {
   ]
 
   return (
-    <section id="product-tour" className="py-20 sm:py-28 bg-gradient-to-b from-white via-purple-50/20 to-white relative z-20 scroll-mt-20 border-b border-slate-200/80">
+    <section id="product-tour" className="py-20 sm:py-28 bg-gradient-to-b from-white via-purple-50/20 to-white dark:from-background dark:via-purple-950/15 dark:to-background relative z-20 scroll-mt-20 border-b border-slate-200/80 dark:border-border/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 border border-purple-200 text-[#5b2d6e] text-xs font-bold mb-4 shadow-2xs">
-            <Sparkles size={14} className="text-purple-700" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-800 text-[#5b2d6e] dark:text-purple-200 text-xs font-bold mb-4 shadow-2xs">
+            <Sparkles size={14} className="text-purple-700 dark:text-purple-400" />
             <span>Interactive Product Tour • Live UI Walkthrough</span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-950 tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-950 dark:text-foreground tracking-tight mb-4">
             See How Your Team Gets Clear Answers Without Waiting on IT
           </h2>
-          <p className="text-base sm:text-lg text-slate-600">
+          <p className="text-base sm:text-lg text-slate-600 dark:text-muted-foreground">
             Works alongside your existing ERP, POS, and BI tools&mdash;no migration required. Explore the actual screens below.
           </p>
         </div>
 
         {/* Role Entry Points */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
-          <span className="text-xs font-mono text-slate-500 mr-1">Jump by role:</span>
+          <span className="text-xs font-mono text-slate-500 dark:text-muted-foreground mr-1">Jump by role:</span>
           {roleEntries.map((entry) => (
             <button
               key={entry.role}
@@ -82,8 +82,8 @@ export default function ProductShowcase() {
               onClick={() => setActiveTab(entry.tab)}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                 activeTab === entry.tab
-                  ? 'bg-purple-100 text-purple-800 border-purple-300'
-                  : 'bg-white text-slate-700 border-slate-200 hover:border-purple-300'
+                  ? 'bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200 border-purple-300 dark:border-purple-600'
+                  : 'bg-white dark:bg-card text-slate-700 dark:text-foreground border-slate-200 dark:border-border hover:border-purple-300 dark:hover:border-purple-600'
               }`}
             >
               {entry.role}: {entry.label}
@@ -103,21 +103,21 @@ export default function ProductShowcase() {
                 className={`text-left p-4 sm:p-5 rounded-2xl border transition-all cursor-pointer ${
                   isActive
                     ? 'bg-purple-900 dark:bg-purple-700 text-white border-purple-700 dark:border-purple-500 shadow-xl shadow-purple-900/20 ring-2 ring-purple-400'
-                    : 'liquid-glass text-slate-900 dark:text-slate-100 hover:border-purple-400'
+                    : 'liquid-glass text-slate-900 dark:text-foreground hover:border-purple-400'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${isActive ? 'bg-white/20 text-white' : 'bg-purple-100 text-purple-800'}`}>
+                  <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${isActive ? 'bg-white/20 text-white' : 'bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300'}`}>
                     <Icon size={18} />
                   </div>
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap ${isActive ? 'bg-purple-700 dark:bg-purple-900 text-white' : 'bg-slate-100 text-slate-700'}`}>
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap ${isActive ? 'bg-purple-700 dark:bg-purple-900 text-white' : 'bg-slate-100 dark:bg-muted text-slate-700 dark:text-muted-foreground'}`}>
                     {tab.badge}
                   </span>
                 </div>
-                <div className={`font-bold text-sm sm:text-base mb-1 ${isActive ? 'text-white' : 'text-slate-900'}`}>
+                <div className={`font-bold text-sm sm:text-base mb-1 ${isActive ? 'text-white' : 'text-slate-900 dark:text-foreground'}`}>
                   {tab.label}
                 </div>
-                <p className={`text-xs leading-relaxed ${isActive ? 'text-purple-100' : 'text-slate-600'}`}>
+                <p className={`text-xs leading-relaxed ${isActive ? 'text-purple-100' : 'text-slate-600 dark:text-slate-300'}`}>
                   {tab.description}
                 </p>
               </button>
