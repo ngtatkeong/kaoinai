@@ -1054,66 +1054,66 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div>
-                      <h2 className="text-2xl font-bold text-gray-900">Send Us an Inquiry</h2>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <h2 className="text-2xl font-bold text-foreground">Send Us an Inquiry</h2>
+                      <p className="text-xs text-muted-foreground mt-1">
                         Fill in the form below and our team will get back to you promptly.
                       </p>
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-gray-700">Full Name *</label>
+                        <label className="text-xs font-semibold text-foreground">Full Name *</label>
                         <Input
                           type="text"
                           required
                           placeholder="e.g. Alex Tan"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          className="rounded-xl text-base sm:text-sm"
+                          className="rounded-xl text-base sm:text-sm bg-background text-foreground placeholder:text-muted-foreground border-input"
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-gray-700">Work Email *</label>
+                        <label className="text-xs font-semibold text-foreground">Work Email *</label>
                         <Input
                           type="email"
                           required
                           placeholder="alex@company.com"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          className="rounded-xl text-base sm:text-sm"
+                          className="rounded-xl text-base sm:text-sm bg-background text-foreground placeholder:text-muted-foreground border-input"
                         />
                       </div>
                     </div>
 
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-gray-700">Company Name</label>
+                        <label className="text-xs font-semibold text-foreground">Company Name</label>
                         <Input
                           type="text"
                           placeholder="e.g. Acme Logistics"
                           value={company}
                           onChange={(e) => setCompany(e.target.value)}
-                          className="rounded-xl text-base sm:text-sm"
+                          className="rounded-xl text-base sm:text-sm bg-background text-foreground placeholder:text-muted-foreground border-input"
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-xs font-semibold text-gray-700">Phone / WhatsApp</label>
+                        <label className="text-xs font-semibold text-foreground">Phone / WhatsApp</label>
                         <Input
                           type="tel"
                           placeholder="+65 9123 4567"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          className="rounded-xl text-base sm:text-sm"
+                          className="rounded-xl text-base sm:text-sm bg-background text-foreground placeholder:text-muted-foreground border-input"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-gray-700">Inquiry Topic</label>
+                      <label className="text-xs font-semibold text-foreground">Inquiry Topic</label>
                       <select
                         value={inquiryType}
                         onChange={(e) => setInquiryType(e.target.value)}
-                        className="w-full h-11 sm:h-10 px-3 py-2 text-base sm:text-sm bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent text-gray-800"
+                        className="w-full h-11 sm:h-10 px-3 py-2 text-base sm:text-sm bg-background border border-input rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent text-foreground"
                       >
                         <option value="Data Governance & Compliance">Data Governance &amp; Compliance (PDPA/GDPR)</option>
                         <option value="$0 Founding Customer Cohort (First 3 Only)">$0 Founding Customer Cohort (First 3 Only)</option>
@@ -1127,14 +1127,14 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-semibold text-gray-700">Message / System Requirements</label>
+                      <label className="text-xs font-semibold text-foreground">Message / System Requirements</label>
                       <Textarea
                         rows={4}
                         required
                         placeholder="Tell us about your current data stack (PostgreSQL, NetSuite, SAP, etc.) and what you're looking to achieve..."
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        className="rounded-xl resize-none text-base sm:text-sm"
+                        className="rounded-xl resize-none text-base sm:text-sm bg-background text-foreground placeholder:text-muted-foreground border-input"
                       />
                     </div>
 
@@ -1148,7 +1148,7 @@ Consultant Direct Email: tk.ng@kaoinai.com`
                       <Send size={15} className="ml-2 group-hover:translate-x-1 transition-transform" />
                     </Button>
 
-                    <p className="text-[11px] text-center text-gray-400">
+                    <p className="text-[11px] text-center text-muted-foreground">
                       By submitting, you agree to our privacy standards. No spam, ever.
                     </p>
                   </form>
